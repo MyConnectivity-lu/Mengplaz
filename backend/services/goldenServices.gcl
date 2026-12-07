@@ -613,10 +613,11 @@ type GoldenServices {
         for (_, entry in linkedRecords) {
             var nSource = entry.record->getSource();
             var scores = scoresBySource.get(nSource);
-            var s = entry.detailedScore?.resolve().overallScore;
-            if (s == null) {
-                continue;
-            }
+            // A null `detailedScore` is a perfect match the convention left unset to save
+            // space (see `ReconciliationCandidate.score`); counting it as 1.0 — the same
+            // reading `linkRecords` gives the flat score — instead of skipping it keeps a
+            // source's average from being computed over its imperfect matches only.
+            var s = entry.detailedScore?.resolve().overallScore ?? 1.0;
             if (scores == null) {
                 var arr = Array<float> {};
                 arr.add(s);
