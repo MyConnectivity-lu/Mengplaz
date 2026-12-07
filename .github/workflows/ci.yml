@@ -32,7 +32,13 @@ jobs:
 
       - name: Install GreyCat
         run: |
-          curl -fsSL https://get.greycat.io/install.sh | bash -s stable
+          # The installer is downloaded and its sha256 checked before it runs:
+          # piping curl straight into bash would execute whatever the server
+          # serves. Re-pin when GreyCat ships a new installer:
+          #   curl -fsSL https://get.greycat.io/install.sh | shasum -a 256
+          curl -fsSL https://get.greycat.io/install.sh -o /tmp/greycat-install.sh
+          echo "9267140d3d134c85d746c477ccc094e87f7fc8f3f15fa7df447efc750e62a54d  /tmp/greycat-install.sh" | sha256sum -c -
+          bash /tmp/greycat-install.sh stable
           echo "$HOME/.greycat/bin" >> "$GITHUB_PATH"
 
       - name: Install the pinned project toolchain
