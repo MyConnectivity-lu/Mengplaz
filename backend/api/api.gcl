@@ -496,12 +496,26 @@ fn appInfo(): RuntimeInfo {
     return Runtime::info();
 }
 
+/// The hard cap on `searchAddress`'s `max`. The value reaches the text index as its result
+/// limit, so an unbounded one turns a single public request into a full-corpus scoring pass.
+/// The UI never asks for more than 10; 100 leaves it an order of magnitude of headroom.
+private fn clampSearchMax(max: int?): int {
+    if (max == null) {
+        return 6;
+    }
+    if (max < 0) {
+        return 0;
+    }
+    if (max > 100) {
+        return 100;
+    }
+    return max;
+}
+
 @expose
 @permission("public")
 fn searchAddress(addr: String, max: int?, source: String?): Array<AddressRecordRef> {
-    if (max == null) {
-        max = 6;
-    }
+    var size = clampSearchMax(max);
 
     var srcName = source ?? GoldenSource::NAME;
     var nSource = sources_by_name.get(srcName);
@@ -519,7 +533,7 @@ fn searchAddress(addr: String, max: int?, source: String?): Array<AddressRecordR
         if (idx == null) {
             warn("searchAddress: golden text index not built - run `greycat run buildGoldenTextIndex`");
         } else {
-            var hits = GoldenTextSearch::search(idx, addr, max);
+            var hits = GoldenTextSearch::search(idx, addr, size);
             for (_, nGolden in GoldenTextSearch::resolve(idx, hits)) {
                 if (nGolden->isDeprecated()) {
                     continue;
@@ -534,7 +548,7 @@ fn searchAddress(addr: String, max: int?, source: String?): Array<AddressRecordR
         if (idx == null) {
             warn("searchAddress: ${srcName} text index not built - run `greycat run buildSourceTextIndexes`");
         } else {
-            var hits = SourceTextSearch::search(idx, addr, max);
+            var hits = SourceTextSearch::search(idx, addr, size);
             for (_, nRecord in SourceTextSearch::resolve(nSource, idx, hits)) {
                 pois.add(nRecord);
                 results.add(AddressRecordRef { ref: nRecord, record: nRecord->toAddressRecord() });

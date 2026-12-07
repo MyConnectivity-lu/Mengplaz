@@ -265,6 +265,32 @@ fn aNewlyPromotedRecordIsSearchableWithoutWaitingForTheNightlyBuild() {
 }
 
 @test
+fn searchAddressCapsTheRequestedMax() {
+    // The endpoint is public, and `max` reaches the text index as its result limit: without a
+    // bound, one request can make the index score the whole corpus. The cap is asserted with
+    // more POIs than it allows, so the test fails if the value is passed through again.
+    if (!withPostal("searchAddressCapsTheRequestedMax")) {
+        return;
+    }
+    fixtures_test::reset();
+    fixtures_test::seedSources();
+    var nCity = fixtures_test::goldenCity("Luxembourg", "Gasperich");
+    var nStreet = fixtures_test::goldenStreet(nCity, "Rue de la Gare");
+    for (var i = 1; i <= 105; i++) {
+        fixtures_test::goldenPoi(nStreet, i, "", "1234", null);
+    }
+    Assert::equals(GoldenTextSearch::rebuild(), 105);
+
+    var everything = api::searchAddress("Rue de la Gare, 1234 Gasperich", 1_000_000, null);
+    Assert::equals(everything.size(), 100);
+
+    // The bounds either side of the cap: a negative asks for nothing, and the null default
+    // stays the historical 6.
+    Assert::equals(api::searchAddress("Rue de la Gare, 1234 Gasperich", -1, null).size(), 0);
+    Assert::equals(api::searchAddress("Rue de la Gare, 1234 Gasperich", null, null).size(), 6);
+}
+
+@test
 fn searchAddressSkipsADeprecatedGolden() {
     // Still indexed, still resolvable - the endpoint drops it after the resolve, so the
     // flag takes effect immediately instead of waiting for the nightly index rebuild.
