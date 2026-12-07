@@ -3533,13 +3533,19 @@ declare namespace gc {
       static readonly $fields: GeoJSON.$Fields;
       type: string;
       features: globalThis.Array<gc.api.GeoJSONFeature>;
-      constructor(type: string, features: globalThis.Array<gc.api.GeoJSONFeature>);
-      static createFrom(fields: {type: string, features: globalThis.Array<gc.api.GeoJSONFeature>}): GeoJSON;
+      total: number | bigint;
+      offset: number | bigint;
+      limit: number | bigint;
+      constructor(type: string, features: globalThis.Array<gc.api.GeoJSONFeature>, total: number | bigint, offset: number | bigint, limit: number | bigint);
+      static createFrom(fields: {type: string, features: globalThis.Array<gc.api.GeoJSONFeature>, total: number | bigint, offset: number | bigint, limit: number | bigint}): GeoJSON;
     }
     namespace GeoJSON {
       interface $Fields {
         type: 0;
         features: 1;
+        total: 2;
+        offset: 3;
+        limit: 4;
       }
     }
 
@@ -3596,6 +3602,17 @@ declare namespace gc {
 
     class getGoldenRecordsGeoJson$args extends gc.sdk.GCObject {
       static readonly _type = 'api::getGoldenRecordsGeoJson$args';
+      static readonly $fields: getGoldenRecordsGeoJson$args.$Fields;
+      offset: number | bigint | null;
+      limit: number | bigint | null;
+      constructor(offset?: number | bigint | null, limit?: number | bigint | null);
+      static createFrom(fields: {offset?: number | bigint | null, limit?: number | bigint | null}): getGoldenRecordsGeoJson$args;
+    }
+    namespace getGoldenRecordsGeoJson$args {
+      interface $Fields {
+        offset: 0;
+        limit: 1;
+      }
     }
 
     class getPoisInStreet$args extends gc.sdk.GCObject {
@@ -3703,8 +3720,14 @@ declare namespace gc {
     const getGoldenRecords: ((offset: number | bigint, limit: number | bigint, $g?: gc.sdk.GreyCat, $signal?: globalThis.AbortSignal) => Promise<gc.api.GoldenRecordsPage>) & {
       spawn(offset: number | bigint, limit: number | bigint, $g?: gc.sdk.GreyCat, $signal?: globalThis.AbortSignal, $taskClass?: gc.runtime.TaskClass.Field): Promise<gc.runtime.Task<gc.api.GoldenRecordsPage>>;
     };
-    const getGoldenRecordsGeoJson: (($g?: gc.sdk.GreyCat, $signal?: globalThis.AbortSignal) => Promise<gc.api.GeoJSON>) & {
-      spawn($g?: gc.sdk.GreyCat, $signal?: globalThis.AbortSignal, $taskClass?: gc.runtime.TaskClass.Field): Promise<gc.runtime.Task<gc.api.GeoJSON>>;
+    /**
+     * The GeoJSON export is how downstream GIS consumers join back to the source registries.
+     * The whole collection no longer fits in one RPC response (the worker's task cache bounds
+     * what a single call may build), so the FeatureCollection pages like every other listing
+     * and carries its pagination as RFC 7946 foreign members.
+     */
+    const getGoldenRecordsGeoJson: ((offset?: number | bigint | null, limit?: number | bigint | null, $g?: gc.sdk.GreyCat, $signal?: globalThis.AbortSignal) => Promise<gc.api.GeoJSON>) & {
+      spawn(offset?: number | bigint | null, limit?: number | bigint | null, $g?: gc.sdk.GreyCat, $signal?: globalThis.AbortSignal, $taskClass?: gc.runtime.TaskClass.Field): Promise<gc.runtime.Task<gc.api.GeoJSON>>;
     };
     /**
      * Attribution notice for the data exposed by this API. The address data derives in part
@@ -12360,6 +12383,9 @@ declare namespace gc {
     'api::getGoldenRecordScores$args::sortDir': 0,
     'api::GeoJSON::type': 0,
     'api::GeoJSON::features': 0,
+    'api::GeoJSON::total': 0,
+    'api::GeoJSON::offset': 0,
+    'api::GeoJSON::limit': 0,
     'api::getSourceStats$args::from': 0,
     'api::getSourceStats$args::to': 0,
     'api::searchAddress$args::addr': 0,
@@ -12367,6 +12393,8 @@ declare namespace gc {
     'api::searchAddress$args::source': 0,
     'api::AddressFeatures::coords': 0,
     'api::AddressFeatures::number': 0,
+    'api::getGoldenRecordsGeoJson$args::offset': 0,
+    'api::getGoldenRecordsGeoJson$args::limit': 0,
     'api::getPoisInStreet$args::streetId': 0,
     'api::getGoldenNumbersByStreetId$args::streetId': 0,
     'api::getGoldenRecordDetails$args::uid': 0,
