@@ -2519,58 +2519,57 @@ declare namespace gc {
   }
 
   namespace privateApi {
-    class restoreGraph$args extends gc.sdk.GCObject {
-      static readonly _type = 'privateApi::restoreGraph$args';
+    class backupGraph$args extends gc.sdk.GCObject {
+      static readonly _type = 'privateApi::backupGraph$args';
     }
 
-    class computeGlobalQuality$args extends gc.sdk.GCObject {
-      static readonly _type = 'privateApi::computeGlobalQuality$args';
-    }
-
-    class linkRecords$args extends gc.sdk.GCObject {
-      static readonly _type = 'privateApi::linkRecords$args';
-      static readonly $fields: linkRecords$args.$Fields;
-      sourceRecord: gc.core.node<gc.mengplaz.AddressRecordProvider>;
-      candidateRecord: gc.core.node<gc.mengplaz.AddressRecordProvider>;
-      params: gc.privateApi.LinkParameters | null;
-      constructor(sourceRecord: gc.core.node<gc.mengplaz.AddressRecordProvider>, candidateRecord: gc.core.node<gc.mengplaz.AddressRecordProvider>, params?: gc.privateApi.LinkParameters | null);
-      static createFrom(fields: {sourceRecord: gc.core.node<gc.mengplaz.AddressRecordProvider>, candidateRecord: gc.core.node<gc.mengplaz.AddressRecordProvider>, params?: gc.privateApi.LinkParameters | null}): linkRecords$args;
-    }
-    namespace linkRecords$args {
-      interface $Fields {
-        sourceRecord: 0;
-        candidateRecord: 1;
-        params: 2;
-      }
-    }
-
-    class batchLinkByScore$args extends gc.sdk.GCObject {
-      static readonly _type = 'privateApi::batchLinkByScore$args';
-      static readonly $fields: batchLinkByScore$args.$Fields;
+    class getLinkedComparisonViewData$args extends gc.sdk.GCObject {
+      static readonly _type = 'privateApi::getLinkedComparisonViewData$args';
+      static readonly $fields: getLinkedComparisonViewData$args.$Fields;
       source: gc.core.node<gc.mengplaz.DataSource>;
-      globalScore: number;
-      geoScore: number | null;
-      cityScore: number | null;
-      streetScore: number | null;
-      numberScore: number | null;
-      postcodeScore: number | null;
-      constructor(source: gc.core.node<gc.mengplaz.DataSource>, globalScore: number, geoScore?: number | null, cityScore?: number | null, streetScore?: number | null, numberScore?: number | null, postcodeScore?: number | null);
-      static createFrom(fields: {source: gc.core.node<gc.mengplaz.DataSource>, globalScore: number, geoScore?: number | null, cityScore?: number | null, streetScore?: number | null, numberScore?: number | null, postcodeScore?: number | null}): batchLinkByScore$args;
+      recordId: string;
+      constructor(source: gc.core.node<gc.mengplaz.DataSource>, recordId: string);
+      static createFrom(fields: {source: gc.core.node<gc.mengplaz.DataSource>, recordId: string}): getLinkedComparisonViewData$args;
     }
-    namespace batchLinkByScore$args {
+    namespace getLinkedComparisonViewData$args {
       interface $Fields {
         source: 0;
-        globalScore: 1;
-        geoScore: 2;
-        cityScore: 3;
-        streetScore: 4;
-        numberScore: 5;
-        postcodeScore: 6;
+        recordId: 1;
       }
     }
 
-    class recomputeGoldenGeoScore$args extends gc.sdk.GCObject {
-      static readonly _type = 'privateApi::recomputeGoldenGeoScore$args';
+    class promoteRecord$args extends gc.sdk.GCObject {
+      static readonly _type = 'privateApi::promoteRecord$args';
+      static readonly $fields: promoteRecord$args.$Fields;
+      sourceRecord: gc.core.node<gc.mengplaz.AddressRecordProvider>;
+      streetIdx: string;
+      constructor(sourceRecord: gc.core.node<gc.mengplaz.AddressRecordProvider>, streetIdx: string);
+      static createFrom(fields: {sourceRecord: gc.core.node<gc.mengplaz.AddressRecordProvider>, streetIdx: string}): promoteRecord$args;
+    }
+    namespace promoteRecord$args {
+      interface $Fields {
+        sourceRecord: 0;
+        streetIdx: 1;
+      }
+    }
+
+    class linkAllFullMatched$args extends gc.sdk.GCObject {
+      static readonly _type = 'privateApi::linkAllFullMatched$args';
+      static readonly $fields: linkAllFullMatched$args.$Fields;
+      source: gc.core.node<gc.mengplaz.DataSource>;
+      recordIds: globalThis.Array<string>;
+      constructor(source: gc.core.node<gc.mengplaz.DataSource>, recordIds: globalThis.Array<string>);
+      static createFrom(fields: {source: gc.core.node<gc.mengplaz.DataSource>, recordIds: globalThis.Array<string>}): linkAllFullMatched$args;
+    }
+    namespace linkAllFullMatched$args {
+      interface $Fields {
+        source: 0;
+        recordIds: 1;
+      }
+    }
+
+    class sourceTextIndexStats$args extends gc.sdk.GCObject {
+      static readonly _type = 'privateApi::sourceTextIndexStats$args';
     }
 
     class ReconciliationReportView extends gc.sdk.GCObject {
@@ -2598,59 +2597,6 @@ declare namespace gc {
       }
     }
 
-    class getReconciliationReport$args extends gc.sdk.GCObject {
-      static readonly _type = 'privateApi::getReconciliationReport$args';
-      static readonly $fields: getReconciliationReport$args.$Fields;
-      source: gc.core.node<gc.mengplaz.DataSource>;
-      city: string | null;
-      municipality: string | null;
-      constructor(source: gc.core.node<gc.mengplaz.DataSource>, city?: string | null, municipality?: string | null);
-      static createFrom(fields: {source: gc.core.node<gc.mengplaz.DataSource>, city?: string | null, municipality?: string | null}): getReconciliationReport$args;
-    }
-    namespace getReconciliationReport$args {
-      interface $Fields {
-        source: 0;
-        city: 1;
-        municipality: 2;
-      }
-    }
-
-    class unlockSource$args extends gc.sdk.GCObject {
-      static readonly _type = 'privateApi::unlockSource$args';
-      static readonly $fields: unlockSource$args.$Fields;
-      source: string;
-      constructor(source: string);
-      static createFrom(fields: {source: string}): unlockSource$args;
-    }
-    namespace unlockSource$args {
-      interface $Fields {
-        source: 0;
-      }
-    }
-
-    class getComparisonViewData$args extends gc.sdk.GCObject {
-      static readonly _type = 'privateApi::getComparisonViewData$args';
-      static readonly $fields: getComparisonViewData$args.$Fields;
-      source: gc.core.node<gc.mengplaz.DataSource>;
-      recordId: string;
-      constructor(source: gc.core.node<gc.mengplaz.DataSource>, recordId: string);
-      static createFrom(fields: {source: gc.core.node<gc.mengplaz.DataSource>, recordId: string}): getComparisonViewData$args;
-    }
-    namespace getComparisonViewData$args {
-      interface $Fields {
-        source: 0;
-        recordId: 1;
-      }
-    }
-
-    class updateBDA$args extends gc.sdk.GCObject {
-      static readonly _type = 'privateApi::updateBDA$args';
-    }
-
-    class sourceTextIndexStats$args extends gc.sdk.GCObject {
-      static readonly _type = 'privateApi::sourceTextIndexStats$args';
-    }
-
     class reconcileAddresses$args extends gc.sdk.GCObject {
       static readonly _type = 'privateApi::reconcileAddresses$args';
       static readonly $fields: reconcileAddresses$args.$Fields;
@@ -2665,6 +2611,46 @@ declare namespace gc {
         source: 0;
         poiIds: 1;
         params: 2;
+      }
+    }
+
+    class computeGlobalQuality$args extends gc.sdk.GCObject {
+      static readonly _type = 'privateApi::computeGlobalQuality$args';
+    }
+
+    class getSources$args extends gc.sdk.GCObject {
+      static readonly _type = 'privateApi::getSources$args';
+    }
+
+    class updateCACLR$args extends gc.sdk.GCObject {
+      static readonly _type = 'privateApi::updateCACLR$args';
+    }
+
+    class buildSourceTextIndex$args extends gc.sdk.GCObject {
+      static readonly _type = 'privateApi::buildSourceTextIndex$args';
+      static readonly $fields: buildSourceTextIndex$args.$Fields;
+      source: string;
+      constructor(source: string);
+      static createFrom(fields: {source: string}): buildSourceTextIndex$args;
+    }
+    namespace buildSourceTextIndex$args {
+      interface $Fields {
+        source: 0;
+      }
+    }
+
+    class reconcile$args extends gc.sdk.GCObject {
+      static readonly _type = 'privateApi::reconcile$args';
+      static readonly $fields: reconcile$args.$Fields;
+      source: string;
+      params: gc.mengplaz.SearchParameters | null;
+      constructor(source: string, params?: gc.mengplaz.SearchParameters | null);
+      static createFrom(fields: {source: string, params?: gc.mengplaz.SearchParameters | null}): reconcile$args;
+    }
+    namespace reconcile$args {
+      interface $Fields {
+        source: 0;
+        params: 1;
       }
     }
 
@@ -2702,12 +2688,12 @@ declare namespace gc {
       }
     }
 
-    class updateOSM$args extends gc.sdk.GCObject {
-      static readonly _type = 'privateApi::updateOSM$args';
+    class updateBDA$args extends gc.sdk.GCObject {
+      static readonly _type = 'privateApi::updateBDA$args';
     }
 
-    class buildSourceTextIndexes$args extends gc.sdk.GCObject {
-      static readonly _type = 'privateApi::buildSourceTextIndexes$args';
+    class goldenTextIndexStats$args extends gc.sdk.GCObject {
+      static readonly _type = 'privateApi::goldenTextIndexStats$args';
     }
 
     class SourceStatsRow extends gc.sdk.GCObject {
@@ -2735,38 +2721,44 @@ declare namespace gc {
       }
     }
 
-    class backupGraph$args extends gc.sdk.GCObject {
-      static readonly _type = 'privateApi::backupGraph$args';
+    class recomputeGoldenGeoScore$args extends gc.sdk.GCObject {
+      static readonly _type = 'privateApi::recomputeGoldenGeoScore$args';
     }
 
-    class getLinkedComparisonViewData$args extends gc.sdk.GCObject {
-      static readonly _type = 'privateApi::getLinkedComparisonViewData$args';
-      static readonly $fields: getLinkedComparisonViewData$args.$Fields;
+    class getComparisonViewData$args extends gc.sdk.GCObject {
+      static readonly _type = 'privateApi::getComparisonViewData$args';
+      static readonly $fields: getComparisonViewData$args.$Fields;
       source: gc.core.node<gc.mengplaz.DataSource>;
       recordId: string;
       constructor(source: gc.core.node<gc.mengplaz.DataSource>, recordId: string);
-      static createFrom(fields: {source: gc.core.node<gc.mengplaz.DataSource>, recordId: string}): getLinkedComparisonViewData$args;
+      static createFrom(fields: {source: gc.core.node<gc.mengplaz.DataSource>, recordId: string}): getComparisonViewData$args;
     }
-    namespace getLinkedComparisonViewData$args {
+    namespace getComparisonViewData$args {
       interface $Fields {
         source: 0;
         recordId: 1;
       }
     }
 
-    class linkAllFullMatched$args extends gc.sdk.GCObject {
-      static readonly _type = 'privateApi::linkAllFullMatched$args';
-      static readonly $fields: linkAllFullMatched$args.$Fields;
-      source: gc.core.node<gc.mengplaz.DataSource>;
-      recordIds: globalThis.Array<string>;
-      constructor(source: gc.core.node<gc.mengplaz.DataSource>, recordIds: globalThis.Array<string>);
-      static createFrom(fields: {source: gc.core.node<gc.mengplaz.DataSource>, recordIds: globalThis.Array<string>}): linkAllFullMatched$args;
+    class unlinkRecord$args extends gc.sdk.GCObject {
+      static readonly _type = 'privateApi::unlinkRecord$args';
+      static readonly $fields: unlinkRecord$args.$Fields;
+      sourceRecord: gc.core.node<gc.mengplaz.AddressRecordProvider>;
+      constructor(sourceRecord: gc.core.node<gc.mengplaz.AddressRecordProvider>);
+      static createFrom(fields: {sourceRecord: gc.core.node<gc.mengplaz.AddressRecordProvider>}): unlinkRecord$args;
     }
-    namespace linkAllFullMatched$args {
+    namespace unlinkRecord$args {
       interface $Fields {
-        source: 0;
-        recordIds: 1;
+        sourceRecord: 0;
       }
+    }
+
+    class goldenStreetIndexStats$args extends gc.sdk.GCObject {
+      static readonly _type = 'privateApi::goldenStreetIndexStats$args';
+    }
+
+    class updateOSM$args extends gc.sdk.GCObject {
+      static readonly _type = 'privateApi::updateOSM$args';
     }
 
     class buildGoldenTextIndex$args extends gc.sdk.GCObject {
@@ -2775,14 +2767,6 @@ declare namespace gc {
 
     class buildGoldenStreetIndex$args extends gc.sdk.GCObject {
       static readonly _type = 'privateApi::buildGoldenStreetIndex$args';
-    }
-
-    class goldenTextIndexStats$args extends gc.sdk.GCObject {
-      static readonly _type = 'privateApi::goldenTextIndexStats$args';
-    }
-
-    class goldenStreetIndexStats$args extends gc.sdk.GCObject {
-      static readonly _type = 'privateApi::goldenStreetIndexStats$args';
     }
 
     class SourceRef extends gc.sdk.GCObject {
@@ -2802,21 +2786,25 @@ declare namespace gc {
       }
     }
 
-    class lockSource$args extends gc.sdk.GCObject {
-      static readonly _type = 'privateApi::lockSource$args';
-      static readonly $fields: lockSource$args.$Fields;
+    class mergePositionsToGolden$args extends gc.sdk.GCObject {
+      static readonly _type = 'privateApi::mergePositionsToGolden$args';
+    }
+
+    class unlockSource$args extends gc.sdk.GCObject {
+      static readonly _type = 'privateApi::unlockSource$args';
+      static readonly $fields: unlockSource$args.$Fields;
       source: string;
       constructor(source: string);
-      static createFrom(fields: {source: string}): lockSource$args;
+      static createFrom(fields: {source: string}): unlockSource$args;
     }
-    namespace lockSource$args {
+    namespace unlockSource$args {
       interface $Fields {
         source: 0;
       }
     }
 
-    class updateCACLR$args extends gc.sdk.GCObject {
-      static readonly _type = 'privateApi::updateCACLR$args';
+    class restoreGraph$args extends gc.sdk.GCObject {
+      static readonly _type = 'privateApi::restoreGraph$args';
     }
 
     class LinkParameters extends gc.sdk.GCObject {
@@ -2851,8 +2839,19 @@ declare namespace gc {
       }
     }
 
-    class getSources$args extends gc.sdk.GCObject {
-      static readonly _type = 'privateApi::getSources$args';
+    class getRecordTab$args extends gc.sdk.GCObject {
+      static readonly _type = 'privateApi::getRecordTab$args';
+      static readonly $fields: getRecordTab$args.$Fields;
+      source: gc.core.node<gc.mengplaz.DataSource>;
+      recordId: string;
+      constructor(source: gc.core.node<gc.mengplaz.DataSource>, recordId: string);
+      static createFrom(fields: {source: gc.core.node<gc.mengplaz.DataSource>, recordId: string}): getRecordTab$args;
+    }
+    namespace getRecordTab$args {
+      interface $Fields {
+        source: 0;
+        recordId: 1;
+      }
     }
 
     class GlobalQualityHistory extends gc.sdk.GCObject {
@@ -2925,16 +2924,20 @@ declare namespace gc {
       }
     }
 
-    class unlinkRecord$args extends gc.sdk.GCObject {
-      static readonly _type = 'privateApi::unlinkRecord$args';
-      static readonly $fields: unlinkRecord$args.$Fields;
+    class linkRecords$args extends gc.sdk.GCObject {
+      static readonly _type = 'privateApi::linkRecords$args';
+      static readonly $fields: linkRecords$args.$Fields;
       sourceRecord: gc.core.node<gc.mengplaz.AddressRecordProvider>;
-      constructor(sourceRecord: gc.core.node<gc.mengplaz.AddressRecordProvider>);
-      static createFrom(fields: {sourceRecord: gc.core.node<gc.mengplaz.AddressRecordProvider>}): unlinkRecord$args;
+      candidateRecord: gc.core.node<gc.mengplaz.AddressRecordProvider>;
+      params: gc.privateApi.LinkParameters | null;
+      constructor(sourceRecord: gc.core.node<gc.mengplaz.AddressRecordProvider>, candidateRecord: gc.core.node<gc.mengplaz.AddressRecordProvider>, params?: gc.privateApi.LinkParameters | null);
+      static createFrom(fields: {sourceRecord: gc.core.node<gc.mengplaz.AddressRecordProvider>, candidateRecord: gc.core.node<gc.mengplaz.AddressRecordProvider>, params?: gc.privateApi.LinkParameters | null}): linkRecords$args;
     }
-    namespace unlinkRecord$args {
+    namespace linkRecords$args {
       interface $Fields {
         sourceRecord: 0;
+        candidateRecord: 1;
+        params: 2;
       }
     }
 
@@ -2982,33 +2985,16 @@ declare namespace gc {
       }
     }
 
-    class promoteRecord$args extends gc.sdk.GCObject {
-      static readonly _type = 'privateApi::promoteRecord$args';
-      static readonly $fields: promoteRecord$args.$Fields;
-      sourceRecord: gc.core.node<gc.mengplaz.AddressRecordProvider>;
-      streetIdx: string;
-      constructor(sourceRecord: gc.core.node<gc.mengplaz.AddressRecordProvider>, streetIdx: string);
-      static createFrom(fields: {sourceRecord: gc.core.node<gc.mengplaz.AddressRecordProvider>, streetIdx: string}): promoteRecord$args;
-    }
-    namespace promoteRecord$args {
-      interface $Fields {
-        sourceRecord: 0;
-        streetIdx: 1;
-      }
-    }
-
-    class reconcile$args extends gc.sdk.GCObject {
-      static readonly _type = 'privateApi::reconcile$args';
-      static readonly $fields: reconcile$args.$Fields;
+    class lockSource$args extends gc.sdk.GCObject {
+      static readonly _type = 'privateApi::lockSource$args';
+      static readonly $fields: lockSource$args.$Fields;
       source: string;
-      params: gc.mengplaz.SearchParameters | null;
-      constructor(source: string, params?: gc.mengplaz.SearchParameters | null);
-      static createFrom(fields: {source: string, params?: gc.mengplaz.SearchParameters | null}): reconcile$args;
+      constructor(source: string);
+      static createFrom(fields: {source: string}): lockSource$args;
     }
-    namespace reconcile$args {
+    namespace lockSource$args {
       interface $Fields {
         source: 0;
-        params: 1;
       }
     }
 
@@ -3027,18 +3013,20 @@ declare namespace gc {
       }
     }
 
-    class getRecordTab$args extends gc.sdk.GCObject {
-      static readonly _type = 'privateApi::getRecordTab$args';
-      static readonly $fields: getRecordTab$args.$Fields;
+    class getReconciliationReport$args extends gc.sdk.GCObject {
+      static readonly _type = 'privateApi::getReconciliationReport$args';
+      static readonly $fields: getReconciliationReport$args.$Fields;
       source: gc.core.node<gc.mengplaz.DataSource>;
-      recordId: string;
-      constructor(source: gc.core.node<gc.mengplaz.DataSource>, recordId: string);
-      static createFrom(fields: {source: gc.core.node<gc.mengplaz.DataSource>, recordId: string}): getRecordTab$args;
+      city: string | null;
+      municipality: string | null;
+      constructor(source: gc.core.node<gc.mengplaz.DataSource>, city?: string | null, municipality?: string | null);
+      static createFrom(fields: {source: gc.core.node<gc.mengplaz.DataSource>, city?: string | null, municipality?: string | null}): getReconciliationReport$args;
     }
-    namespace getRecordTab$args {
+    namespace getReconciliationReport$args {
       interface $Fields {
         source: 0;
-        recordId: 1;
+        city: 1;
+        municipality: 2;
       }
     }
 
@@ -3057,21 +3045,33 @@ declare namespace gc {
       }
     }
 
-    class mergePositionsToGolden$args extends gc.sdk.GCObject {
-      static readonly _type = 'privateApi::mergePositionsToGolden$args';
+    class batchLinkByScore$args extends gc.sdk.GCObject {
+      static readonly _type = 'privateApi::batchLinkByScore$args';
+      static readonly $fields: batchLinkByScore$args.$Fields;
+      source: gc.core.node<gc.mengplaz.DataSource>;
+      globalScore: number;
+      geoScore: number | null;
+      cityScore: number | null;
+      streetScore: number | null;
+      numberScore: number | null;
+      postcodeScore: number | null;
+      constructor(source: gc.core.node<gc.mengplaz.DataSource>, globalScore: number, geoScore?: number | null, cityScore?: number | null, streetScore?: number | null, numberScore?: number | null, postcodeScore?: number | null);
+      static createFrom(fields: {source: gc.core.node<gc.mengplaz.DataSource>, globalScore: number, geoScore?: number | null, cityScore?: number | null, streetScore?: number | null, numberScore?: number | null, postcodeScore?: number | null}): batchLinkByScore$args;
     }
-
-    class buildSourceTextIndex$args extends gc.sdk.GCObject {
-      static readonly _type = 'privateApi::buildSourceTextIndex$args';
-      static readonly $fields: buildSourceTextIndex$args.$Fields;
-      source: string;
-      constructor(source: string);
-      static createFrom(fields: {source: string}): buildSourceTextIndex$args;
-    }
-    namespace buildSourceTextIndex$args {
+    namespace batchLinkByScore$args {
       interface $Fields {
         source: 0;
+        globalScore: 1;
+        geoScore: 2;
+        cityScore: 3;
+        streetScore: 4;
+        numberScore: 5;
+        postcodeScore: 6;
       }
+    }
+
+    class buildSourceTextIndexes$args extends gc.sdk.GCObject {
+      static readonly _type = 'privateApi::buildSourceTextIndexes$args';
     }
 
     const promoteRecord: ((sourceRecord: gc.core.node<gc.mengplaz.AddressRecordProvider>, streetIdx: string, $g?: gc.sdk.GreyCat, $signal?: globalThis.AbortSignal) => Promise<unknown>) & {
@@ -3197,96 +3197,6 @@ declare namespace gc {
       }
     }
 
-    class GeoJSONGeometry extends gc.sdk.GCObject {
-      static readonly _type = 'api::GeoJSONGeometry';
-      static readonly $fields: GeoJSONGeometry.$Fields;
-      type: string;
-      coordinates: globalThis.Array<number>;
-      constructor(type: string, coordinates: globalThis.Array<number>);
-      static createFrom(fields: {type: string, coordinates: globalThis.Array<number>}): GeoJSONGeometry;
-    }
-    namespace GeoJSONGeometry {
-      interface $Fields {
-        type: 0;
-        coordinates: 1;
-      }
-    }
-
-    class getPoisByGeo$args extends gc.sdk.GCObject {
-      static readonly _type = 'api::getPoisByGeo$args';
-      static readonly $fields: getPoisByGeo$args.$Fields;
-      coords: gc.core.geo;
-      constructor(coords: gc.core.geo);
-      static createFrom(fields: {coords: gc.core.geo}): getPoisByGeo$args;
-    }
-    namespace getPoisByGeo$args {
-      interface $Fields {
-        coords: 0;
-      }
-    }
-
-    class getGlobalQualityHistory$args extends gc.sdk.GCObject {
-      static readonly _type = 'api::getGlobalQualityHistory$args';
-      static readonly $fields: getGlobalQualityHistory$args.$Fields;
-      from: gc.core.time | null;
-      to: gc.core.time | null;
-      constructor(from?: gc.core.time | null, to?: gc.core.time | null);
-      static createFrom(fields: {from?: gc.core.time | null, to?: gc.core.time | null}): getGlobalQualityHistory$args;
-    }
-    namespace getGlobalQualityHistory$args {
-      interface $Fields {
-        from: 0;
-        to: 1;
-      }
-    }
-
-    class GoldenIndex extends gc.sdk.GCObject {
-      static readonly _type = 'api::GoldenIndex';
-      static readonly $fields: GoldenIndex.$Fields;
-      id: string;
-      name: string;
-      constructor(id: string, name: string);
-      static createFrom(fields: {id: string, name: string}): GoldenIndex;
-    }
-    namespace GoldenIndex {
-      interface $Fields {
-        id: 0;
-        name: 1;
-      }
-    }
-
-    class getGoldenLocalities$args extends gc.sdk.GCObject {
-      static readonly _type = 'api::getGoldenLocalities$args';
-      static readonly $fields: getGoldenLocalities$args.$Fields;
-      communeName: string | null;
-      constructor(communeName?: string | null);
-      static createFrom(fields: {communeName?: string | null}): getGoldenLocalities$args;
-    }
-    namespace getGoldenLocalities$args {
-      interface $Fields {
-        communeName: 0;
-      }
-    }
-
-    class getGoldenRecordsGeoJson$args extends gc.sdk.GCObject {
-      static readonly _type = 'api::getGoldenRecordsGeoJson$args';
-      static readonly $fields: getGoldenRecordsGeoJson$args.$Fields;
-      offset: number | bigint | null;
-      limit: number | bigint | null;
-      constructor(offset?: number | bigint | null, limit?: number | bigint | null);
-      static createFrom(fields: {offset?: number | bigint | null, limit?: number | bigint | null}): getGoldenRecordsGeoJson$args;
-    }
-    namespace getGoldenRecordsGeoJson$args {
-      interface $Fields {
-        offset: 0;
-        limit: 1;
-      }
-    }
-
-    class openapi$args extends gc.sdk.GCObject {
-      static readonly _type = 'api::openapi$args';
-    }
-
     class GoldenWithLinkedRecords extends gc.sdk.GCObject {
       static readonly _type = 'api::GoldenWithLinkedRecords';
       static readonly $fields: GoldenWithLinkedRecords.$Fields;
@@ -3306,16 +3216,92 @@ declare namespace gc {
       }
     }
 
-    class getPoisInStreet$args extends gc.sdk.GCObject {
-      static readonly _type = 'api::getPoisInStreet$args';
-      static readonly $fields: getPoisInStreet$args.$Fields;
-      streetId: string;
-      constructor(streetId: string);
-      static createFrom(fields: {streetId: string}): getPoisInStreet$args;
+    class GeoJSONGeometry extends gc.sdk.GCObject {
+      static readonly _type = 'api::GeoJSONGeometry';
+      static readonly $fields: GeoJSONGeometry.$Fields;
+      type: string;
+      coordinates: globalThis.Array<number>;
+      constructor(type: string, coordinates: globalThis.Array<number>);
+      static createFrom(fields: {type: string, coordinates: globalThis.Array<number>}): GeoJSONGeometry;
     }
-    namespace getPoisInStreet$args {
+    namespace GeoJSONGeometry {
       interface $Fields {
-        streetId: 0;
+        type: 0;
+        coordinates: 1;
+      }
+    }
+
+    class getPois$args extends gc.sdk.GCObject {
+      static readonly _type = 'api::getPois$args';
+    }
+
+    class openapi$args extends gc.sdk.GCObject {
+      static readonly _type = 'api::openapi$args';
+    }
+
+    class GoldenIndex extends gc.sdk.GCObject {
+      static readonly _type = 'api::GoldenIndex';
+      static readonly $fields: GoldenIndex.$Fields;
+      id: string;
+      name: string;
+      constructor(id: string, name: string);
+      static createFrom(fields: {id: string, name: string}): GoldenIndex;
+    }
+    namespace GoldenIndex {
+      interface $Fields {
+        id: 0;
+        name: 1;
+      }
+    }
+
+    class getRecordByGeoportailID$args extends gc.sdk.GCObject {
+      static readonly _type = 'api::getRecordByGeoportailID$args';
+      static readonly $fields: getRecordByGeoportailID$args.$Fields;
+      id: string;
+      constructor(id: string);
+      static createFrom(fields: {id: string}): getRecordByGeoportailID$args;
+    }
+    namespace getRecordByGeoportailID$args {
+      interface $Fields {
+        id: 0;
+      }
+    }
+
+    class getGoldenRecords$args extends gc.sdk.GCObject {
+      static readonly _type = 'api::getGoldenRecords$args';
+      static readonly $fields: getGoldenRecords$args.$Fields;
+      offset: number | bigint;
+      limit: number | bigint;
+      constructor(offset: number | bigint, limit: number | bigint);
+      static createFrom(fields: {offset: number | bigint, limit: number | bigint}): getGoldenRecords$args;
+    }
+    namespace getGoldenRecords$args {
+      interface $Fields {
+        offset: 0;
+        limit: 1;
+      }
+    }
+
+    class attribution$args extends gc.sdk.GCObject {
+      static readonly _type = 'api::attribution$args';
+    }
+
+    class DeprecatedCountRow extends gc.sdk.GCObject {
+      static readonly _type = 'api::DeprecatedCountRow';
+      static readonly $fields: DeprecatedCountRow.$Fields;
+      source: string;
+      total: number | bigint;
+      deprecated: number | bigint;
+      asOf: gc.core.time | null;
+      constructor(source: string, total: number | bigint, deprecated: number | bigint, asOf?: gc.core.time | null);
+      static createFrom(fields: {source: string, total: number | bigint, deprecated: number | bigint, asOf?: gc.core.time | null}): DeprecatedCountRow;
+    }
+    namespace DeprecatedCountRow {
+      interface $Fields {
+        source: 0;
+        total: 1;
+        deprecated: 2;
+        asOf: 3;
       }
     }
 
@@ -3351,8 +3337,30 @@ declare namespace gc {
       }
     }
 
-    class getPois$args extends gc.sdk.GCObject {
-      static readonly _type = 'api::getPois$args';
+    class searchStreet$args extends gc.sdk.GCObject {
+      static readonly _type = 'api::searchStreet$args';
+      static readonly $fields: searchStreet$args.$Fields;
+      e: string;
+      constructor(e: string);
+      static createFrom(fields: {e: string}): searchStreet$args;
+    }
+    namespace searchStreet$args {
+      interface $Fields {
+        e: 0;
+      }
+    }
+
+    class getDeprecatedCounts$args extends gc.sdk.GCObject {
+      static readonly _type = 'api::getDeprecatedCounts$args';
+      static readonly $fields: getDeprecatedCounts$args.$Fields;
+      source: string | null;
+      constructor(source?: string | null);
+      static createFrom(fields: {source?: string | null}): getDeprecatedCounts$args;
+    }
+    namespace getDeprecatedCounts$args {
+      interface $Fields {
+        source: 0;
+      }
     }
 
     class GeoJSONFeature extends gc.sdk.GCObject {
@@ -3391,6 +3399,116 @@ declare namespace gc {
       }
     }
 
+    class getGlobalQualityHistory$args extends gc.sdk.GCObject {
+      static readonly _type = 'api::getGlobalQualityHistory$args';
+      static readonly $fields: getGlobalQualityHistory$args.$Fields;
+      from: gc.core.time | null;
+      to: gc.core.time | null;
+      constructor(from?: gc.core.time | null, to?: gc.core.time | null);
+      static createFrom(fields: {from?: gc.core.time | null, to?: gc.core.time | null}): getGlobalQualityHistory$args;
+    }
+    namespace getGlobalQualityHistory$args {
+      interface $Fields {
+        from: 0;
+        to: 1;
+      }
+    }
+
+    class getGoldenRecordRefByUid$args extends gc.sdk.GCObject {
+      static readonly _type = 'api::getGoldenRecordRefByUid$args';
+      static readonly $fields: getGoldenRecordRefByUid$args.$Fields;
+      uid: string;
+      constructor(uid: string);
+      static createFrom(fields: {uid: string}): getGoldenRecordRefByUid$args;
+    }
+    namespace getGoldenRecordRefByUid$args {
+      interface $Fields {
+        uid: 0;
+      }
+    }
+
+    class DataAttribution extends gc.sdk.GCObject {
+      static readonly _type = 'api::DataAttribution';
+      static readonly $fields: DataAttribution.$Fields;
+      notice: string;
+      sources: globalThis.Array<string>;
+      constructor(notice: string, sources: globalThis.Array<string>);
+      static createFrom(fields: {notice: string, sources: globalThis.Array<string>}): DataAttribution;
+    }
+    namespace DataAttribution {
+      interface $Fields {
+        notice: 0;
+        sources: 1;
+      }
+    }
+
+    class getPoisByGeo$args extends gc.sdk.GCObject {
+      static readonly _type = 'api::getPoisByGeo$args';
+      static readonly $fields: getPoisByGeo$args.$Fields;
+      coords: gc.core.geo;
+      constructor(coords: gc.core.geo);
+      static createFrom(fields: {coords: gc.core.geo}): getPoisByGeo$args;
+    }
+    namespace getPoisByGeo$args {
+      interface $Fields {
+        coords: 0;
+      }
+    }
+
+    class RankedGoldenRecord extends gc.sdk.GCObject {
+      static readonly _type = 'api::RankedGoldenRecord';
+      static readonly $fields: RankedGoldenRecord.$Fields;
+      record: gc.core.node<gc.golden.GoldenAddress>;
+      value: number;
+      constructor(record: gc.core.node<gc.golden.GoldenAddress>, value: number);
+      static createFrom(fields: {record: gc.core.node<gc.golden.GoldenAddress>, value: number}): RankedGoldenRecord;
+    }
+    namespace RankedGoldenRecord {
+      interface $Fields {
+        record: 0;
+        value: 1;
+      }
+    }
+
+    class getGoldenStreetsByLocalityId$args extends gc.sdk.GCObject {
+      static readonly _type = 'api::getGoldenStreetsByLocalityId$args';
+      static readonly $fields: getGoldenStreetsByLocalityId$args.$Fields;
+      localityId: string;
+      constructor(localityId: string);
+      static createFrom(fields: {localityId: string}): getGoldenStreetsByLocalityId$args;
+    }
+    namespace getGoldenStreetsByLocalityId$args {
+      interface $Fields {
+        localityId: 0;
+      }
+    }
+
+    class getGoldenWithLinkedRecords$args extends gc.sdk.GCObject {
+      static readonly _type = 'api::getGoldenWithLinkedRecords$args';
+      static readonly $fields: getGoldenWithLinkedRecords$args.$Fields;
+      addr: string;
+      constructor(addr: string);
+      static createFrom(fields: {addr: string}): getGoldenWithLinkedRecords$args;
+    }
+    namespace getGoldenWithLinkedRecords$args {
+      interface $Fields {
+        addr: 0;
+      }
+    }
+
+    class getGoldenLocalities$args extends gc.sdk.GCObject {
+      static readonly _type = 'api::getGoldenLocalities$args';
+      static readonly $fields: getGoldenLocalities$args.$Fields;
+      communeName: string | null;
+      constructor(communeName?: string | null);
+      static createFrom(fields: {communeName?: string | null}): getGoldenLocalities$args;
+    }
+    namespace getGoldenLocalities$args {
+      interface $Fields {
+        communeName: 0;
+      }
+    }
+
     class getGoldenRecordScores$args extends gc.sdk.GCObject {
       static readonly _type = 'api::getGoldenRecordScores$args';
       static readonly $fields: getGoldenRecordScores$args.$Fields;
@@ -3410,92 +3528,23 @@ declare namespace gc {
       }
     }
 
-    class DeprecatedCountRow extends gc.sdk.GCObject {
-      static readonly _type = 'api::DeprecatedCountRow';
-      static readonly $fields: DeprecatedCountRow.$Fields;
-      source: string;
-      total: number | bigint;
-      deprecated: number | bigint;
-      asOf: gc.core.time | null;
-      constructor(source: string, total: number | bigint, deprecated: number | bigint, asOf?: gc.core.time | null);
-      static createFrom(fields: {source: string, total: number | bigint, deprecated: number | bigint, asOf?: gc.core.time | null}): DeprecatedCountRow;
+    class GeoJSON extends gc.sdk.GCObject {
+      static readonly _type = 'api::GeoJSON';
+      static readonly $fields: GeoJSON.$Fields;
+      type: string;
+      features: globalThis.Array<gc.api.GeoJSONFeature>;
+      constructor(type: string, features: globalThis.Array<gc.api.GeoJSONFeature>);
+      static createFrom(fields: {type: string, features: globalThis.Array<gc.api.GeoJSONFeature>}): GeoJSON;
     }
-    namespace DeprecatedCountRow {
+    namespace GeoJSON {
       interface $Fields {
-        source: 0;
-        total: 1;
-        deprecated: 2;
-        asOf: 3;
+        type: 0;
+        features: 1;
       }
     }
 
-    class getRecordByGeoportailID$args extends gc.sdk.GCObject {
-      static readonly _type = 'api::getRecordByGeoportailID$args';
-      static readonly $fields: getRecordByGeoportailID$args.$Fields;
-      id: string;
-      constructor(id: string);
-      static createFrom(fields: {id: string}): getRecordByGeoportailID$args;
-    }
-    namespace getRecordByGeoportailID$args {
-      interface $Fields {
-        id: 0;
-      }
-    }
-
-    class DataAttribution extends gc.sdk.GCObject {
-      static readonly _type = 'api::DataAttribution';
-      static readonly $fields: DataAttribution.$Fields;
-      notice: string;
-      sources: globalThis.Array<string>;
-      constructor(notice: string, sources: globalThis.Array<string>);
-      static createFrom(fields: {notice: string, sources: globalThis.Array<string>}): DataAttribution;
-    }
-    namespace DataAttribution {
-      interface $Fields {
-        notice: 0;
-        sources: 1;
-      }
-    }
-
-    class getGoldenRecordDetails$args extends gc.sdk.GCObject {
-      static readonly _type = 'api::getGoldenRecordDetails$args';
-      static readonly $fields: getGoldenRecordDetails$args.$Fields;
-      uid: string;
-      constructor(uid: string);
-      static createFrom(fields: {uid: string}): getGoldenRecordDetails$args;
-    }
-    namespace getGoldenRecordDetails$args {
-      interface $Fields {
-        uid: 0;
-      }
-    }
-
-    class RankedGoldenRecord extends gc.sdk.GCObject {
-      static readonly _type = 'api::RankedGoldenRecord';
-      static readonly $fields: RankedGoldenRecord.$Fields;
-      record: gc.core.node<gc.golden.GoldenAddress>;
-      value: number;
-      constructor(record: gc.core.node<gc.golden.GoldenAddress>, value: number);
-      static createFrom(fields: {record: gc.core.node<gc.golden.GoldenAddress>, value: number}): RankedGoldenRecord;
-    }
-    namespace RankedGoldenRecord {
-      interface $Fields {
-        record: 0;
-        value: 1;
-      }
-    }
-
-    class getGoldenNumbersByStreetId$args extends gc.sdk.GCObject {
-      static readonly _type = 'api::getGoldenNumbersByStreetId$args';
-      static readonly $fields: getGoldenNumbersByStreetId$args.$Fields;
-      streetId: string;
-      constructor(streetId: string);
-      static createFrom(fields: {streetId: string}): getGoldenNumbersByStreetId$args;
-    }
-    namespace getGoldenNumbersByStreetId$args {
-      interface $Fields {
-        streetId: 0;
-      }
+    class getGoldenCommunes$args extends gc.sdk.GCObject {
+      static readonly _type = 'api::getGoldenCommunes$args';
     }
 
     class getSourceStats$args extends gc.sdk.GCObject {
@@ -3510,121 +3559,6 @@ declare namespace gc {
       interface $Fields {
         from: 0;
         to: 1;
-      }
-    }
-
-    class getGoldenCommunes$args extends gc.sdk.GCObject {
-      static readonly _type = 'api::getGoldenCommunes$args';
-    }
-
-    class appInfo$args extends gc.sdk.GCObject {
-      static readonly _type = 'api::appInfo$args';
-    }
-
-    class GeoJSON extends gc.sdk.GCObject {
-      static readonly _type = 'api::GeoJSON';
-      static readonly $fields: GeoJSON.$Fields;
-      type: string;
-      features: globalThis.Array<gc.api.GeoJSONFeature>;
-      total: number | bigint;
-      offset: number | bigint;
-      limit: number | bigint;
-      constructor(type: string, features: globalThis.Array<gc.api.GeoJSONFeature>, total: number | bigint, offset: number | bigint, limit: number | bigint);
-      static createFrom(fields: {type: string, features: globalThis.Array<gc.api.GeoJSONFeature>, total: number | bigint, offset: number | bigint, limit: number | bigint}): GeoJSON;
-    }
-    namespace GeoJSON {
-      interface $Fields {
-        type: 0;
-        features: 1;
-        total: 2;
-        offset: 3;
-        limit: 4;
-      }
-    }
-
-    class getGoldenStreetsByLocalityId$args extends gc.sdk.GCObject {
-      static readonly _type = 'api::getGoldenStreetsByLocalityId$args';
-      static readonly $fields: getGoldenStreetsByLocalityId$args.$Fields;
-      localityId: string;
-      constructor(localityId: string);
-      static createFrom(fields: {localityId: string}): getGoldenStreetsByLocalityId$args;
-    }
-    namespace getGoldenStreetsByLocalityId$args {
-      interface $Fields {
-        localityId: 0;
-      }
-    }
-
-    class getDeprecatedCounts$args extends gc.sdk.GCObject {
-      static readonly _type = 'api::getDeprecatedCounts$args';
-      static readonly $fields: getDeprecatedCounts$args.$Fields;
-      source: string | null;
-      constructor(source?: string | null);
-      static createFrom(fields: {source?: string | null}): getDeprecatedCounts$args;
-    }
-    namespace getDeprecatedCounts$args {
-      interface $Fields {
-        source: 0;
-      }
-    }
-
-    class getGoldenWithLinkedRecords$args extends gc.sdk.GCObject {
-      static readonly _type = 'api::getGoldenWithLinkedRecords$args';
-      static readonly $fields: getGoldenWithLinkedRecords$args.$Fields;
-      addr: string;
-      constructor(addr: string);
-      static createFrom(fields: {addr: string}): getGoldenWithLinkedRecords$args;
-    }
-    namespace getGoldenWithLinkedRecords$args {
-      interface $Fields {
-        addr: 0;
-      }
-    }
-
-    class AddressFeatures extends gc.sdk.GCObject {
-      static readonly _type = 'api::AddressFeatures';
-      static readonly $fields: AddressFeatures.$Fields;
-      coords: gc.core.geo;
-      number: string;
-      constructor(coords: gc.core.geo, number: string);
-      static createFrom(fields: {coords: gc.core.geo, number: string}): AddressFeatures;
-    }
-    namespace AddressFeatures {
-      interface $Fields {
-        coords: 0;
-        number: 1;
-      }
-    }
-
-    class attribution$args extends gc.sdk.GCObject {
-      static readonly _type = 'api::attribution$args';
-    }
-
-    class searchStreet$args extends gc.sdk.GCObject {
-      static readonly _type = 'api::searchStreet$args';
-      static readonly $fields: searchStreet$args.$Fields;
-      e: string;
-      constructor(e: string);
-      static createFrom(fields: {e: string}): searchStreet$args;
-    }
-    namespace searchStreet$args {
-      interface $Fields {
-        e: 0;
-      }
-    }
-
-    class getGoldenRecords$args extends gc.sdk.GCObject {
-      static readonly _type = 'api::getGoldenRecords$args';
-      static readonly $fields: getGoldenRecords$args.$Fields;
-      offset: number | bigint;
-      limit: number | bigint;
-      constructor(offset: number | bigint, limit: number | bigint);
-      static createFrom(fields: {offset: number | bigint, limit: number | bigint}): getGoldenRecords$args;
-    }
-    namespace getGoldenRecords$args {
-      interface $Fields {
-        offset: 0;
-        limit: 1;
       }
     }
 
@@ -3645,14 +3579,63 @@ declare namespace gc {
       }
     }
 
-    class getGoldenRecordRefByUid$args extends gc.sdk.GCObject {
-      static readonly _type = 'api::getGoldenRecordRefByUid$args';
-      static readonly $fields: getGoldenRecordRefByUid$args.$Fields;
+    class AddressFeatures extends gc.sdk.GCObject {
+      static readonly _type = 'api::AddressFeatures';
+      static readonly $fields: AddressFeatures.$Fields;
+      coords: gc.core.geo;
+      number: string;
+      constructor(coords: gc.core.geo, number: string);
+      static createFrom(fields: {coords: gc.core.geo, number: string}): AddressFeatures;
+    }
+    namespace AddressFeatures {
+      interface $Fields {
+        coords: 0;
+        number: 1;
+      }
+    }
+
+    class getGoldenRecordsGeoJson$args extends gc.sdk.GCObject {
+      static readonly _type = 'api::getGoldenRecordsGeoJson$args';
+    }
+
+    class getPoisInStreet$args extends gc.sdk.GCObject {
+      static readonly _type = 'api::getPoisInStreet$args';
+      static readonly $fields: getPoisInStreet$args.$Fields;
+      streetId: string;
+      constructor(streetId: string);
+      static createFrom(fields: {streetId: string}): getPoisInStreet$args;
+    }
+    namespace getPoisInStreet$args {
+      interface $Fields {
+        streetId: 0;
+      }
+    }
+
+    class getGoldenNumbersByStreetId$args extends gc.sdk.GCObject {
+      static readonly _type = 'api::getGoldenNumbersByStreetId$args';
+      static readonly $fields: getGoldenNumbersByStreetId$args.$Fields;
+      streetId: string;
+      constructor(streetId: string);
+      static createFrom(fields: {streetId: string}): getGoldenNumbersByStreetId$args;
+    }
+    namespace getGoldenNumbersByStreetId$args {
+      interface $Fields {
+        streetId: 0;
+      }
+    }
+
+    class appInfo$args extends gc.sdk.GCObject {
+      static readonly _type = 'api::appInfo$args';
+    }
+
+    class getGoldenRecordDetails$args extends gc.sdk.GCObject {
+      static readonly _type = 'api::getGoldenRecordDetails$args';
+      static readonly $fields: getGoldenRecordDetails$args.$Fields;
       uid: string;
       constructor(uid: string);
-      static createFrom(fields: {uid: string}): getGoldenRecordRefByUid$args;
+      static createFrom(fields: {uid: string}): getGoldenRecordDetails$args;
     }
-    namespace getGoldenRecordRefByUid$args {
+    namespace getGoldenRecordDetails$args {
       interface $Fields {
         uid: 0;
       }
@@ -3720,14 +3703,8 @@ declare namespace gc {
     const getGoldenRecords: ((offset: number | bigint, limit: number | bigint, $g?: gc.sdk.GreyCat, $signal?: globalThis.AbortSignal) => Promise<gc.api.GoldenRecordsPage>) & {
       spawn(offset: number | bigint, limit: number | bigint, $g?: gc.sdk.GreyCat, $signal?: globalThis.AbortSignal, $taskClass?: gc.runtime.TaskClass.Field): Promise<gc.runtime.Task<gc.api.GoldenRecordsPage>>;
     };
-    /**
-     * The GeoJSON export is how downstream GIS consumers join back to the source registries.
-     * The whole collection no longer fits in one RPC response (the worker's task cache bounds
-     * what a single call may build), so the FeatureCollection pages like every other listing
-     * and carries its pagination as RFC 7946 foreign members.
-     */
-    const getGoldenRecordsGeoJson: ((offset?: number | bigint | null, limit?: number | bigint | null, $g?: gc.sdk.GreyCat, $signal?: globalThis.AbortSignal) => Promise<gc.api.GeoJSON>) & {
-      spawn(offset?: number | bigint | null, limit?: number | bigint | null, $g?: gc.sdk.GreyCat, $signal?: globalThis.AbortSignal, $taskClass?: gc.runtime.TaskClass.Field): Promise<gc.runtime.Task<gc.api.GeoJSON>>;
+    const getGoldenRecordsGeoJson: (($g?: gc.sdk.GreyCat, $signal?: globalThis.AbortSignal) => Promise<gc.api.GeoJSON>) & {
+      spawn($g?: gc.sdk.GreyCat, $signal?: globalThis.AbortSignal, $taskClass?: gc.runtime.TaskClass.Field): Promise<gc.runtime.Task<gc.api.GeoJSON>>;
     };
     /**
      * Attribution notice for the data exposed by this API. The address data derives in part
@@ -3903,6 +3880,46 @@ declare namespace gc {
   }
 
   namespace explorer {
+    class TaskUnderDeployment extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::TaskUnderDeployment';
+      static readonly $fields: TaskUnderDeployment.$Fields;
+      time: gc.core.time;
+      runtime: string;
+      program: string | null;
+      task: gc.explorer.TaskBrief;
+      few_calls: boolean;
+      constructor(time: gc.core.time, runtime: string, program: string | null, task: gc.explorer.TaskBrief, few_calls: boolean);
+      static createFrom(fields: {time: gc.core.time, runtime: string, program?: string | null, task: gc.explorer.TaskBrief, few_calls: boolean}): TaskUnderDeployment;
+    }
+    namespace TaskUnderDeployment {
+      interface $Fields {
+        time: 0;
+        runtime: 1;
+        program: 2;
+        task: 3;
+        few_calls: 4;
+      }
+    }
+
+    class world$args extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::world$args';
+      static readonly $fields: world$args.$Fields;
+      id: number | bigint;
+      from: gc.core.time;
+      to: gc.core.time;
+      points: number | bigint;
+      constructor(id: number | bigint, from: gc.core.time, to: gc.core.time, points: number | bigint);
+      static createFrom(fields: {id: number | bigint, from: gc.core.time, to: gc.core.time, points: number | bigint}): world$args;
+    }
+    namespace world$args {
+      interface $Fields {
+        id: 0;
+        from: 1;
+        to: 2;
+        points: 3;
+      }
+    }
+
     class world_users$args extends gc.sdk.GCObject {
       static readonly _type = 'explorer::world_users$args';
       static readonly $fields: world_users$args.$Fields;
@@ -3920,124 +3937,43 @@ declare namespace gc {
       }
     }
 
-    class my_activity$args extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::my_activity$args';
-      static readonly $fields: my_activity$args.$Fields;
+    class http$args extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::http$args';
+      static readonly $fields: http$args.$Fields;
       from: gc.core.time;
       to: gc.core.time;
       points: number | bigint;
-      constructor(from: gc.core.time, to: gc.core.time, points: number | bigint);
-      static createFrom(fields: {from: gc.core.time, to: gc.core.time, points: number | bigint}): my_activity$args;
-    }
-    namespace my_activity$args {
-      interface $Fields {
-        from: 0;
-        to: 1;
-        points: 2;
-      }
-    }
-
-    class routes$args extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::routes$args';
-      static readonly $fields: routes$args.$Fields;
-      from: gc.core.time;
-      to: gc.core.time;
       own: boolean;
-      constructor(from: gc.core.time, to: gc.core.time, own: boolean);
-      static createFrom(fields: {from: gc.core.time, to: gc.core.time, own: boolean}): routes$args;
+      constructor(from: gc.core.time, to: gc.core.time, points: number | bigint, own: boolean);
+      static createFrom(fields: {from: gc.core.time, to: gc.core.time, points: number | bigint, own: boolean}): http$args;
     }
-    namespace routes$args {
-      interface $Fields {
-        from: 0;
-        to: 1;
-        own: 2;
-      }
-    }
-
-    class status$args extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::status$args';
-    }
-
-    class log_levels$args extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::log_levels$args';
-      static readonly $fields: log_levels$args.$Fields;
-      from: gc.core.time;
-      to: gc.core.time;
-      points: number | bigint;
-      constructor(from: gc.core.time, to: gc.core.time, points: number | bigint);
-      static createFrom(fields: {from: gc.core.time, to: gc.core.time, points: number | bigint}): log_levels$args;
-    }
-    namespace log_levels$args {
+    namespace http$args {
       interface $Fields {
         from: 0;
         to: 1;
         points: 2;
+        own: 3;
       }
     }
 
-    class users$args extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::users$args';
-      static readonly $fields: users$args.$Fields;
-      from: gc.core.time | null;
-      to: gc.core.time | null;
-      constructor(from?: gc.core.time | null, to?: gc.core.time | null);
-      static createFrom(fields: {from?: gc.core.time | null, to?: gc.core.time | null}): users$args;
-    }
-    namespace users$args {
-      interface $Fields {
-        from: 0;
-        to: 1;
-      }
-    }
-
-    class top_errors$args extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::top_errors$args';
-      static readonly $fields: top_errors$args.$Fields;
-      from: gc.core.time | null;
-      to: gc.core.time | null;
-      limit: number | bigint | null;
+    class RouteBrief extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::RouteBrief';
+      static readonly $fields: RouteBrief.$Fields;
+      route: string;
       task: string | null;
-      constructor(from?: gc.core.time | null, to?: gc.core.time | null, limit?: number | bigint | null, task?: string | null);
-      static createFrom(fields: {from?: gc.core.time | null, to?: gc.core.time | null, limit?: number | bigint | null, task?: string | null}): top_errors$args;
+      kind: gc.runtime.HttpMetricKind;
+      requests: number | bigint;
+      traffic: gc.explorer.HttpBrief;
+      constructor(route: string, task: string | null, kind: gc.runtime.HttpMetricKind, requests: number | bigint, traffic: gc.explorer.HttpBrief);
+      static createFrom(fields: {route: string, task?: string | null, kind: gc.runtime.HttpMetricKind, requests: number | bigint, traffic: gc.explorer.HttpBrief}): RouteBrief;
     }
-    namespace top_errors$args {
+    namespace RouteBrief {
       interface $Fields {
-        from: 0;
-        to: 1;
-        limit: 2;
-        task: 3;
-      }
-    }
-
-    class busiest_tasks$args extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::busiest_tasks$args';
-      static readonly $fields: busiest_tasks$args.$Fields;
-      from: gc.core.time | null;
-      to: gc.core.time | null;
-      limit: number | bigint | null;
-      constructor(from?: gc.core.time | null, to?: gc.core.time | null, limit?: number | bigint | null);
-      static createFrom(fields: {from?: gc.core.time | null, to?: gc.core.time | null, limit?: number | bigint | null}): busiest_tasks$args;
-    }
-    namespace busiest_tasks$args {
-      interface $Fields {
-        from: 0;
-        to: 1;
-        limit: 2;
-      }
-    }
-
-    class host_summary$args extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::host_summary$args';
-      static readonly $fields: host_summary$args.$Fields;
-      from: gc.core.time | null;
-      to: gc.core.time | null;
-      constructor(from?: gc.core.time | null, to?: gc.core.time | null);
-      static createFrom(fields: {from?: gc.core.time | null, to?: gc.core.time | null}): host_summary$args;
-    }
-    namespace host_summary$args {
-      interface $Fields {
-        from: 0;
-        to: 1;
+        route: 0;
+        task: 1;
+        kind: 2;
+        requests: 3;
+        traffic: 4;
       }
     }
 
@@ -4060,52 +3996,63 @@ declare namespace gc {
       }
     }
 
-    class rebuild$args extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::rebuild$args';
-    }
-
-    class deployment_changes$args extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::deployment_changes$args';
-      static readonly $fields: deployment_changes$args.$Fields;
-      deployment: gc.core.time | null;
-      constructor(deployment?: gc.core.time | null);
-      static createFrom(fields: {deployment?: gc.core.time | null}): deployment_changes$args;
-    }
-    namespace deployment_changes$args {
-      interface $Fields {
-        deployment: 0;
-      }
-    }
-
-    class worlds$args extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::worlds$args';
-      static readonly $fields: worlds$args.$Fields;
-      from: gc.core.time | null;
-      to: gc.core.time | null;
-      constructor(from?: gc.core.time | null, to?: gc.core.time | null);
-      static createFrom(fields: {from?: gc.core.time | null, to?: gc.core.time | null}): worlds$args;
-    }
-    namespace worlds$args {
-      interface $Fields {
-        from: 0;
-        to: 1;
-      }
-    }
-
-    class totals$args extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::totals$args';
-      static readonly $fields: totals$args.$Fields;
+    class log_levels$args extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::log_levels$args';
+      static readonly $fields: log_levels$args.$Fields;
       from: gc.core.time;
       to: gc.core.time;
       points: number | bigint;
       constructor(from: gc.core.time, to: gc.core.time, points: number | bigint);
-      static createFrom(fields: {from: gc.core.time, to: gc.core.time, points: number | bigint}): totals$args;
+      static createFrom(fields: {from: gc.core.time, to: gc.core.time, points: number | bigint}): log_levels$args;
     }
-    namespace totals$args {
+    namespace log_levels$args {
       interface $Fields {
         from: 0;
         to: 1;
         points: 2;
+      }
+    }
+
+    class host_summary$args extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::host_summary$args';
+      static readonly $fields: host_summary$args.$Fields;
+      from: gc.core.time | null;
+      to: gc.core.time | null;
+      constructor(from?: gc.core.time | null, to?: gc.core.time | null);
+      static createFrom(fields: {from?: gc.core.time | null, to?: gc.core.time | null}): host_summary$args;
+    }
+    namespace host_summary$args {
+      interface $Fields {
+        from: 0;
+        to: 1;
+      }
+    }
+
+    class findings$args extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::findings$args';
+      static readonly $fields: findings$args.$Fields;
+      from: gc.core.time | null;
+      to: gc.core.time | null;
+      constructor(from?: gc.core.time | null, to?: gc.core.time | null);
+      static createFrom(fields: {from?: gc.core.time | null, to?: gc.core.time | null}): findings$args;
+    }
+    namespace findings$args {
+      interface $Fields {
+        from: 0;
+        to: 1;
+      }
+    }
+
+    class task_by_deployment$args extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::task_by_deployment$args';
+      static readonly $fields: task_by_deployment$args.$Fields;
+      name: string;
+      constructor(name: string);
+      static createFrom(fields: {name: string}): task_by_deployment$args;
+    }
+    namespace task_by_deployment$args {
+      interface $Fields {
+        name: 0;
       }
     }
 
@@ -4124,27 +4071,206 @@ declare namespace gc {
       }
     }
 
-    class my_folder$args extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::my_folder$args';
+    class configure$args extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::configure$args';
+      static readonly $fields: configure$args.$Fields;
+      config: gc.explorer_index.Config;
+      constructor(config: gc.explorer_index.Config);
+      static createFrom(fields: {config: gc.explorer_index.Config}): configure$args;
+    }
+    namespace configure$args {
+      interface $Fields {
+        config: 0;
+      }
     }
 
-    class http_traffic$args extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::http_traffic$args';
-      static readonly $fields: http_traffic$args.$Fields;
+    class regressions$args extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::regressions$args';
+      static readonly $fields: regressions$args.$Fields;
+      deployment: gc.core.time | null;
+      constructor(deployment?: gc.core.time | null);
+      static createFrom(fields: {deployment?: gc.core.time | null}): regressions$args;
+    }
+    namespace regressions$args {
+      interface $Fields {
+        deployment: 0;
+      }
+    }
+
+    class user$args extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::user$args';
+      static readonly $fields: user$args.$Fields;
+      id: number | bigint;
+      from: gc.core.time;
+      to: gc.core.time;
+      points: number | bigint;
+      constructor(id: number | bigint, from: gc.core.time, to: gc.core.time, points: number | bigint);
+      static createFrom(fields: {id: number | bigint, from: gc.core.time, to: gc.core.time, points: number | bigint}): user$args;
+    }
+    namespace user$args {
+      interface $Fields {
+        id: 0;
+        from: 1;
+        to: 2;
+        points: 3;
+      }
+    }
+
+    class task$args extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::task$args';
+      static readonly $fields: task$args.$Fields;
+      name: string;
+      from: gc.core.time;
+      to: gc.core.time;
+      points: number | bigint;
+      constructor(name: string, from: gc.core.time, to: gc.core.time, points: number | bigint);
+      static createFrom(fields: {name: string, from: gc.core.time, to: gc.core.time, points: number | bigint}): task$args;
+    }
+    namespace task$args {
+      interface $Fields {
+        name: 0;
+        from: 1;
+        to: 2;
+        points: 3;
+      }
+    }
+
+    class top_errors$args extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::top_errors$args';
+      static readonly $fields: top_errors$args.$Fields;
       from: gc.core.time | null;
       to: gc.core.time | null;
       limit: number | bigint | null;
-      own: boolean | null;
-      constructor(from?: gc.core.time | null, to?: gc.core.time | null, limit?: number | bigint | null, own?: boolean | null);
-      static createFrom(fields: {from?: gc.core.time | null, to?: gc.core.time | null, limit?: number | bigint | null, own?: boolean | null}): http_traffic$args;
+      task: string | null;
+      constructor(from?: gc.core.time | null, to?: gc.core.time | null, limit?: number | bigint | null, task?: string | null);
+      static createFrom(fields: {from?: gc.core.time | null, to?: gc.core.time | null, limit?: number | bigint | null, task?: string | null}): top_errors$args;
     }
-    namespace http_traffic$args {
+    namespace top_errors$args {
       interface $Fields {
         from: 0;
         to: 1;
         limit: 2;
-        own: 3;
+        task: 3;
       }
+    }
+
+    class folder$args extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::folder$args';
+      static readonly $fields: folder$args.$Fields;
+      name: string;
+      constructor(name: string);
+      static createFrom(fields: {name: string}): folder$args;
+    }
+    namespace folder$args {
+      interface $Fields {
+        name: 0;
+      }
+    }
+
+    class route$args extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::route$args';
+      static readonly $fields: route$args.$Fields;
+      route: string;
+      from: gc.core.time;
+      to: gc.core.time;
+      points: number | bigint;
+      constructor(route: string, from: gc.core.time, to: gc.core.time, points: number | bigint);
+      static createFrom(fields: {route: string, from: gc.core.time, to: gc.core.time, points: number | bigint}): route$args;
+    }
+    namespace route$args {
+      interface $Fields {
+        route: 0;
+        from: 1;
+        to: 2;
+        points: 3;
+      }
+    }
+
+    class HttpTraffic extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::HttpTraffic';
+      static readonly $fields: HttpTraffic.$Fields;
+      from: gc.core.time;
+      to: gc.core.time;
+      total: gc.explorer.HttpBrief;
+      routes: globalThis.Array<gc.explorer.RouteBrief>;
+      constructor(from: gc.core.time, to: gc.core.time, total: gc.explorer.HttpBrief, routes: globalThis.Array<gc.explorer.RouteBrief>);
+      static createFrom(fields: {from: gc.core.time, to: gc.core.time, total: gc.explorer.HttpBrief, routes: globalThis.Array<gc.explorer.RouteBrief>}): HttpTraffic;
+    }
+    namespace HttpTraffic {
+      interface $Fields {
+        from: 0;
+        to: 1;
+        total: 2;
+        routes: 3;
+      }
+    }
+
+    class deployments$args extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::deployments$args';
+      static readonly $fields: deployments$args.$Fields;
+      from: gc.core.time | null;
+      to: gc.core.time | null;
+      constructor(from?: gc.core.time | null, to?: gc.core.time | null);
+      static createFrom(fields: {from?: gc.core.time | null, to?: gc.core.time | null}): deployments$args;
+    }
+    namespace deployments$args {
+      interface $Fields {
+        from: 0;
+        to: 1;
+      }
+    }
+
+    class my_folders$args extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::my_folders$args';
+    }
+
+    class routes$args extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::routes$args';
+      static readonly $fields: routes$args.$Fields;
+      from: gc.core.time;
+      to: gc.core.time;
+      own: boolean;
+      constructor(from: gc.core.time, to: gc.core.time, own: boolean);
+      static createFrom(fields: {from: gc.core.time, to: gc.core.time, own: boolean}): routes$args;
+    }
+    namespace routes$args {
+      interface $Fields {
+        from: 0;
+        to: 1;
+        own: 2;
+      }
+    }
+
+    class Folder extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::Folder';
+      static readonly $fields: Folder.$Fields;
+      files: number | bigint;
+      bytes: number | bigint;
+      constructor(files: number | bigint, bytes: number | bigint);
+      static createFrom(fields: {files: number | bigint, bytes: number | bigint}): Folder;
+    }
+    namespace Folder {
+      interface $Fields {
+        files: 0;
+        bytes: 1;
+      }
+    }
+
+    class deployment_changes$args extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::deployment_changes$args';
+      static readonly $fields: deployment_changes$args.$Fields;
+      deployment: gc.core.time | null;
+      constructor(deployment?: gc.core.time | null);
+      static createFrom(fields: {deployment?: gc.core.time | null}): deployment_changes$args;
+    }
+    namespace deployment_changes$args {
+      interface $Fields {
+        deployment: 0;
+      }
+    }
+
+    class my_folder$args extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::my_folder$args';
     }
 
     class HttpBrief extends gc.sdk.GCObject {
@@ -4208,6 +4334,29 @@ declare namespace gc {
       }
     }
 
+    class users$args extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::users$args';
+      static readonly $fields: users$args.$Fields;
+      from: gc.core.time | null;
+      to: gc.core.time | null;
+      constructor(from?: gc.core.time | null, to?: gc.core.time | null);
+      static createFrom(fields: {from?: gc.core.time | null, to?: gc.core.time | null}): users$args;
+    }
+    namespace users$args {
+      interface $Fields {
+        from: 0;
+        to: 1;
+      }
+    }
+
+    class status$args extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::status$args';
+    }
+
+    class Monitor extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::Monitor';
+    }
+
     class PermissionInfo extends gc.sdk.GCObject {
       static readonly _type = 'explorer::PermissionInfo';
       static readonly $fields: PermissionInfo.$Fields;
@@ -4223,102 +4372,90 @@ declare namespace gc {
       }
     }
 
-    class task_deployments$args extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::task_deployments$args';
-      static readonly $fields: task_deployments$args.$Fields;
-      name: string;
-      constructor(name: string);
-      static createFrom(fields: {name: string}): task_deployments$args;
+    class Activity extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::Activity';
+      static readonly $fields: Activity.$Fields;
+      summary: gc.explorer_index.UserSummary | null;
+      points: globalThis.Array<gc.explorer_index.UserPoint>;
+      server_run: gc.core.duration;
+      constructor(summary: gc.explorer_index.UserSummary | null, points: globalThis.Array<gc.explorer_index.UserPoint>, server_run: gc.core.duration);
+      static createFrom(fields: {summary?: gc.explorer_index.UserSummary | null, points: globalThis.Array<gc.explorer_index.UserPoint>, server_run: gc.core.duration}): Activity;
     }
-    namespace task_deployments$args {
+    namespace Activity {
       interface $Fields {
-        name: 0;
+        summary: 0;
+        points: 1;
+        server_run: 2;
       }
     }
 
-    class my_permissions$args extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::my_permissions$args';
+    class rebuild$args extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::rebuild$args';
     }
 
-    class route$args extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::route$args';
-      static readonly $fields: route$args.$Fields;
-      route: string;
+    class busiest_tasks$args extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::busiest_tasks$args';
+      static readonly $fields: busiest_tasks$args.$Fields;
+      from: gc.core.time | null;
+      to: gc.core.time | null;
+      limit: number | bigint | null;
+      constructor(from?: gc.core.time | null, to?: gc.core.time | null, limit?: number | bigint | null);
+      static createFrom(fields: {from?: gc.core.time | null, to?: gc.core.time | null, limit?: number | bigint | null}): busiest_tasks$args;
+    }
+    namespace busiest_tasks$args {
+      interface $Fields {
+        from: 0;
+        to: 1;
+        limit: 2;
+      }
+    }
+
+    class my_activity$args extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::my_activity$args';
+      static readonly $fields: my_activity$args.$Fields;
       from: gc.core.time;
       to: gc.core.time;
       points: number | bigint;
-      constructor(route: string, from: gc.core.time, to: gc.core.time, points: number | bigint);
-      static createFrom(fields: {route: string, from: gc.core.time, to: gc.core.time, points: number | bigint}): route$args;
+      constructor(from: gc.core.time, to: gc.core.time, points: number | bigint);
+      static createFrom(fields: {from: gc.core.time, to: gc.core.time, points: number | bigint}): my_activity$args;
     }
-    namespace route$args {
-      interface $Fields {
-        route: 0;
-        from: 1;
-        to: 2;
-        points: 3;
-      }
-    }
-
-    class Monitor extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::Monitor';
-    }
-
-    class findings$args extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::findings$args';
-      static readonly $fields: findings$args.$Fields;
-      from: gc.core.time | null;
-      to: gc.core.time | null;
-      constructor(from?: gc.core.time | null, to?: gc.core.time | null);
-      static createFrom(fields: {from?: gc.core.time | null, to?: gc.core.time | null}): findings$args;
-    }
-    namespace findings$args {
+    namespace my_activity$args {
       interface $Fields {
         from: 0;
         to: 1;
+        points: 2;
       }
     }
 
-    class HttpTraffic extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::HttpTraffic';
-      static readonly $fields: HttpTraffic.$Fields;
+    class totals$args extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::totals$args';
+      static readonly $fields: totals$args.$Fields;
       from: gc.core.time;
       to: gc.core.time;
-      total: gc.explorer.HttpBrief;
-      routes: globalThis.Array<gc.explorer.RouteBrief>;
-      constructor(from: gc.core.time, to: gc.core.time, total: gc.explorer.HttpBrief, routes: globalThis.Array<gc.explorer.RouteBrief>);
-      static createFrom(fields: {from: gc.core.time, to: gc.core.time, total: gc.explorer.HttpBrief, routes: globalThis.Array<gc.explorer.RouteBrief>}): HttpTraffic;
+      points: number | bigint;
+      constructor(from: gc.core.time, to: gc.core.time, points: number | bigint);
+      static createFrom(fields: {from: gc.core.time, to: gc.core.time, points: number | bigint}): totals$args;
     }
-    namespace HttpTraffic {
+    namespace totals$args {
       interface $Fields {
         from: 0;
         to: 1;
-        total: 2;
-        routes: 3;
+        points: 2;
       }
     }
 
-    class my_folders$args extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::my_folders$args';
+    class recent_runs$args extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::recent_runs$args';
+      static readonly $fields: recent_runs$args.$Fields;
+      names: globalThis.Array<string>;
+      limit: number | bigint | null;
+      constructor(names: globalThis.Array<string>, limit?: number | bigint | null);
+      static createFrom(fields: {names: globalThis.Array<string>, limit?: number | bigint | null}): recent_runs$args;
     }
-
-    class RouteBrief extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::RouteBrief';
-      static readonly $fields: RouteBrief.$Fields;
-      route: string;
-      task: string | null;
-      kind: gc.runtime.HttpMetricKind;
-      requests: number | bigint;
-      traffic: gc.explorer.HttpBrief;
-      constructor(route: string, task: string | null, kind: gc.runtime.HttpMetricKind, requests: number | bigint, traffic: gc.explorer.HttpBrief);
-      static createFrom(fields: {route: string, task?: string | null, kind: gc.runtime.HttpMetricKind, requests: number | bigint, traffic: gc.explorer.HttpBrief}): RouteBrief;
-    }
-    namespace RouteBrief {
+    namespace recent_runs$args {
       interface $Fields {
-        route: 0;
-        task: 1;
-        kind: 2;
-        requests: 3;
-        traffic: 4;
+        names: 0;
+        limit: 1;
       }
     }
 
@@ -4343,41 +4480,43 @@ declare namespace gc {
       }
     }
 
-    class user$args extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::user$args';
-      static readonly $fields: user$args.$Fields;
-      id: number | bigint;
-      from: gc.core.time;
-      to: gc.core.time;
-      points: number | bigint;
-      constructor(id: number | bigint, from: gc.core.time, to: gc.core.time, points: number | bigint);
-      static createFrom(fields: {id: number | bigint, from: gc.core.time, to: gc.core.time, points: number | bigint}): user$args;
+    class my_permissions$args extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::my_permissions$args';
     }
-    namespace user$args {
+
+    class http_traffic$args extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::http_traffic$args';
+      static readonly $fields: http_traffic$args.$Fields;
+      from: gc.core.time | null;
+      to: gc.core.time | null;
+      limit: number | bigint | null;
+      own: boolean | null;
+      constructor(from?: gc.core.time | null, to?: gc.core.time | null, limit?: number | bigint | null, own?: boolean | null);
+      static createFrom(fields: {from?: gc.core.time | null, to?: gc.core.time | null, limit?: number | bigint | null, own?: boolean | null}): http_traffic$args;
+    }
+    namespace http_traffic$args {
       interface $Fields {
-        id: 0;
-        from: 1;
-        to: 2;
-        points: 3;
+        from: 0;
+        to: 1;
+        limit: 2;
+        own: 3;
       }
     }
 
-    class http$args extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::http$args';
-      static readonly $fields: http$args.$Fields;
+    class host$args extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::host$args';
+      static readonly $fields: host$args.$Fields;
       from: gc.core.time;
       to: gc.core.time;
       points: number | bigint;
-      own: boolean;
-      constructor(from: gc.core.time, to: gc.core.time, points: number | bigint, own: boolean);
-      static createFrom(fields: {from: gc.core.time, to: gc.core.time, points: number | bigint, own: boolean}): http$args;
+      constructor(from: gc.core.time, to: gc.core.time, points: number | bigint);
+      static createFrom(fields: {from: gc.core.time, to: gc.core.time, points: number | bigint}): host$args;
     }
-    namespace http$args {
+    namespace host$args {
       interface $Fields {
         from: 0;
         to: 1;
         points: 2;
-        own: 3;
       }
     }
 
@@ -4450,92 +4589,6 @@ declare namespace gc {
       }
     }
 
-    class task_by_deployment$args extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::task_by_deployment$args';
-      static readonly $fields: task_by_deployment$args.$Fields;
-      name: string;
-      constructor(name: string);
-      static createFrom(fields: {name: string}): task_by_deployment$args;
-    }
-    namespace task_by_deployment$args {
-      interface $Fields {
-        name: 0;
-      }
-    }
-
-    class folder$args extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::folder$args';
-      static readonly $fields: folder$args.$Fields;
-      name: string;
-      constructor(name: string);
-      static createFrom(fields: {name: string}): folder$args;
-    }
-    namespace folder$args {
-      interface $Fields {
-        name: 0;
-      }
-    }
-
-    class recent_runs$args extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::recent_runs$args';
-      static readonly $fields: recent_runs$args.$Fields;
-      names: globalThis.Array<string>;
-      limit: number | bigint | null;
-      constructor(names: globalThis.Array<string>, limit?: number | bigint | null);
-      static createFrom(fields: {names: globalThis.Array<string>, limit?: number | bigint | null}): recent_runs$args;
-    }
-    namespace recent_runs$args {
-      interface $Fields {
-        names: 0;
-        limit: 1;
-      }
-    }
-
-    class deployments$args extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::deployments$args';
-      static readonly $fields: deployments$args.$Fields;
-      from: gc.core.time | null;
-      to: gc.core.time | null;
-      constructor(from?: gc.core.time | null, to?: gc.core.time | null);
-      static createFrom(fields: {from?: gc.core.time | null, to?: gc.core.time | null}): deployments$args;
-    }
-    namespace deployments$args {
-      interface $Fields {
-        from: 0;
-        to: 1;
-      }
-    }
-
-    class configure$args extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::configure$args';
-      static readonly $fields: configure$args.$Fields;
-      config: gc.explorer_index.Config;
-      constructor(config: gc.explorer_index.Config);
-      static createFrom(fields: {config: gc.explorer_index.Config}): configure$args;
-    }
-    namespace configure$args {
-      interface $Fields {
-        config: 0;
-      }
-    }
-
-    class host$args extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::host$args';
-      static readonly $fields: host$args.$Fields;
-      from: gc.core.time;
-      to: gc.core.time;
-      points: number | bigint;
-      constructor(from: gc.core.time, to: gc.core.time, points: number | bigint);
-      static createFrom(fields: {from: gc.core.time, to: gc.core.time, points: number | bigint}): host$args;
-    }
-    namespace host$args {
-      interface $Fields {
-        from: 0;
-        to: 1;
-        points: 2;
-      }
-    }
-
     class tasks$args extends gc.sdk.GCObject {
       static readonly _type = 'explorer::tasks$args';
       static readonly $fields: tasks$args.$Fields;
@@ -4551,107 +4604,31 @@ declare namespace gc {
       }
     }
 
-    class task$args extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::task$args';
-      static readonly $fields: task$args.$Fields;
-      name: string;
-      from: gc.core.time;
-      to: gc.core.time;
-      points: number | bigint;
-      constructor(name: string, from: gc.core.time, to: gc.core.time, points: number | bigint);
-      static createFrom(fields: {name: string, from: gc.core.time, to: gc.core.time, points: number | bigint}): task$args;
+    class worlds$args extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::worlds$args';
+      static readonly $fields: worlds$args.$Fields;
+      from: gc.core.time | null;
+      to: gc.core.time | null;
+      constructor(from?: gc.core.time | null, to?: gc.core.time | null);
+      static createFrom(fields: {from?: gc.core.time | null, to?: gc.core.time | null}): worlds$args;
     }
-    namespace task$args {
+    namespace worlds$args {
+      interface $Fields {
+        from: 0;
+        to: 1;
+      }
+    }
+
+    class task_deployments$args extends gc.sdk.GCObject {
+      static readonly _type = 'explorer::task_deployments$args';
+      static readonly $fields: task_deployments$args.$Fields;
+      name: string;
+      constructor(name: string);
+      static createFrom(fields: {name: string}): task_deployments$args;
+    }
+    namespace task_deployments$args {
       interface $Fields {
         name: 0;
-        from: 1;
-        to: 2;
-        points: 3;
-      }
-    }
-
-    class world$args extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::world$args';
-      static readonly $fields: world$args.$Fields;
-      id: number | bigint;
-      from: gc.core.time;
-      to: gc.core.time;
-      points: number | bigint;
-      constructor(id: number | bigint, from: gc.core.time, to: gc.core.time, points: number | bigint);
-      static createFrom(fields: {id: number | bigint, from: gc.core.time, to: gc.core.time, points: number | bigint}): world$args;
-    }
-    namespace world$args {
-      interface $Fields {
-        id: 0;
-        from: 1;
-        to: 2;
-        points: 3;
-      }
-    }
-
-    class TaskUnderDeployment extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::TaskUnderDeployment';
-      static readonly $fields: TaskUnderDeployment.$Fields;
-      time: gc.core.time;
-      runtime: string;
-      program: string | null;
-      task: gc.explorer.TaskBrief;
-      few_calls: boolean;
-      constructor(time: gc.core.time, runtime: string, program: string | null, task: gc.explorer.TaskBrief, few_calls: boolean);
-      static createFrom(fields: {time: gc.core.time, runtime: string, program?: string | null, task: gc.explorer.TaskBrief, few_calls: boolean}): TaskUnderDeployment;
-    }
-    namespace TaskUnderDeployment {
-      interface $Fields {
-        time: 0;
-        runtime: 1;
-        program: 2;
-        task: 3;
-        few_calls: 4;
-      }
-    }
-
-    class regressions$args extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::regressions$args';
-      static readonly $fields: regressions$args.$Fields;
-      deployment: gc.core.time | null;
-      constructor(deployment?: gc.core.time | null);
-      static createFrom(fields: {deployment?: gc.core.time | null}): regressions$args;
-    }
-    namespace regressions$args {
-      interface $Fields {
-        deployment: 0;
-      }
-    }
-
-    class Folder extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::Folder';
-      static readonly $fields: Folder.$Fields;
-      files: number | bigint;
-      bytes: number | bigint;
-      constructor(files: number | bigint, bytes: number | bigint);
-      static createFrom(fields: {files: number | bigint, bytes: number | bigint}): Folder;
-    }
-    namespace Folder {
-      interface $Fields {
-        files: 0;
-        bytes: 1;
-      }
-    }
-
-    class Activity extends gc.sdk.GCObject {
-      static readonly _type = 'explorer::Activity';
-      static readonly $fields: Activity.$Fields;
-      summary: gc.explorer_index.UserSummary | null;
-      points: globalThis.Array<gc.explorer_index.UserPoint>;
-      server_run: gc.core.duration;
-      constructor(summary: gc.explorer_index.UserSummary | null, points: globalThis.Array<gc.explorer_index.UserPoint>, server_run: gc.core.duration);
-      static createFrom(fields: {summary?: gc.explorer_index.UserSummary | null, points: globalThis.Array<gc.explorer_index.UserPoint>, server_run: gc.core.duration}): Activity;
-    }
-    namespace Activity {
-      interface $Fields {
-        summary: 0;
-        points: 1;
-        server_run: 2;
       }
     }
 
@@ -5026,6 +5003,238 @@ declare namespace gc {
   }
 
   namespace explorer_index {
+    class WorldCounts extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::WorldCounts';
+      static readonly $fields: WorldCounts.$Fields;
+      calls: number | bigint;
+      errors: number | bigint;
+      run: number | bigint;
+      written: number | bigint;
+      constructor(calls: number | bigint, errors: number | bigint, run: number | bigint, written: number | bigint);
+      static createFrom(fields: {calls: number | bigint, errors: number | bigint, run: number | bigint, written: number | bigint}): WorldCounts;
+    }
+    namespace WorldCounts {
+      interface $Fields {
+        calls: 0;
+        errors: 1;
+        run: 2;
+        written: 3;
+      }
+    }
+
+    class RouteSeries extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::RouteSeries';
+      static readonly $fields: RouteSeries.$Fields;
+      key: string;
+      kind: gc.runtime.HttpMetricKind;
+      own: boolean;
+      first_seen: gc.core.time;
+      last_seen: gc.core.time;
+      requests: number | bigint;
+      minutes: gc.core.nodeTime<gc.explorer_index.HttpCounts>;
+      hours: gc.core.nodeTime<gc.explorer_index.HttpCounts>;
+      constructor(key: string, kind: gc.runtime.HttpMetricKind, own: boolean, first_seen: gc.core.time, last_seen: gc.core.time, requests: number | bigint, minutes: gc.core.nodeTime<gc.explorer_index.HttpCounts>, hours: gc.core.nodeTime<gc.explorer_index.HttpCounts>);
+      static createFrom(fields: {key: string, kind: gc.runtime.HttpMetricKind, own: boolean, first_seen: gc.core.time, last_seen: gc.core.time, requests: number | bigint, minutes: gc.core.nodeTime<gc.explorer_index.HttpCounts>, hours: gc.core.nodeTime<gc.explorer_index.HttpCounts>}): RouteSeries;
+    }
+    namespace RouteSeries {
+      interface $Fields {
+        key: 0;
+        kind: 1;
+        own: 2;
+        first_seen: 3;
+        last_seen: 4;
+        requests: 5;
+        minutes: 6;
+        hours: 7;
+      }
+    }
+
+    class HostClassPoint extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::HostClassPoint';
+      static readonly $fields: HostClassPoint.$Fields;
+      workers: number | bigint;
+      busy: number;
+      busy_max: number;
+      saturated: number;
+      queued_max: number | bigint;
+      ended: number | bigint;
+      errors: number | bigint;
+      cancelled: number | bigint;
+      timeouts: number | bigint;
+      memory_max: number | bigint;
+      cache_budget: number | bigint;
+      constructor(workers: number | bigint, busy: number, busy_max: number, saturated: number, queued_max: number | bigint, ended: number | bigint, errors: number | bigint, cancelled: number | bigint, timeouts: number | bigint, memory_max: number | bigint, cache_budget: number | bigint);
+      static createFrom(fields: {workers: number | bigint, busy: number, busy_max: number, saturated: number, queued_max: number | bigint, ended: number | bigint, errors: number | bigint, cancelled: number | bigint, timeouts: number | bigint, memory_max: number | bigint, cache_budget: number | bigint}): HostClassPoint;
+    }
+    namespace HostClassPoint {
+      interface $Fields {
+        workers: 0;
+        busy: 1;
+        busy_max: 2;
+        saturated: 3;
+        queued_max: 4;
+        ended: 5;
+        errors: 6;
+        cancelled: 7;
+        timeouts: 8;
+        memory_max: 9;
+        cache_budget: 10;
+      }
+    }
+
+    class TaskPoint extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::TaskPoint';
+      static readonly $fields: TaskPoint.$Fields;
+      time: gc.core.time;
+      stats: gc.explorer_index.TaskStats;
+      constructor(time: gc.core.time, stats: gc.explorer_index.TaskStats);
+      static createFrom(fields: {time: gc.core.time, stats: gc.explorer_index.TaskStats}): TaskPoint;
+    }
+    namespace TaskPoint {
+      interface $Fields {
+        time: 0;
+        stats: 1;
+      }
+    }
+
+    class LogCounts extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::LogCounts';
+      static readonly $fields: LogCounts.$Fields;
+      error: number | bigint;
+      warn: number | bigint;
+      info: number | bigint;
+      trace: number | bigint;
+      skipped: number | bigint;
+      constructor(error: number | bigint, warn: number | bigint, info: number | bigint, trace: number | bigint, skipped: number | bigint);
+      static createFrom(fields: {error: number | bigint, warn: number | bigint, info: number | bigint, trace: number | bigint, skipped: number | bigint}): LogCounts;
+    }
+    namespace LogCounts {
+      interface $Fields {
+        error: 0;
+        warn: 1;
+        info: 2;
+        trace: 3;
+        skipped: 4;
+      }
+    }
+
+    class UserHttp extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::UserHttp';
+      static readonly $fields: UserHttp.$Fields;
+      requests: number | bigint;
+      own: number | bigint;
+      refused: number | bigint;
+      downloaded: number | bigint;
+      uploaded: number | bigint;
+      constructor(requests: number | bigint, own: number | bigint, refused: number | bigint, downloaded: number | bigint, uploaded: number | bigint);
+      static createFrom(fields: {requests: number | bigint, own: number | bigint, refused: number | bigint, downloaded: number | bigint, uploaded: number | bigint}): UserHttp;
+    }
+    namespace UserHttp {
+      interface $Fields {
+        requests: 0;
+        own: 1;
+        refused: 2;
+        downloaded: 3;
+        uploaded: 4;
+      }
+    }
+
+    class HostPoint extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::HostPoint';
+      static readonly $fields: HostPoint.$Fields;
+      time: gc.core.time;
+      to: gc.core.time | null;
+      samples: number | bigint;
+      cores: number | bigint;
+      cpu: number;
+      load: number;
+      os_memory_total: number | bigint;
+      os_memory_used: number | bigint;
+      os_memory_used_max: number | bigint;
+      resident: number | bigint;
+      resident_max: number | bigint;
+      malloc: number | bigint;
+      memory_drift: number | bigint;
+      disk_free: number | bigint;
+      disk_meta: number | bigint;
+      store_size: number | bigint;
+      fragmentation: number;
+      worst_zone_ratio: number;
+      bin_cache: number | bigint;
+      io_read: number;
+      io_write: number;
+      store_read: number;
+      store_write: number;
+      http_in: number;
+      http_out: number;
+      files_served: number | bigint;
+      files_pushed: number | bigint;
+      tasks_live: number;
+      tasks_live_max: number | bigint;
+      http_connections_max: number | bigint;
+      sse_subscribers_max: number | bigint;
+      off_cpu: number | null;
+      small: gc.explorer_index.HostClassPoint;
+      medium: gc.explorer_index.HostClassPoint;
+      large: gc.explorer_index.HostClassPoint;
+      constructor(time: gc.core.time, to: gc.core.time | null, samples: number | bigint, cores: number | bigint, cpu: number, load: number, os_memory_total: number | bigint, os_memory_used: number | bigint, os_memory_used_max: number | bigint, resident: number | bigint, resident_max: number | bigint, malloc: number | bigint, memory_drift: number | bigint, disk_free: number | bigint, disk_meta: number | bigint, store_size: number | bigint, fragmentation: number, worst_zone_ratio: number, bin_cache: number | bigint, io_read: number, io_write: number, store_read: number, store_write: number, http_in: number, http_out: number, files_served: number | bigint, files_pushed: number | bigint, tasks_live: number, tasks_live_max: number | bigint, http_connections_max: number | bigint, sse_subscribers_max: number | bigint, off_cpu: number | null, small: gc.explorer_index.HostClassPoint, medium: gc.explorer_index.HostClassPoint, large: gc.explorer_index.HostClassPoint);
+      static createFrom(fields: {time: gc.core.time, to?: gc.core.time | null, samples: number | bigint, cores: number | bigint, cpu: number, load: number, os_memory_total: number | bigint, os_memory_used: number | bigint, os_memory_used_max: number | bigint, resident: number | bigint, resident_max: number | bigint, malloc: number | bigint, memory_drift: number | bigint, disk_free: number | bigint, disk_meta: number | bigint, store_size: number | bigint, fragmentation: number, worst_zone_ratio: number, bin_cache: number | bigint, io_read: number, io_write: number, store_read: number, store_write: number, http_in: number, http_out: number, files_served: number | bigint, files_pushed: number | bigint, tasks_live: number, tasks_live_max: number | bigint, http_connections_max: number | bigint, sse_subscribers_max: number | bigint, off_cpu?: number | null, small: gc.explorer_index.HostClassPoint, medium: gc.explorer_index.HostClassPoint, large: gc.explorer_index.HostClassPoint}): HostPoint;
+    }
+    namespace HostPoint {
+      interface $Fields {
+        time: 0;
+        to: 1;
+        samples: 2;
+        cores: 3;
+        cpu: 4;
+        load: 5;
+        os_memory_total: 6;
+        os_memory_used: 7;
+        os_memory_used_max: 8;
+        resident: 9;
+        resident_max: 10;
+        malloc: 11;
+        memory_drift: 12;
+        disk_free: 13;
+        disk_meta: 14;
+        store_size: 15;
+        fragmentation: 16;
+        worst_zone_ratio: 17;
+        bin_cache: 18;
+        io_read: 19;
+        io_write: 20;
+        store_read: 21;
+        store_write: 22;
+        http_in: 23;
+        http_out: 24;
+        files_served: 25;
+        files_pushed: 26;
+        tasks_live: 27;
+        tasks_live_max: 28;
+        http_connections_max: 29;
+        sse_subscribers_max: 30;
+        off_cpu: 31;
+        small: 32;
+        medium: 33;
+        large: 34;
+      }
+    }
+
+    class LogPoint extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::LogPoint';
+      static readonly $fields: LogPoint.$Fields;
+      time: gc.core.time;
+      counts: gc.explorer_index.LogCounts;
+      constructor(time: gc.core.time, counts: gc.explorer_index.LogCounts);
+      static createFrom(fields: {time: gc.core.time, counts: gc.explorer_index.LogCounts}): LogPoint;
+    }
+    namespace LogPoint {
+      interface $Fields {
+        time: 0;
+        counts: 1;
+      }
+    }
+
     class Config extends gc.sdk.GCObject {
       static readonly _type = 'explorer_index::Config';
       static readonly $fields: Config.$Fields;
@@ -5052,66 +5261,6 @@ declare namespace gc {
         min_calls: 6;
         threshold: 7;
         own_paths: 8;
-      }
-    }
-
-    class Finding extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::Finding';
-      static readonly $fields: Finding.$Fields;
-      kind: gc.explorer_index.FindingKind;
-      severity: gc.explorer_index.Severity;
-      task: string | null;
-      worker_class: string | null;
-      route: string | null;
-      value: number;
-      reference: number | null;
-      calls: number | bigint | null;
-      value_is: string | null;
-      reference_is: string | null;
-      constructor(kind: gc.explorer_index.FindingKind, severity: gc.explorer_index.Severity, task: string | null, worker_class: string | null, route: string | null, value: number, reference?: number | null, calls?: number | bigint | null, value_is?: string | null, reference_is?: string | null);
-      static createFrom(fields: {kind: gc.explorer_index.FindingKind, severity: gc.explorer_index.Severity, task?: string | null, worker_class?: string | null, route?: string | null, value: number, reference?: number | null, calls?: number | bigint | null, value_is?: string | null, reference_is?: string | null}): Finding;
-    }
-    namespace Finding {
-      interface $Fields {
-        kind: 0;
-        severity: 1;
-        task: 2;
-        worker_class: 3;
-        route: 4;
-        value: 5;
-        reference: 6;
-        calls: 7;
-        value_is: 8;
-        reference_is: 9;
-      }
-    }
-
-    class WorldSeries extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::WorldSeries';
-      static readonly $fields: WorldSeries.$Fields;
-      id: number | bigint;
-      name: string | null;
-      mode: gc.runtime.WorldMode | null;
-      base: string | null;
-      created: gc.core.time | null;
-      removed: gc.core.time | null;
-      creator_id: number | bigint | null;
-      hours: gc.core.nodeTime<gc.explorer_index.WorldCounts>;
-      users: gc.core.nodeIndex<number | bigint, gc.core.nodeTime<gc.explorer_index.UserCounts>>;
-      constructor(id: number | bigint, name: string | null, mode: gc.runtime.WorldMode | null, base: string | null, created: gc.core.time | null, removed: gc.core.time | null, creator_id: number | bigint | null, hours: gc.core.nodeTime<gc.explorer_index.WorldCounts>, users: gc.core.nodeIndex<number | bigint, gc.core.nodeTime<gc.explorer_index.UserCounts>>);
-      static createFrom(fields: {id: number | bigint, name?: string | null, mode?: gc.runtime.WorldMode | null, base?: string | null, created?: gc.core.time | null, removed?: gc.core.time | null, creator_id?: number | bigint | null, hours: gc.core.nodeTime<gc.explorer_index.WorldCounts>, users: gc.core.nodeIndex<number | bigint, gc.core.nodeTime<gc.explorer_index.UserCounts>>}): WorldSeries;
-    }
-    namespace WorldSeries {
-      interface $Fields {
-        id: 0;
-        name: 1;
-        mode: 2;
-        base: 3;
-        created: 4;
-        removed: 5;
-        creator_id: 6;
-        hours: 7;
-        users: 8;
       }
     }
 
@@ -5164,26 +5313,67 @@ declare namespace gc {
       }
     }
 
-    class TaskSummary extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::TaskSummary';
-      static readonly $fields: TaskSummary.$Fields;
-      name: string;
-      first_seen: gc.core.time;
-      last_seen: gc.core.time;
-      stats: gc.explorer_index.TaskStats;
-      run_share: number;
-      worker_class: string | null;
-      constructor(name: string, first_seen: gc.core.time, last_seen: gc.core.time, stats: gc.explorer_index.TaskStats, run_share: number, worker_class?: string | null);
-      static createFrom(fields: {name: string, first_seen: gc.core.time, last_seen: gc.core.time, stats: gc.explorer_index.TaskStats, run_share: number, worker_class?: string | null}): TaskSummary;
+    class UserSummary extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::UserSummary';
+      static readonly $fields: UserSummary.$Fields;
+      user_id: number | bigint;
+      name: string | null;
+      calls: number | bigint;
+      errors: number | bigint;
+      run: gc.core.duration;
+      last_active: gc.core.time | null;
+      run_s: number;
+      requests: number | bigint;
+      refused: number | bigint;
+      downloaded: number | bigint;
+      uploaded: number | bigint;
+      constructor(user_id: number | bigint, name: string | null, calls: number | bigint, errors: number | bigint, run: gc.core.duration, last_active: gc.core.time | null, run_s: number, requests: number | bigint, refused: number | bigint, downloaded: number | bigint, uploaded: number | bigint);
+      static createFrom(fields: {user_id: number | bigint, name?: string | null, calls: number | bigint, errors: number | bigint, run: gc.core.duration, last_active?: gc.core.time | null, run_s: number, requests: number | bigint, refused: number | bigint, downloaded: number | bigint, uploaded: number | bigint}): UserSummary;
     }
-    namespace TaskSummary {
+    namespace UserSummary {
       interface $Fields {
-        name: 0;
-        first_seen: 1;
-        last_seen: 2;
-        stats: 3;
-        run_share: 4;
-        worker_class: 5;
+        user_id: 0;
+        name: 1;
+        calls: 2;
+        errors: 3;
+        run: 4;
+        last_active: 5;
+        run_s: 6;
+        requests: 7;
+        refused: 8;
+        downloaded: 9;
+        uploaded: 10;
+      }
+    }
+
+    class ErrorGroup extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::ErrorGroup';
+      static readonly $fields: ErrorGroup.$Fields;
+      key: string;
+      src: string | null;
+      message: string;
+      frame: string | null;
+      first: gc.core.time;
+      last: gc.core.time;
+      count: number | bigint;
+      out_of_cache: boolean;
+      hours: gc.core.nodeTime<number | bigint>;
+      recent: globalThis.Array<gc.explorer_index.ErrorSample>;
+      constructor(key: string, src: string | null, message: string, frame: string | null, first: gc.core.time, last: gc.core.time, count: number | bigint, out_of_cache: boolean, hours: gc.core.nodeTime<number | bigint>, recent: globalThis.Array<gc.explorer_index.ErrorSample>);
+      static createFrom(fields: {key: string, src?: string | null, message: string, frame?: string | null, first: gc.core.time, last: gc.core.time, count: number | bigint, out_of_cache: boolean, hours: gc.core.nodeTime<number | bigint>, recent: globalThis.Array<gc.explorer_index.ErrorSample>}): ErrorGroup;
+    }
+    namespace ErrorGroup {
+      interface $Fields {
+        key: 0;
+        src: 1;
+        message: 2;
+        frame: 3;
+        first: 4;
+        last: 5;
+        count: 6;
+        out_of_cache: 7;
+        hours: 8;
+        recent: 9;
       }
     }
 
@@ -5202,22 +5392,131 @@ declare namespace gc {
       }
     }
 
-    class ErrorSample extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::ErrorSample';
-      static readonly $fields: ErrorSample.$Fields;
-      time: gc.core.time;
-      task_id: number | bigint | null;
-      user_id: number | bigint | null;
-      message: string;
-      constructor(time: gc.core.time, task_id: number | bigint | null, user_id: number | bigint | null, message: string);
-      static createFrom(fields: {time: gc.core.time, task_id?: number | bigint | null, user_id?: number | bigint | null, message: string}): ErrorSample;
+    class HostSample extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::HostSample';
+      static readonly $fields: HostSample.$Fields;
+      period: number | bigint;
+      cores: number | bigint;
+      load: number;
+      cpu_user: number | bigint;
+      cpu_system: number | bigint;
+      os_memory_total: number | bigint;
+      os_memory_used: number | bigint;
+      process_resident: number | bigint;
+      malloc_total: number | bigint;
+      memory_drift: number | bigint;
+      io_read: number | bigint;
+      io_write: number | bigint;
+      store_read: number | bigint;
+      store_write: number | bigint;
+      disk_free: number | bigint;
+      disk_meta: number | bigint;
+      tasks_live: number | bigint;
+      http_connections: number | bigint;
+      sse_subscribers: number | bigint;
+      http_bytes_in: number | bigint;
+      http_bytes_out: number | bigint;
+      files_served: number | bigint;
+      files_pushed: number | bigint;
+      zones_size: number | bigint;
+      zones_bin_cache: number | bigint;
+      zones_committed: number | bigint;
+      zones_written: number | bigint;
+      zones_worst_ratio: number;
+      small: gc.explorer_index.ClassSample;
+      medium: gc.explorer_index.ClassSample;
+      large: gc.explorer_index.ClassSample;
+      constructor(period: number | bigint, cores: number | bigint, load: number, cpu_user: number | bigint, cpu_system: number | bigint, os_memory_total: number | bigint, os_memory_used: number | bigint, process_resident: number | bigint, malloc_total: number | bigint, memory_drift: number | bigint, io_read: number | bigint, io_write: number | bigint, store_read: number | bigint, store_write: number | bigint, disk_free: number | bigint, disk_meta: number | bigint, tasks_live: number | bigint, http_connections: number | bigint, sse_subscribers: number | bigint, http_bytes_in: number | bigint, http_bytes_out: number | bigint, files_served: number | bigint, files_pushed: number | bigint, zones_size: number | bigint, zones_bin_cache: number | bigint, zones_committed: number | bigint, zones_written: number | bigint, zones_worst_ratio: number, small: gc.explorer_index.ClassSample, medium: gc.explorer_index.ClassSample, large: gc.explorer_index.ClassSample);
+      static createFrom(fields: {period: number | bigint, cores: number | bigint, load: number, cpu_user: number | bigint, cpu_system: number | bigint, os_memory_total: number | bigint, os_memory_used: number | bigint, process_resident: number | bigint, malloc_total: number | bigint, memory_drift: number | bigint, io_read: number | bigint, io_write: number | bigint, store_read: number | bigint, store_write: number | bigint, disk_free: number | bigint, disk_meta: number | bigint, tasks_live: number | bigint, http_connections: number | bigint, sse_subscribers: number | bigint, http_bytes_in: number | bigint, http_bytes_out: number | bigint, files_served: number | bigint, files_pushed: number | bigint, zones_size: number | bigint, zones_bin_cache: number | bigint, zones_committed: number | bigint, zones_written: number | bigint, zones_worst_ratio: number, small: gc.explorer_index.ClassSample, medium: gc.explorer_index.ClassSample, large: gc.explorer_index.ClassSample}): HostSample;
     }
-    namespace ErrorSample {
+    namespace HostSample {
+      interface $Fields {
+        period: 0;
+        cores: 1;
+        load: 2;
+        cpu_user: 3;
+        cpu_system: 4;
+        os_memory_total: 5;
+        os_memory_used: 6;
+        process_resident: 7;
+        malloc_total: 8;
+        memory_drift: 9;
+        io_read: 10;
+        io_write: 11;
+        store_read: 12;
+        store_write: 13;
+        disk_free: 14;
+        disk_meta: 15;
+        tasks_live: 16;
+        http_connections: 17;
+        sse_subscribers: 18;
+        http_bytes_in: 19;
+        http_bytes_out: 20;
+        files_served: 21;
+        files_pushed: 22;
+        zones_size: 23;
+        zones_bin_cache: 24;
+        zones_committed: 25;
+        zones_written: 26;
+        zones_worst_ratio: 27;
+        small: 28;
+        medium: 29;
+        large: 30;
+      }
+    }
+
+    class RunMinute extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::RunMinute';
+      static readonly $fields: RunMinute.$Fields;
+      time: gc.core.time;
+      calls: number | bigint;
+      errors: number | bigint;
+      run_mean: number | bigint;
+      constructor(time: gc.core.time, calls: number | bigint, errors: number | bigint, run_mean: number | bigint);
+      static createFrom(fields: {time: gc.core.time, calls: number | bigint, errors: number | bigint, run_mean: number | bigint}): RunMinute;
+    }
+    namespace RunMinute {
       interface $Fields {
         time: 0;
-        task_id: 1;
-        user_id: 2;
-        message: 3;
+        calls: 1;
+        errors: 2;
+        run_mean: 3;
+      }
+    }
+
+    class Deployment extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::Deployment';
+      static readonly $fields: Deployment.$Fields;
+      runtime: string;
+      program: string | null;
+      tasks: gc.core.nodeIndex<string, gc.explorer_index.TaskBucket>;
+      constructor(runtime: string, program: string | null, tasks: gc.core.nodeIndex<string, gc.explorer_index.TaskBucket>);
+      static createFrom(fields: {runtime: string, program?: string | null, tasks: gc.core.nodeIndex<string, gc.explorer_index.TaskBucket>}): Deployment;
+    }
+    namespace Deployment {
+      interface $Fields {
+        runtime: 0;
+        program: 1;
+        tasks: 2;
+      }
+    }
+
+    class WorldPoint extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::WorldPoint';
+      static readonly $fields: WorldPoint.$Fields;
+      time: gc.core.time;
+      calls: number | bigint;
+      errors: number | bigint;
+      run_s: number;
+      constructor(time: gc.core.time, calls: number | bigint, errors: number | bigint, run_s: number);
+      static createFrom(fields: {time: gc.core.time, calls: number | bigint, errors: number | bigint, run_s: number}): WorldPoint;
+    }
+    namespace WorldPoint {
+      interface $Fields {
+        time: 0;
+        calls: 1;
+        errors: 2;
+        run_s: 3;
       }
     }
 
@@ -5278,73 +5577,22 @@ declare namespace gc {
       }
     }
 
-    class LogCounts extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::LogCounts';
-      static readonly $fields: LogCounts.$Fields;
-      error: number | bigint;
-      warn: number | bigint;
-      info: number | bigint;
-      trace: number | bigint;
-      skipped: number | bigint;
-      constructor(error: number | bigint, warn: number | bigint, info: number | bigint, trace: number | bigint, skipped: number | bigint);
-      static createFrom(fields: {error: number | bigint, warn: number | bigint, info: number | bigint, trace: number | bigint, skipped: number | bigint}): LogCounts;
-    }
-    namespace LogCounts {
-      interface $Fields {
-        error: 0;
-        warn: 1;
-        info: 2;
-        trace: 3;
-        skipped: 4;
-      }
-    }
-
-    class LogPoint extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::LogPoint';
-      static readonly $fields: LogPoint.$Fields;
-      time: gc.core.time;
-      counts: gc.explorer_index.LogCounts;
-      constructor(time: gc.core.time, counts: gc.explorer_index.LogCounts);
-      static createFrom(fields: {time: gc.core.time, counts: gc.explorer_index.LogCounts}): LogPoint;
-    }
-    namespace LogPoint {
-      interface $Fields {
-        time: 0;
-        counts: 1;
-      }
-    }
-
-    class UserPoint extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::UserPoint';
-      static readonly $fields: UserPoint.$Fields;
-      time: gc.core.time;
+    class RecentRuns extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::RecentRuns';
+      static readonly $fields: RecentRuns.$Fields;
+      name: string;
       calls: number | bigint;
       errors: number | bigint;
-      constructor(time: gc.core.time, calls: number | bigint, errors: number | bigint);
-      static createFrom(fields: {time: gc.core.time, calls: number | bigint, errors: number | bigint}): UserPoint;
+      minutes: globalThis.Array<gc.explorer_index.RunMinute>;
+      constructor(name: string, calls: number | bigint, errors: number | bigint, minutes: globalThis.Array<gc.explorer_index.RunMinute>);
+      static createFrom(fields: {name: string, calls: number | bigint, errors: number | bigint, minutes: globalThis.Array<gc.explorer_index.RunMinute>}): RecentRuns;
     }
-    namespace UserPoint {
+    namespace RecentRuns {
       interface $Fields {
-        time: 0;
+        name: 0;
         calls: 1;
         errors: 2;
-      }
-    }
-
-    class UserCounts extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::UserCounts';
-      static readonly $fields: UserCounts.$Fields;
-      calls: number | bigint;
-      errors: number | bigint;
-      run: number | bigint;
-      constructor(calls: number | bigint, errors: number | bigint, run: number | bigint);
-      static createFrom(fields: {calls: number | bigint, errors: number | bigint, run: number | bigint}): UserCounts;
-    }
-    namespace UserCounts {
-      interface $Fields {
-        calls: 0;
-        errors: 1;
-        run: 2;
+        minutes: 3;
       }
     }
 
@@ -5433,62 +5681,305 @@ declare namespace gc {
       }
     }
 
-    class Severity extends gc.sdk.GCEnum {
-      static readonly _type = 'explorer_index::Severity';
-      static readonly $fields: Severity[];
-      key: Severity.Field;
-      constructor(type: gc.sdk.AbiType, offset: number, key: Severity.Field);
-      static info: Severity;
-      static warning: Severity;
-      static danger: Severity;
+    class HttpStats extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::HttpStats';
+      static readonly $fields: HttpStats.$Fields;
+      requests: number | bigint;
+      file: number | bigint;
+      upload: number | bigint;
+      rpc: number | bigint;
+      task: number | bigint;
+      sse: number | bigint;
+      other: number | bigint;
+      s2xx: number | bigint;
+      s3xx: number | bigint;
+      s4xx: number | bigint;
+      s5xx: number | bigint;
+      no_response: number | bigint;
+      refused: number | bigint;
+      not_found: number | bigint;
+      aborted: number | bigint;
+      error_share: number;
+      refused_share: number;
+      ttfb_p50: gc.core.duration;
+      ttfb_p95: gc.core.duration;
+      ttfb_p99: gc.core.duration;
+      duration_p50: gc.core.duration;
+      duration_p95: gc.core.duration;
+      duration_max: gc.core.duration;
+      transfer_mean: gc.core.duration;
+      request_bytes: number | bigint;
+      response_bytes: number | bigint;
+      response_mean: number;
+      constructor(requests: number | bigint, file: number | bigint, upload: number | bigint, rpc: number | bigint, task: number | bigint, sse: number | bigint, other: number | bigint, s2xx: number | bigint, s3xx: number | bigint, s4xx: number | bigint, s5xx: number | bigint, no_response: number | bigint, refused: number | bigint, not_found: number | bigint, aborted: number | bigint, error_share: number, refused_share: number, ttfb_p50: gc.core.duration, ttfb_p95: gc.core.duration, ttfb_p99: gc.core.duration, duration_p50: gc.core.duration, duration_p95: gc.core.duration, duration_max: gc.core.duration, transfer_mean: gc.core.duration, request_bytes: number | bigint, response_bytes: number | bigint, response_mean: number);
+      static createFrom(fields: {requests: number | bigint, file: number | bigint, upload: number | bigint, rpc: number | bigint, task: number | bigint, sse: number | bigint, other: number | bigint, s2xx: number | bigint, s3xx: number | bigint, s4xx: number | bigint, s5xx: number | bigint, no_response: number | bigint, refused: number | bigint, not_found: number | bigint, aborted: number | bigint, error_share: number, refused_share: number, ttfb_p50: gc.core.duration, ttfb_p95: gc.core.duration, ttfb_p99: gc.core.duration, duration_p50: gc.core.duration, duration_p95: gc.core.duration, duration_max: gc.core.duration, transfer_mean: gc.core.duration, request_bytes: number | bigint, response_bytes: number | bigint, response_mean: number}): HttpStats;
     }
-    namespace Severity  {
-      type Field = "info"|"warning"|"danger";
-    }
-
-    class HttpPoint extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::HttpPoint';
-      static readonly $fields: HttpPoint.$Fields;
-      time: gc.core.time;
-      stats: gc.explorer_index.HttpStats;
-      constructor(time: gc.core.time, stats: gc.explorer_index.HttpStats);
-      static createFrom(fields: {time: gc.core.time, stats: gc.explorer_index.HttpStats}): HttpPoint;
-    }
-    namespace HttpPoint {
+    namespace HttpStats {
       interface $Fields {
-        time: 0;
-        stats: 1;
+        requests: 0;
+        file: 1;
+        upload: 2;
+        rpc: 3;
+        task: 4;
+        sse: 5;
+        other: 6;
+        s2xx: 7;
+        s3xx: 8;
+        s4xx: 9;
+        s5xx: 10;
+        no_response: 11;
+        refused: 12;
+        not_found: 13;
+        aborted: 14;
+        error_share: 15;
+        refused_share: 16;
+        ttfb_p50: 17;
+        ttfb_p95: 18;
+        ttfb_p99: 19;
+        duration_p50: 20;
+        duration_p95: 21;
+        duration_max: 22;
+        transfer_mean: 23;
+        request_bytes: 24;
+        response_bytes: 25;
+        response_mean: 26;
       }
     }
 
-    class ErrorGroup extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::ErrorGroup';
-      static readonly $fields: ErrorGroup.$Fields;
-      key: string;
-      src: string | null;
-      message: string;
-      frame: string | null;
-      first: gc.core.time;
-      last: gc.core.time;
-      count: number | bigint;
-      out_of_cache: boolean;
-      hours: gc.core.nodeTime<number | bigint>;
-      recent: globalThis.Array<gc.explorer_index.ErrorSample>;
-      constructor(key: string, src: string | null, message: string, frame: string | null, first: gc.core.time, last: gc.core.time, count: number | bigint, out_of_cache: boolean, hours: gc.core.nodeTime<number | bigint>, recent: globalThis.Array<gc.explorer_index.ErrorSample>);
-      static createFrom(fields: {key: string, src?: string | null, message: string, frame?: string | null, first: gc.core.time, last: gc.core.time, count: number | bigint, out_of_cache: boolean, hours: gc.core.nodeTime<number | bigint>, recent: globalThis.Array<gc.explorer_index.ErrorSample>}): ErrorGroup;
+    class DeploymentView extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::DeploymentView';
+      static readonly $fields: DeploymentView.$Fields;
+      time: gc.core.time;
+      runtime: string;
+      program: string | null;
+      previous_runtime: string | null;
+      previous_program: string | null;
+      tasks: number | bigint;
+      calls: number | bigint;
+      constructor(time: gc.core.time, runtime: string, program: string | null, previous_runtime: string | null, previous_program: string | null, tasks: number | bigint, calls: number | bigint);
+      static createFrom(fields: {time: gc.core.time, runtime: string, program?: string | null, previous_runtime?: string | null, previous_program?: string | null, tasks: number | bigint, calls: number | bigint}): DeploymentView;
     }
-    namespace ErrorGroup {
+    namespace DeploymentView {
       interface $Fields {
-        key: 0;
-        src: 1;
-        message: 2;
-        frame: 3;
-        first: 4;
-        last: 5;
-        count: 6;
-        out_of_cache: 7;
-        hours: 8;
-        recent: 9;
+        time: 0;
+        runtime: 1;
+        program: 2;
+        previous_runtime: 3;
+        previous_program: 4;
+        tasks: 5;
+        calls: 6;
+      }
+    }
+
+    class TaskDeploymentView extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::TaskDeploymentView';
+      static readonly $fields: TaskDeploymentView.$Fields;
+      time: gc.core.time;
+      runtime: string;
+      program: string | null;
+      stats: gc.explorer_index.TaskStats;
+      constructor(time: gc.core.time, runtime: string, program: string | null, stats: gc.explorer_index.TaskStats);
+      static createFrom(fields: {time: gc.core.time, runtime: string, program?: string | null, stats: gc.explorer_index.TaskStats}): TaskDeploymentView;
+    }
+    namespace TaskDeploymentView {
+      interface $Fields {
+        time: 0;
+        runtime: 1;
+        program: 2;
+        stats: 3;
+      }
+    }
+
+    class Cursor extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::Cursor';
+      static readonly $fields: Cursor.$Fields;
+      file: string;
+      pos: number | bigint;
+      records: number | bigint;
+      skipped: number | bigint;
+      first_record: gc.core.time | null;
+      last_record: gc.core.time | null;
+      constructor(file: string, pos: number | bigint, records: number | bigint, skipped: number | bigint, first_record?: gc.core.time | null, last_record?: gc.core.time | null);
+      static createFrom(fields: {file: string, pos: number | bigint, records: number | bigint, skipped: number | bigint, first_record?: gc.core.time | null, last_record?: gc.core.time | null}): Cursor;
+    }
+    namespace Cursor {
+      interface $Fields {
+        file: 0;
+        pos: 1;
+        records: 2;
+        skipped: 3;
+        first_record: 4;
+        last_record: 5;
+      }
+    }
+
+    class WorldSummary extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::WorldSummary';
+      static readonly $fields: WorldSummary.$Fields;
+      id: number | bigint;
+      name: string | null;
+      mode: gc.runtime.WorldMode | null;
+      base: string | null;
+      created: gc.core.time | null;
+      removed: gc.core.time | null;
+      creator_id: number | bigint | null;
+      creator: string | null;
+      calls: number | bigint;
+      errors: number | bigint;
+      run: gc.core.duration;
+      run_s: number;
+      written: number | bigint;
+      users: number | bigint;
+      last_active: gc.core.time | null;
+      constructor(id: number | bigint, name: string | null, mode: gc.runtime.WorldMode | null, base: string | null, created: gc.core.time | null, removed: gc.core.time | null, creator_id: number | bigint | null, creator: string | null, calls: number | bigint, errors: number | bigint, run: gc.core.duration, run_s: number, written: number | bigint, users: number | bigint, last_active?: gc.core.time | null);
+      static createFrom(fields: {id: number | bigint, name?: string | null, mode?: gc.runtime.WorldMode | null, base?: string | null, created?: gc.core.time | null, removed?: gc.core.time | null, creator_id?: number | bigint | null, creator?: string | null, calls: number | bigint, errors: number | bigint, run: gc.core.duration, run_s: number, written: number | bigint, users: number | bigint, last_active?: gc.core.time | null}): WorldSummary;
+    }
+    namespace WorldSummary {
+      interface $Fields {
+        id: 0;
+        name: 1;
+        mode: 2;
+        base: 3;
+        created: 4;
+        removed: 5;
+        creator_id: 6;
+        creator: 7;
+        calls: 8;
+        errors: 9;
+        run: 10;
+        run_s: 11;
+        written: 12;
+        users: 13;
+        last_active: 14;
+      }
+    }
+
+    class Ingest extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::Ingest';
+      static readonly $fields: Ingest.$Fields;
+      last_tick: gc.core.time | null;
+      last_prune: gc.core.time | null;
+      constructor(last_tick?: gc.core.time | null, last_prune?: gc.core.time | null);
+      static createFrom(fields: {last_tick?: gc.core.time | null, last_prune?: gc.core.time | null}): Ingest;
+    }
+    namespace Ingest {
+      interface $Fields {
+        last_tick: 0;
+        last_prune: 1;
+      }
+    }
+
+    class Point extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::Point';
+      static readonly $fields: Point.$Fields;
+      x: number;
+      y: number;
+      constructor(x: number, y: number);
+      static createFrom(fields: {x: number, y: number}): Point;
+    }
+    namespace Point {
+      interface $Fields {
+        x: 0;
+        y: 1;
+      }
+    }
+
+    class UserPoint extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::UserPoint';
+      static readonly $fields: UserPoint.$Fields;
+      time: gc.core.time;
+      calls: number | bigint;
+      errors: number | bigint;
+      constructor(time: gc.core.time, calls: number | bigint, errors: number | bigint);
+      static createFrom(fields: {time: gc.core.time, calls: number | bigint, errors: number | bigint}): UserPoint;
+    }
+    namespace UserPoint {
+      interface $Fields {
+        time: 0;
+        calls: 1;
+        errors: 2;
+      }
+    }
+
+    class Windows extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::Windows';
+      static readonly $fields: Windows.$Fields;
+      from: gc.core.time;
+      width: gc.core.duration;
+      count: number | bigint;
+      constructor(from: gc.core.time, width: gc.core.duration, count: number | bigint);
+      static createFrom(fields: {from: gc.core.time, width: gc.core.duration, count: number | bigint}): Windows;
+    }
+    namespace Windows {
+      interface $Fields {
+        from: 0;
+        width: 1;
+        count: 2;
+      }
+    }
+
+    class ErrorSample extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::ErrorSample';
+      static readonly $fields: ErrorSample.$Fields;
+      time: gc.core.time;
+      task_id: number | bigint | null;
+      user_id: number | bigint | null;
+      message: string;
+      constructor(time: gc.core.time, task_id: number | bigint | null, user_id: number | bigint | null, message: string);
+      static createFrom(fields: {time: gc.core.time, task_id?: number | bigint | null, user_id?: number | bigint | null, message: string}): ErrorSample;
+    }
+    namespace ErrorSample {
+      interface $Fields {
+        time: 0;
+        task_id: 1;
+        user_id: 2;
+        message: 3;
+      }
+    }
+
+    class HostAcc extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::HostAcc';
+      static readonly $fields: HostAcc.$Fields;
+      samples: number | bigint;
+      sum: gc.explorer_index.HostSample;
+      max: gc.explorer_index.HostSample;
+      last: gc.explorer_index.HostSample;
+      last_time: gc.core.time | null;
+      constructor(samples: number | bigint, sum: gc.explorer_index.HostSample, max: gc.explorer_index.HostSample, last: gc.explorer_index.HostSample, last_time?: gc.core.time | null);
+      static createFrom(fields: {samples: number | bigint, sum: gc.explorer_index.HostSample, max: gc.explorer_index.HostSample, last: gc.explorer_index.HostSample, last_time?: gc.core.time | null}): HostAcc;
+    }
+    namespace HostAcc {
+      interface $Fields {
+        samples: 0;
+        sum: 1;
+        max: 2;
+        last: 3;
+        last_time: 4;
+      }
+    }
+
+    class TaskSeries extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::TaskSeries';
+      static readonly $fields: TaskSeries.$Fields;
+      name: string;
+      first_seen: gc.core.time;
+      last_seen: gc.core.time;
+      calls: number | bigint;
+      minutes: gc.core.nodeTime<gc.explorer_index.TaskBucket>;
+      hours: gc.core.nodeTime<gc.explorer_index.TaskBucket>;
+      worker_class: string | null;
+      constructor(name: string, first_seen: gc.core.time, last_seen: gc.core.time, calls: number | bigint, minutes: gc.core.nodeTime<gc.explorer_index.TaskBucket>, hours: gc.core.nodeTime<gc.explorer_index.TaskBucket>, worker_class?: string | null);
+      static createFrom(fields: {name: string, first_seen: gc.core.time, last_seen: gc.core.time, calls: number | bigint, minutes: gc.core.nodeTime<gc.explorer_index.TaskBucket>, hours: gc.core.nodeTime<gc.explorer_index.TaskBucket>, worker_class?: string | null}): TaskSeries;
+    }
+    namespace TaskSeries {
+      interface $Fields {
+        name: 0;
+        first_seen: 1;
+        last_seen: 2;
+        calls: 3;
+        minutes: 4;
+        hours: 5;
+        worker_class: 6;
       }
     }
 
@@ -5527,84 +6018,178 @@ declare namespace gc {
       }
     }
 
-    class HostPoint extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::HostPoint';
-      static readonly $fields: HostPoint.$Fields;
-      time: gc.core.time;
-      to: gc.core.time | null;
-      samples: number | bigint;
-      cores: number | bigint;
-      cpu: number;
-      load: number;
-      os_memory_total: number | bigint;
-      os_memory_used: number | bigint;
-      os_memory_used_max: number | bigint;
-      resident: number | bigint;
-      resident_max: number | bigint;
-      malloc: number | bigint;
-      memory_drift: number | bigint;
-      disk_free: number | bigint;
-      disk_meta: number | bigint;
-      store_size: number | bigint;
-      fragmentation: number;
-      worst_zone_ratio: number;
-      bin_cache: number | bigint;
-      io_read: number;
-      io_write: number;
-      store_read: number;
-      store_write: number;
-      http_in: number;
-      http_out: number;
-      files_served: number | bigint;
-      files_pushed: number | bigint;
-      tasks_live: number;
-      tasks_live_max: number | bigint;
-      http_connections_max: number | bigint;
-      sse_subscribers_max: number | bigint;
-      off_cpu: number | null;
-      small: gc.explorer_index.HostClassPoint;
-      medium: gc.explorer_index.HostClassPoint;
-      large: gc.explorer_index.HostClassPoint;
-      constructor(time: gc.core.time, to: gc.core.time | null, samples: number | bigint, cores: number | bigint, cpu: number, load: number, os_memory_total: number | bigint, os_memory_used: number | bigint, os_memory_used_max: number | bigint, resident: number | bigint, resident_max: number | bigint, malloc: number | bigint, memory_drift: number | bigint, disk_free: number | bigint, disk_meta: number | bigint, store_size: number | bigint, fragmentation: number, worst_zone_ratio: number, bin_cache: number | bigint, io_read: number, io_write: number, store_read: number, store_write: number, http_in: number, http_out: number, files_served: number | bigint, files_pushed: number | bigint, tasks_live: number, tasks_live_max: number | bigint, http_connections_max: number | bigint, sse_subscribers_max: number | bigint, off_cpu: number | null, small: gc.explorer_index.HostClassPoint, medium: gc.explorer_index.HostClassPoint, large: gc.explorer_index.HostClassPoint);
-      static createFrom(fields: {time: gc.core.time, to?: gc.core.time | null, samples: number | bigint, cores: number | bigint, cpu: number, load: number, os_memory_total: number | bigint, os_memory_used: number | bigint, os_memory_used_max: number | bigint, resident: number | bigint, resident_max: number | bigint, malloc: number | bigint, memory_drift: number | bigint, disk_free: number | bigint, disk_meta: number | bigint, store_size: number | bigint, fragmentation: number, worst_zone_ratio: number, bin_cache: number | bigint, io_read: number, io_write: number, store_read: number, store_write: number, http_in: number, http_out: number, files_served: number | bigint, files_pushed: number | bigint, tasks_live: number, tasks_live_max: number | bigint, http_connections_max: number | bigint, sse_subscribers_max: number | bigint, off_cpu?: number | null, small: gc.explorer_index.HostClassPoint, medium: gc.explorer_index.HostClassPoint, large: gc.explorer_index.HostClassPoint}): HostPoint;
+    class ErrorView extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::ErrorView';
+      static readonly $fields: ErrorView.$Fields;
+      key: string;
+      src: string | null;
+      message: string;
+      frame: string | null;
+      first: gc.core.time;
+      last: gc.core.time;
+      count: number | bigint;
+      total: number | bigint;
+      out_of_cache: boolean;
+      recent: globalThis.Array<gc.explorer_index.ErrorSample>;
+      worker_class: string | null;
+      constructor(key: string, src: string | null, message: string, frame: string | null, first: gc.core.time, last: gc.core.time, count: number | bigint, total: number | bigint, out_of_cache: boolean, recent: globalThis.Array<gc.explorer_index.ErrorSample>, worker_class?: string | null);
+      static createFrom(fields: {key: string, src?: string | null, message: string, frame?: string | null, first: gc.core.time, last: gc.core.time, count: number | bigint, total: number | bigint, out_of_cache: boolean, recent: globalThis.Array<gc.explorer_index.ErrorSample>, worker_class?: string | null}): ErrorView;
     }
-    namespace HostPoint {
+    namespace ErrorView {
       interface $Fields {
-        time: 0;
-        to: 1;
-        samples: 2;
-        cores: 3;
-        cpu: 4;
-        load: 5;
-        os_memory_total: 6;
-        os_memory_used: 7;
-        os_memory_used_max: 8;
-        resident: 9;
-        resident_max: 10;
-        malloc: 11;
-        memory_drift: 12;
-        disk_free: 13;
-        disk_meta: 14;
-        store_size: 15;
-        fragmentation: 16;
-        worst_zone_ratio: 17;
-        bin_cache: 18;
-        io_read: 19;
-        io_write: 20;
-        store_read: 21;
-        store_write: 22;
-        http_in: 23;
-        http_out: 24;
-        files_served: 25;
-        files_pushed: 26;
-        tasks_live: 27;
-        tasks_live_max: 28;
-        http_connections_max: 29;
-        sse_subscribers_max: 30;
-        off_cpu: 31;
-        small: 32;
-        medium: 33;
-        large: 34;
+        key: 0;
+        src: 1;
+        message: 2;
+        frame: 3;
+        first: 4;
+        last: 5;
+        count: 6;
+        total: 7;
+        out_of_cache: 8;
+        recent: 9;
+        worker_class: 10;
+      }
+    }
+
+    class StreamStatus extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::StreamStatus';
+      static readonly $fields: StreamStatus.$Fields;
+      bytes: number | bigint;
+      lag: number | bigint;
+      records: number | bigint;
+      skipped: number | bigint;
+      first_record: gc.core.time | null;
+      last_record: gc.core.time | null;
+      live: boolean;
+      constructor(bytes: number | bigint, lag: number | bigint, records: number | bigint, skipped: number | bigint, first_record: gc.core.time | null, last_record: gc.core.time | null, live: boolean);
+      static createFrom(fields: {bytes: number | bigint, lag: number | bigint, records: number | bigint, skipped: number | bigint, first_record?: gc.core.time | null, last_record?: gc.core.time | null, live: boolean}): StreamStatus;
+    }
+    namespace StreamStatus {
+      interface $Fields {
+        bytes: 0;
+        lag: 1;
+        records: 2;
+        skipped: 3;
+        first_record: 4;
+        last_record: 5;
+        live: 6;
+      }
+    }
+
+    class Severity extends gc.sdk.GCEnum {
+      static readonly _type = 'explorer_index::Severity';
+      static readonly $fields: Severity[];
+      key: Severity.Field;
+      constructor(type: gc.sdk.AbiType, offset: number, key: Severity.Field);
+      static info: Severity;
+      static warning: Severity;
+      static danger: Severity;
+    }
+    namespace Severity  {
+      type Field = "info"|"warning"|"danger";
+    }
+
+    class Sketch extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::Sketch';
+    }
+
+    class WorldUser extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::WorldUser';
+      static readonly $fields: WorldUser.$Fields;
+      user_id: number | bigint;
+      name: string | null;
+      calls: number | bigint;
+      errors: number | bigint;
+      run_s: number;
+      last_active: gc.core.time | null;
+      constructor(user_id: number | bigint, name: string | null, calls: number | bigint, errors: number | bigint, run_s: number, last_active?: gc.core.time | null);
+      static createFrom(fields: {user_id: number | bigint, name?: string | null, calls: number | bigint, errors: number | bigint, run_s: number, last_active?: gc.core.time | null}): WorldUser;
+    }
+    namespace WorldUser {
+      interface $Fields {
+        user_id: 0;
+        name: 1;
+        calls: 2;
+        errors: 3;
+        run_s: 4;
+        last_active: 5;
+      }
+    }
+
+    class Status extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::Status';
+      static readonly $fields: Status.$Fields;
+      started: boolean;
+      config: gc.explorer_index.Config;
+      last_tick: gc.core.time | null;
+      log: gc.explorer_index.StreamStatus;
+      task_metrics: gc.explorer_index.StreamStatus;
+      host_metrics: gc.explorer_index.StreamStatus;
+      http_metrics: gc.explorer_index.StreamStatus;
+      tasks: number | bigint;
+      deployments: number | bigint;
+      constructor(started: boolean, config: gc.explorer_index.Config, last_tick: gc.core.time | null, log: gc.explorer_index.StreamStatus, task_metrics: gc.explorer_index.StreamStatus, host_metrics: gc.explorer_index.StreamStatus, http_metrics: gc.explorer_index.StreamStatus, tasks: number | bigint, deployments: number | bigint);
+      static createFrom(fields: {started: boolean, config: gc.explorer_index.Config, last_tick?: gc.core.time | null, log: gc.explorer_index.StreamStatus, task_metrics: gc.explorer_index.StreamStatus, host_metrics: gc.explorer_index.StreamStatus, http_metrics: gc.explorer_index.StreamStatus, tasks: number | bigint, deployments: number | bigint}): Status;
+    }
+    namespace Status {
+      interface $Fields {
+        started: 0;
+        config: 1;
+        last_tick: 2;
+        log: 3;
+        task_metrics: 4;
+        host_metrics: 5;
+        http_metrics: 6;
+        tasks: 7;
+        deployments: 8;
+      }
+    }
+
+    class UserCounts extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::UserCounts';
+      static readonly $fields: UserCounts.$Fields;
+      calls: number | bigint;
+      errors: number | bigint;
+      run: number | bigint;
+      constructor(calls: number | bigint, errors: number | bigint, run: number | bigint);
+      static createFrom(fields: {calls: number | bigint, errors: number | bigint, run: number | bigint}): UserCounts;
+    }
+    namespace UserCounts {
+      interface $Fields {
+        calls: 0;
+        errors: 1;
+        run: 2;
+      }
+    }
+
+    class Finding extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::Finding';
+      static readonly $fields: Finding.$Fields;
+      kind: gc.explorer_index.FindingKind;
+      severity: gc.explorer_index.Severity;
+      task: string | null;
+      worker_class: string | null;
+      route: string | null;
+      value: number;
+      reference: number | null;
+      calls: number | bigint | null;
+      value_is: string | null;
+      reference_is: string | null;
+      constructor(kind: gc.explorer_index.FindingKind, severity: gc.explorer_index.Severity, task: string | null, worker_class: string | null, route: string | null, value: number, reference?: number | null, calls?: number | bigint | null, value_is?: string | null, reference_is?: string | null);
+      static createFrom(fields: {kind: gc.explorer_index.FindingKind, severity: gc.explorer_index.Severity, task?: string | null, worker_class?: string | null, route?: string | null, value: number, reference?: number | null, calls?: number | bigint | null, value_is?: string | null, reference_is?: string | null}): Finding;
+    }
+    namespace Finding {
+      interface $Fields {
+        kind: 0;
+        severity: 1;
+        task: 2;
+        worker_class: 3;
+        route: 4;
+        value: 5;
+        reference: 6;
+        calls: 7;
+        value_is: 8;
+        reference_is: 9;
       }
     }
 
@@ -5620,31 +6205,6 @@ declare namespace gc {
     }
     namespace Verdict  {
       type Field = "slower"|"faster"|"unchanged"|"pending";
-    }
-
-    class TaskSeries extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::TaskSeries';
-      static readonly $fields: TaskSeries.$Fields;
-      name: string;
-      first_seen: gc.core.time;
-      last_seen: gc.core.time;
-      calls: number | bigint;
-      minutes: gc.core.nodeTime<gc.explorer_index.TaskBucket>;
-      hours: gc.core.nodeTime<gc.explorer_index.TaskBucket>;
-      worker_class: string | null;
-      constructor(name: string, first_seen: gc.core.time, last_seen: gc.core.time, calls: number | bigint, minutes: gc.core.nodeTime<gc.explorer_index.TaskBucket>, hours: gc.core.nodeTime<gc.explorer_index.TaskBucket>, worker_class?: string | null);
-      static createFrom(fields: {name: string, first_seen: gc.core.time, last_seen: gc.core.time, calls: number | bigint, minutes: gc.core.nodeTime<gc.explorer_index.TaskBucket>, hours: gc.core.nodeTime<gc.explorer_index.TaskBucket>, worker_class?: string | null}): TaskSeries;
-    }
-    namespace TaskSeries {
-      interface $Fields {
-        name: 0;
-        first_seen: 1;
-        last_seen: 2;
-        calls: 3;
-        minutes: 4;
-        hours: 5;
-        worker_class: 6;
-      }
     }
 
     class FindingKind extends gc.sdk.GCEnum {
@@ -5681,26 +6241,47 @@ declare namespace gc {
       type Field = "task_over_budget"|"commit_over_budget"|"out_of_cache_errors"|"task_from_disk"|"task_read_waste"|"task_fusion_conflicts"|"task_exceptions"|"class_saturated"|"workers_off_cpu"|"disk_in_path"|"page_cache_serving"|"host_memory_full"|"disk_filling"|"memory_drift_growing"|"store_fragmented"|"zone_cache_full"|"log_large"|"task_metrics_missing"|"host_metrics_missing"|"http_server_errors"|"http_refused"|"http_not_found"|"http_aborted"|"http_slow_transfer";
     }
 
-    class Cursor extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::Cursor';
-      static readonly $fields: Cursor.$Fields;
-      file: string;
-      pos: number | bigint;
-      records: number | bigint;
-      skipped: number | bigint;
-      first_record: gc.core.time | null;
-      last_record: gc.core.time | null;
-      constructor(file: string, pos: number | bigint, records: number | bigint, skipped: number | bigint, first_record?: gc.core.time | null, last_record?: gc.core.time | null);
-      static createFrom(fields: {file: string, pos: number | bigint, records: number | bigint, skipped: number | bigint, first_record?: gc.core.time | null, last_record?: gc.core.time | null}): Cursor;
+    class HttpPoint extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::HttpPoint';
+      static readonly $fields: HttpPoint.$Fields;
+      time: gc.core.time;
+      stats: gc.explorer_index.HttpStats;
+      constructor(time: gc.core.time, stats: gc.explorer_index.HttpStats);
+      static createFrom(fields: {time: gc.core.time, stats: gc.explorer_index.HttpStats}): HttpPoint;
     }
-    namespace Cursor {
+    namespace HttpPoint {
       interface $Fields {
-        file: 0;
-        pos: 1;
-        records: 2;
-        skipped: 3;
-        first_record: 4;
-        last_record: 5;
+        time: 0;
+        stats: 1;
+      }
+    }
+
+    class WorldSeries extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::WorldSeries';
+      static readonly $fields: WorldSeries.$Fields;
+      id: number | bigint;
+      name: string | null;
+      mode: gc.runtime.WorldMode | null;
+      base: string | null;
+      created: gc.core.time | null;
+      removed: gc.core.time | null;
+      creator_id: number | bigint | null;
+      hours: gc.core.nodeTime<gc.explorer_index.WorldCounts>;
+      users: gc.core.nodeIndex<number | bigint, gc.core.nodeTime<gc.explorer_index.UserCounts>>;
+      constructor(id: number | bigint, name: string | null, mode: gc.runtime.WorldMode | null, base: string | null, created: gc.core.time | null, removed: gc.core.time | null, creator_id: number | bigint | null, hours: gc.core.nodeTime<gc.explorer_index.WorldCounts>, users: gc.core.nodeIndex<number | bigint, gc.core.nodeTime<gc.explorer_index.UserCounts>>);
+      static createFrom(fields: {id: number | bigint, name?: string | null, mode?: gc.runtime.WorldMode | null, base?: string | null, created?: gc.core.time | null, removed?: gc.core.time | null, creator_id?: number | bigint | null, hours: gc.core.nodeTime<gc.explorer_index.WorldCounts>, users: gc.core.nodeIndex<number | bigint, gc.core.nodeTime<gc.explorer_index.UserCounts>>}): WorldSeries;
+    }
+    namespace WorldSeries {
+      interface $Fields {
+        id: 0;
+        name: 1;
+        mode: 2;
+        base: 3;
+        created: 4;
+        removed: 5;
+        creator_id: 6;
+        hours: 7;
+        users: 8;
       }
     }
 
@@ -5791,372 +6372,27 @@ declare namespace gc {
       }
     }
 
-    class StreamStatus extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::StreamStatus';
-      static readonly $fields: StreamStatus.$Fields;
-      bytes: number | bigint;
-      lag: number | bigint;
-      records: number | bigint;
-      skipped: number | bigint;
-      first_record: gc.core.time | null;
-      last_record: gc.core.time | null;
-      live: boolean;
-      constructor(bytes: number | bigint, lag: number | bigint, records: number | bigint, skipped: number | bigint, first_record: gc.core.time | null, last_record: gc.core.time | null, live: boolean);
-      static createFrom(fields: {bytes: number | bigint, lag: number | bigint, records: number | bigint, skipped: number | bigint, first_record?: gc.core.time | null, last_record?: gc.core.time | null, live: boolean}): StreamStatus;
-    }
-    namespace StreamStatus {
-      interface $Fields {
-        bytes: 0;
-        lag: 1;
-        records: 2;
-        skipped: 3;
-        first_record: 4;
-        last_record: 5;
-        live: 6;
-      }
-    }
-
-    class WorldPoint extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::WorldPoint';
-      static readonly $fields: WorldPoint.$Fields;
-      time: gc.core.time;
-      calls: number | bigint;
-      errors: number | bigint;
-      run_s: number;
-      constructor(time: gc.core.time, calls: number | bigint, errors: number | bigint, run_s: number);
-      static createFrom(fields: {time: gc.core.time, calls: number | bigint, errors: number | bigint, run_s: number}): WorldPoint;
-    }
-    namespace WorldPoint {
-      interface $Fields {
-        time: 0;
-        calls: 1;
-        errors: 2;
-        run_s: 3;
-      }
-    }
-
-    class Point extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::Point';
-      static readonly $fields: Point.$Fields;
-      x: number;
-      y: number;
-      constructor(x: number, y: number);
-      static createFrom(fields: {x: number, y: number}): Point;
-    }
-    namespace Point {
-      interface $Fields {
-        x: 0;
-        y: 1;
-      }
-    }
-
-    class Ingest extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::Ingest';
-      static readonly $fields: Ingest.$Fields;
-      last_tick: gc.core.time | null;
-      last_prune: gc.core.time | null;
-      constructor(last_tick?: gc.core.time | null, last_prune?: gc.core.time | null);
-      static createFrom(fields: {last_tick?: gc.core.time | null, last_prune?: gc.core.time | null}): Ingest;
-    }
-    namespace Ingest {
-      interface $Fields {
-        last_tick: 0;
-        last_prune: 1;
-      }
-    }
-
-    class TaskDeploymentView extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::TaskDeploymentView';
-      static readonly $fields: TaskDeploymentView.$Fields;
-      time: gc.core.time;
-      runtime: string;
-      program: string | null;
-      stats: gc.explorer_index.TaskStats;
-      constructor(time: gc.core.time, runtime: string, program: string | null, stats: gc.explorer_index.TaskStats);
-      static createFrom(fields: {time: gc.core.time, runtime: string, program?: string | null, stats: gc.explorer_index.TaskStats}): TaskDeploymentView;
-    }
-    namespace TaskDeploymentView {
-      interface $Fields {
-        time: 0;
-        runtime: 1;
-        program: 2;
-        stats: 3;
-      }
-    }
-
-    class RunMinute extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::RunMinute';
-      static readonly $fields: RunMinute.$Fields;
-      time: gc.core.time;
-      calls: number | bigint;
-      errors: number | bigint;
-      run_mean: number | bigint;
-      constructor(time: gc.core.time, calls: number | bigint, errors: number | bigint, run_mean: number | bigint);
-      static createFrom(fields: {time: gc.core.time, calls: number | bigint, errors: number | bigint, run_mean: number | bigint}): RunMinute;
-    }
-    namespace RunMinute {
-      interface $Fields {
-        time: 0;
-        calls: 1;
-        errors: 2;
-        run_mean: 3;
-      }
-    }
-
-    class WorldSummary extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::WorldSummary';
-      static readonly $fields: WorldSummary.$Fields;
-      id: number | bigint;
-      name: string | null;
-      mode: gc.runtime.WorldMode | null;
-      base: string | null;
-      created: gc.core.time | null;
-      removed: gc.core.time | null;
-      creator_id: number | bigint | null;
-      creator: string | null;
-      calls: number | bigint;
-      errors: number | bigint;
-      run: gc.core.duration;
-      run_s: number;
-      written: number | bigint;
-      users: number | bigint;
-      last_active: gc.core.time | null;
-      constructor(id: number | bigint, name: string | null, mode: gc.runtime.WorldMode | null, base: string | null, created: gc.core.time | null, removed: gc.core.time | null, creator_id: number | bigint | null, creator: string | null, calls: number | bigint, errors: number | bigint, run: gc.core.duration, run_s: number, written: number | bigint, users: number | bigint, last_active?: gc.core.time | null);
-      static createFrom(fields: {id: number | bigint, name?: string | null, mode?: gc.runtime.WorldMode | null, base?: string | null, created?: gc.core.time | null, removed?: gc.core.time | null, creator_id?: number | bigint | null, creator?: string | null, calls: number | bigint, errors: number | bigint, run: gc.core.duration, run_s: number, written: number | bigint, users: number | bigint, last_active?: gc.core.time | null}): WorldSummary;
-    }
-    namespace WorldSummary {
-      interface $Fields {
-        id: 0;
-        name: 1;
-        mode: 2;
-        base: 3;
-        created: 4;
-        removed: 5;
-        creator_id: 6;
-        creator: 7;
-        calls: 8;
-        errors: 9;
-        run: 10;
-        run_s: 11;
-        written: 12;
-        users: 13;
-        last_active: 14;
-      }
-    }
-
-    class Status extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::Status';
-      static readonly $fields: Status.$Fields;
-      started: boolean;
-      config: gc.explorer_index.Config;
-      last_tick: gc.core.time | null;
-      log: gc.explorer_index.StreamStatus;
-      task_metrics: gc.explorer_index.StreamStatus;
-      host_metrics: gc.explorer_index.StreamStatus;
-      http_metrics: gc.explorer_index.StreamStatus;
-      tasks: number | bigint;
-      deployments: number | bigint;
-      constructor(started: boolean, config: gc.explorer_index.Config, last_tick: gc.core.time | null, log: gc.explorer_index.StreamStatus, task_metrics: gc.explorer_index.StreamStatus, host_metrics: gc.explorer_index.StreamStatus, http_metrics: gc.explorer_index.StreamStatus, tasks: number | bigint, deployments: number | bigint);
-      static createFrom(fields: {started: boolean, config: gc.explorer_index.Config, last_tick?: gc.core.time | null, log: gc.explorer_index.StreamStatus, task_metrics: gc.explorer_index.StreamStatus, host_metrics: gc.explorer_index.StreamStatus, http_metrics: gc.explorer_index.StreamStatus, tasks: number | bigint, deployments: number | bigint}): Status;
-    }
-    namespace Status {
-      interface $Fields {
-        started: 0;
-        config: 1;
-        last_tick: 2;
-        log: 3;
-        task_metrics: 4;
-        host_metrics: 5;
-        http_metrics: 6;
-        tasks: 7;
-        deployments: 8;
-      }
-    }
-
-    class DeploymentView extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::DeploymentView';
-      static readonly $fields: DeploymentView.$Fields;
-      time: gc.core.time;
-      runtime: string;
-      program: string | null;
-      previous_runtime: string | null;
-      previous_program: string | null;
-      tasks: number | bigint;
-      calls: number | bigint;
-      constructor(time: gc.core.time, runtime: string, program: string | null, previous_runtime: string | null, previous_program: string | null, tasks: number | bigint, calls: number | bigint);
-      static createFrom(fields: {time: gc.core.time, runtime: string, program?: string | null, previous_runtime?: string | null, previous_program?: string | null, tasks: number | bigint, calls: number | bigint}): DeploymentView;
-    }
-    namespace DeploymentView {
-      interface $Fields {
-        time: 0;
-        runtime: 1;
-        program: 2;
-        previous_runtime: 3;
-        previous_program: 4;
-        tasks: 5;
-        calls: 6;
-      }
-    }
-
-    class HttpStats extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::HttpStats';
-      static readonly $fields: HttpStats.$Fields;
-      requests: number | bigint;
-      file: number | bigint;
-      upload: number | bigint;
-      rpc: number | bigint;
-      task: number | bigint;
-      sse: number | bigint;
-      other: number | bigint;
-      s2xx: number | bigint;
-      s3xx: number | bigint;
-      s4xx: number | bigint;
-      s5xx: number | bigint;
-      no_response: number | bigint;
-      refused: number | bigint;
-      not_found: number | bigint;
-      aborted: number | bigint;
-      error_share: number;
-      refused_share: number;
-      ttfb_p50: gc.core.duration;
-      ttfb_p95: gc.core.duration;
-      ttfb_p99: gc.core.duration;
-      duration_p50: gc.core.duration;
-      duration_p95: gc.core.duration;
-      duration_max: gc.core.duration;
-      transfer_mean: gc.core.duration;
-      request_bytes: number | bigint;
-      response_bytes: number | bigint;
-      response_mean: number;
-      constructor(requests: number | bigint, file: number | bigint, upload: number | bigint, rpc: number | bigint, task: number | bigint, sse: number | bigint, other: number | bigint, s2xx: number | bigint, s3xx: number | bigint, s4xx: number | bigint, s5xx: number | bigint, no_response: number | bigint, refused: number | bigint, not_found: number | bigint, aborted: number | bigint, error_share: number, refused_share: number, ttfb_p50: gc.core.duration, ttfb_p95: gc.core.duration, ttfb_p99: gc.core.duration, duration_p50: gc.core.duration, duration_p95: gc.core.duration, duration_max: gc.core.duration, transfer_mean: gc.core.duration, request_bytes: number | bigint, response_bytes: number | bigint, response_mean: number);
-      static createFrom(fields: {requests: number | bigint, file: number | bigint, upload: number | bigint, rpc: number | bigint, task: number | bigint, sse: number | bigint, other: number | bigint, s2xx: number | bigint, s3xx: number | bigint, s4xx: number | bigint, s5xx: number | bigint, no_response: number | bigint, refused: number | bigint, not_found: number | bigint, aborted: number | bigint, error_share: number, refused_share: number, ttfb_p50: gc.core.duration, ttfb_p95: gc.core.duration, ttfb_p99: gc.core.duration, duration_p50: gc.core.duration, duration_p95: gc.core.duration, duration_max: gc.core.duration, transfer_mean: gc.core.duration, request_bytes: number | bigint, response_bytes: number | bigint, response_mean: number}): HttpStats;
-    }
-    namespace HttpStats {
-      interface $Fields {
-        requests: 0;
-        file: 1;
-        upload: 2;
-        rpc: 3;
-        task: 4;
-        sse: 5;
-        other: 6;
-        s2xx: 7;
-        s3xx: 8;
-        s4xx: 9;
-        s5xx: 10;
-        no_response: 11;
-        refused: 12;
-        not_found: 13;
-        aborted: 14;
-        error_share: 15;
-        refused_share: 16;
-        ttfb_p50: 17;
-        ttfb_p95: 18;
-        ttfb_p99: 19;
-        duration_p50: 20;
-        duration_p95: 21;
-        duration_max: 22;
-        transfer_mean: 23;
-        request_bytes: 24;
-        response_bytes: 25;
-        response_mean: 26;
-      }
-    }
-
-    class RecentRuns extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::RecentRuns';
-      static readonly $fields: RecentRuns.$Fields;
+    class TaskSummary extends gc.sdk.GCObject {
+      static readonly _type = 'explorer_index::TaskSummary';
+      static readonly $fields: TaskSummary.$Fields;
       name: string;
-      calls: number | bigint;
-      errors: number | bigint;
-      minutes: globalThis.Array<gc.explorer_index.RunMinute>;
-      constructor(name: string, calls: number | bigint, errors: number | bigint, minutes: globalThis.Array<gc.explorer_index.RunMinute>);
-      static createFrom(fields: {name: string, calls: number | bigint, errors: number | bigint, minutes: globalThis.Array<gc.explorer_index.RunMinute>}): RecentRuns;
+      first_seen: gc.core.time;
+      last_seen: gc.core.time;
+      stats: gc.explorer_index.TaskStats;
+      run_share: number;
+      worker_class: string | null;
+      constructor(name: string, first_seen: gc.core.time, last_seen: gc.core.time, stats: gc.explorer_index.TaskStats, run_share: number, worker_class?: string | null);
+      static createFrom(fields: {name: string, first_seen: gc.core.time, last_seen: gc.core.time, stats: gc.explorer_index.TaskStats, run_share: number, worker_class?: string | null}): TaskSummary;
     }
-    namespace RecentRuns {
+    namespace TaskSummary {
       interface $Fields {
         name: 0;
-        calls: 1;
-        errors: 2;
-        minutes: 3;
+        first_seen: 1;
+        last_seen: 2;
+        stats: 3;
+        run_share: 4;
+        worker_class: 5;
       }
-    }
-
-    class HostSample extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::HostSample';
-      static readonly $fields: HostSample.$Fields;
-      period: number | bigint;
-      cores: number | bigint;
-      load: number;
-      cpu_user: number | bigint;
-      cpu_system: number | bigint;
-      os_memory_total: number | bigint;
-      os_memory_used: number | bigint;
-      process_resident: number | bigint;
-      malloc_total: number | bigint;
-      memory_drift: number | bigint;
-      io_read: number | bigint;
-      io_write: number | bigint;
-      store_read: number | bigint;
-      store_write: number | bigint;
-      disk_free: number | bigint;
-      disk_meta: number | bigint;
-      tasks_live: number | bigint;
-      http_connections: number | bigint;
-      sse_subscribers: number | bigint;
-      http_bytes_in: number | bigint;
-      http_bytes_out: number | bigint;
-      files_served: number | bigint;
-      files_pushed: number | bigint;
-      zones_size: number | bigint;
-      zones_bin_cache: number | bigint;
-      zones_committed: number | bigint;
-      zones_written: number | bigint;
-      zones_worst_ratio: number;
-      small: gc.explorer_index.ClassSample;
-      medium: gc.explorer_index.ClassSample;
-      large: gc.explorer_index.ClassSample;
-      constructor(period: number | bigint, cores: number | bigint, load: number, cpu_user: number | bigint, cpu_system: number | bigint, os_memory_total: number | bigint, os_memory_used: number | bigint, process_resident: number | bigint, malloc_total: number | bigint, memory_drift: number | bigint, io_read: number | bigint, io_write: number | bigint, store_read: number | bigint, store_write: number | bigint, disk_free: number | bigint, disk_meta: number | bigint, tasks_live: number | bigint, http_connections: number | bigint, sse_subscribers: number | bigint, http_bytes_in: number | bigint, http_bytes_out: number | bigint, files_served: number | bigint, files_pushed: number | bigint, zones_size: number | bigint, zones_bin_cache: number | bigint, zones_committed: number | bigint, zones_written: number | bigint, zones_worst_ratio: number, small: gc.explorer_index.ClassSample, medium: gc.explorer_index.ClassSample, large: gc.explorer_index.ClassSample);
-      static createFrom(fields: {period: number | bigint, cores: number | bigint, load: number, cpu_user: number | bigint, cpu_system: number | bigint, os_memory_total: number | bigint, os_memory_used: number | bigint, process_resident: number | bigint, malloc_total: number | bigint, memory_drift: number | bigint, io_read: number | bigint, io_write: number | bigint, store_read: number | bigint, store_write: number | bigint, disk_free: number | bigint, disk_meta: number | bigint, tasks_live: number | bigint, http_connections: number | bigint, sse_subscribers: number | bigint, http_bytes_in: number | bigint, http_bytes_out: number | bigint, files_served: number | bigint, files_pushed: number | bigint, zones_size: number | bigint, zones_bin_cache: number | bigint, zones_committed: number | bigint, zones_written: number | bigint, zones_worst_ratio: number, small: gc.explorer_index.ClassSample, medium: gc.explorer_index.ClassSample, large: gc.explorer_index.ClassSample}): HostSample;
-    }
-    namespace HostSample {
-      interface $Fields {
-        period: 0;
-        cores: 1;
-        load: 2;
-        cpu_user: 3;
-        cpu_system: 4;
-        os_memory_total: 5;
-        os_memory_used: 6;
-        process_resident: 7;
-        malloc_total: 8;
-        memory_drift: 9;
-        io_read: 10;
-        io_write: 11;
-        store_read: 12;
-        store_write: 13;
-        disk_free: 14;
-        disk_meta: 15;
-        tasks_live: 16;
-        http_connections: 17;
-        sse_subscribers: 18;
-        http_bytes_in: 19;
-        http_bytes_out: 20;
-        files_served: 21;
-        files_pushed: 22;
-        zones_size: 23;
-        zones_bin_cache: 24;
-        zones_committed: 25;
-        zones_written: 26;
-        zones_worst_ratio: 27;
-        small: 28;
-        medium: 29;
-        large: 30;
-      }
-    }
-
-    class Sketch extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::Sketch';
     }
 
     class RouteSummary extends gc.sdk.GCObject {
@@ -6184,287 +6420,9 @@ declare namespace gc {
       }
     }
 
-    class Windows extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::Windows';
-      static readonly $fields: Windows.$Fields;
-      from: gc.core.time;
-      width: gc.core.duration;
-      count: number | bigint;
-      constructor(from: gc.core.time, width: gc.core.duration, count: number | bigint);
-      static createFrom(fields: {from: gc.core.time, width: gc.core.duration, count: number | bigint}): Windows;
-    }
-    namespace Windows {
-      interface $Fields {
-        from: 0;
-        width: 1;
-        count: 2;
-      }
-    }
-
-    class RouteSeries extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::RouteSeries';
-      static readonly $fields: RouteSeries.$Fields;
-      key: string;
-      kind: gc.runtime.HttpMetricKind;
-      own: boolean;
-      first_seen: gc.core.time;
-      last_seen: gc.core.time;
-      requests: number | bigint;
-      minutes: gc.core.nodeTime<gc.explorer_index.HttpCounts>;
-      hours: gc.core.nodeTime<gc.explorer_index.HttpCounts>;
-      constructor(key: string, kind: gc.runtime.HttpMetricKind, own: boolean, first_seen: gc.core.time, last_seen: gc.core.time, requests: number | bigint, minutes: gc.core.nodeTime<gc.explorer_index.HttpCounts>, hours: gc.core.nodeTime<gc.explorer_index.HttpCounts>);
-      static createFrom(fields: {key: string, kind: gc.runtime.HttpMetricKind, own: boolean, first_seen: gc.core.time, last_seen: gc.core.time, requests: number | bigint, minutes: gc.core.nodeTime<gc.explorer_index.HttpCounts>, hours: gc.core.nodeTime<gc.explorer_index.HttpCounts>}): RouteSeries;
-    }
-    namespace RouteSeries {
-      interface $Fields {
-        key: 0;
-        kind: 1;
-        own: 2;
-        first_seen: 3;
-        last_seen: 4;
-        requests: 5;
-        minutes: 6;
-        hours: 7;
-      }
-    }
-
-    class ErrorView extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::ErrorView';
-      static readonly $fields: ErrorView.$Fields;
-      key: string;
-      src: string | null;
-      message: string;
-      frame: string | null;
-      first: gc.core.time;
-      last: gc.core.time;
-      count: number | bigint;
-      total: number | bigint;
-      out_of_cache: boolean;
-      recent: globalThis.Array<gc.explorer_index.ErrorSample>;
-      worker_class: string | null;
-      constructor(key: string, src: string | null, message: string, frame: string | null, first: gc.core.time, last: gc.core.time, count: number | bigint, total: number | bigint, out_of_cache: boolean, recent: globalThis.Array<gc.explorer_index.ErrorSample>, worker_class?: string | null);
-      static createFrom(fields: {key: string, src?: string | null, message: string, frame?: string | null, first: gc.core.time, last: gc.core.time, count: number | bigint, total: number | bigint, out_of_cache: boolean, recent: globalThis.Array<gc.explorer_index.ErrorSample>, worker_class?: string | null}): ErrorView;
-    }
-    namespace ErrorView {
-      interface $Fields {
-        key: 0;
-        src: 1;
-        message: 2;
-        frame: 3;
-        first: 4;
-        last: 5;
-        count: 6;
-        total: 7;
-        out_of_cache: 8;
-        recent: 9;
-        worker_class: 10;
-      }
-    }
-
-    class HostAcc extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::HostAcc';
-      static readonly $fields: HostAcc.$Fields;
-      samples: number | bigint;
-      sum: gc.explorer_index.HostSample;
-      max: gc.explorer_index.HostSample;
-      last: gc.explorer_index.HostSample;
-      last_time: gc.core.time | null;
-      constructor(samples: number | bigint, sum: gc.explorer_index.HostSample, max: gc.explorer_index.HostSample, last: gc.explorer_index.HostSample, last_time?: gc.core.time | null);
-      static createFrom(fields: {samples: number | bigint, sum: gc.explorer_index.HostSample, max: gc.explorer_index.HostSample, last: gc.explorer_index.HostSample, last_time?: gc.core.time | null}): HostAcc;
-    }
-    namespace HostAcc {
-      interface $Fields {
-        samples: 0;
-        sum: 1;
-        max: 2;
-        last: 3;
-        last_time: 4;
-      }
-    }
-
-    class UserSummary extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::UserSummary';
-      static readonly $fields: UserSummary.$Fields;
-      user_id: number | bigint;
-      name: string | null;
-      calls: number | bigint;
-      errors: number | bigint;
-      run: gc.core.duration;
-      last_active: gc.core.time | null;
-      run_s: number;
-      requests: number | bigint;
-      refused: number | bigint;
-      downloaded: number | bigint;
-      uploaded: number | bigint;
-      constructor(user_id: number | bigint, name: string | null, calls: number | bigint, errors: number | bigint, run: gc.core.duration, last_active: gc.core.time | null, run_s: number, requests: number | bigint, refused: number | bigint, downloaded: number | bigint, uploaded: number | bigint);
-      static createFrom(fields: {user_id: number | bigint, name?: string | null, calls: number | bigint, errors: number | bigint, run: gc.core.duration, last_active?: gc.core.time | null, run_s: number, requests: number | bigint, refused: number | bigint, downloaded: number | bigint, uploaded: number | bigint}): UserSummary;
-    }
-    namespace UserSummary {
-      interface $Fields {
-        user_id: 0;
-        name: 1;
-        calls: 2;
-        errors: 3;
-        run: 4;
-        last_active: 5;
-        run_s: 6;
-        requests: 7;
-        refused: 8;
-        downloaded: 9;
-        uploaded: 10;
-      }
-    }
-
-    class WorldCounts extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::WorldCounts';
-      static readonly $fields: WorldCounts.$Fields;
-      calls: number | bigint;
-      errors: number | bigint;
-      run: number | bigint;
-      written: number | bigint;
-      constructor(calls: number | bigint, errors: number | bigint, run: number | bigint, written: number | bigint);
-      static createFrom(fields: {calls: number | bigint, errors: number | bigint, run: number | bigint, written: number | bigint}): WorldCounts;
-    }
-    namespace WorldCounts {
-      interface $Fields {
-        calls: 0;
-        errors: 1;
-        run: 2;
-        written: 3;
-      }
-    }
-
-    class WorldUser extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::WorldUser';
-      static readonly $fields: WorldUser.$Fields;
-      user_id: number | bigint;
-      name: string | null;
-      calls: number | bigint;
-      errors: number | bigint;
-      run_s: number;
-      last_active: gc.core.time | null;
-      constructor(user_id: number | bigint, name: string | null, calls: number | bigint, errors: number | bigint, run_s: number, last_active?: gc.core.time | null);
-      static createFrom(fields: {user_id: number | bigint, name?: string | null, calls: number | bigint, errors: number | bigint, run_s: number, last_active?: gc.core.time | null}): WorldUser;
-    }
-    namespace WorldUser {
-      interface $Fields {
-        user_id: 0;
-        name: 1;
-        calls: 2;
-        errors: 3;
-        run_s: 4;
-        last_active: 5;
-      }
-    }
-
-    class UserHttp extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::UserHttp';
-      static readonly $fields: UserHttp.$Fields;
-      requests: number | bigint;
-      own: number | bigint;
-      refused: number | bigint;
-      downloaded: number | bigint;
-      uploaded: number | bigint;
-      constructor(requests: number | bigint, own: number | bigint, refused: number | bigint, downloaded: number | bigint, uploaded: number | bigint);
-      static createFrom(fields: {requests: number | bigint, own: number | bigint, refused: number | bigint, downloaded: number | bigint, uploaded: number | bigint}): UserHttp;
-    }
-    namespace UserHttp {
-      interface $Fields {
-        requests: 0;
-        own: 1;
-        refused: 2;
-        downloaded: 3;
-        uploaded: 4;
-      }
-    }
-
-    class Deployment extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::Deployment';
-      static readonly $fields: Deployment.$Fields;
-      runtime: string;
-      program: string | null;
-      tasks: gc.core.nodeIndex<string, gc.explorer_index.TaskBucket>;
-      constructor(runtime: string, program: string | null, tasks: gc.core.nodeIndex<string, gc.explorer_index.TaskBucket>);
-      static createFrom(fields: {runtime: string, program?: string | null, tasks: gc.core.nodeIndex<string, gc.explorer_index.TaskBucket>}): Deployment;
-    }
-    namespace Deployment {
-      interface $Fields {
-        runtime: 0;
-        program: 1;
-        tasks: 2;
-      }
-    }
-
-    class HostClassPoint extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::HostClassPoint';
-      static readonly $fields: HostClassPoint.$Fields;
-      workers: number | bigint;
-      busy: number;
-      busy_max: number;
-      saturated: number;
-      queued_max: number | bigint;
-      ended: number | bigint;
-      errors: number | bigint;
-      cancelled: number | bigint;
-      timeouts: number | bigint;
-      memory_max: number | bigint;
-      cache_budget: number | bigint;
-      constructor(workers: number | bigint, busy: number, busy_max: number, saturated: number, queued_max: number | bigint, ended: number | bigint, errors: number | bigint, cancelled: number | bigint, timeouts: number | bigint, memory_max: number | bigint, cache_budget: number | bigint);
-      static createFrom(fields: {workers: number | bigint, busy: number, busy_max: number, saturated: number, queued_max: number | bigint, ended: number | bigint, errors: number | bigint, cancelled: number | bigint, timeouts: number | bigint, memory_max: number | bigint, cache_budget: number | bigint}): HostClassPoint;
-    }
-    namespace HostClassPoint {
-      interface $Fields {
-        workers: 0;
-        busy: 1;
-        busy_max: 2;
-        saturated: 3;
-        queued_max: 4;
-        ended: 5;
-        errors: 6;
-        cancelled: 7;
-        timeouts: 8;
-        memory_max: 9;
-        cache_budget: 10;
-      }
-    }
-
-    class TaskPoint extends gc.sdk.GCObject {
-      static readonly _type = 'explorer_index::TaskPoint';
-      static readonly $fields: TaskPoint.$Fields;
-      time: gc.core.time;
-      stats: gc.explorer_index.TaskStats;
-      constructor(time: gc.core.time, stats: gc.explorer_index.TaskStats);
-      static createFrom(fields: {time: gc.core.time, stats: gc.explorer_index.TaskStats}): TaskPoint;
-    }
-    namespace TaskPoint {
-      interface $Fields {
-        time: 0;
-        stats: 1;
-      }
-    }
-
   }
 
   namespace http {
-    class HttpResponse<T = any> extends gc.sdk.GCObject {
-      static readonly _type = 'http::HttpResponse';
-      static readonly $fields: HttpResponse.$Fields;
-      status_code: number | bigint;
-      headers: globalThis.Map<string, string>;
-      content: T | null;
-      error_msg: string | null;
-      constructor(status_code: number | bigint, headers: globalThis.Map<string, string>, content?: T | null, error_msg?: string | null);
-      static createFrom<T>(fields: {status_code: number | bigint, headers: globalThis.Map<string, string>, content?: T | null, error_msg?: string | null}): HttpResponse;
-    }
-    namespace HttpResponse {
-      interface $Fields {
-        status_code: 0;
-        headers: 1;
-        content: 2;
-        error_msg: 3;
-      }
-    }
-
     class WebSocketMessage extends gc.sdk.GCObject {
       static readonly _type = 'http::WebSocketMessage';
       static readonly $fields: WebSocketMessage.$Fields;
@@ -6482,24 +6440,28 @@ declare namespace gc {
       }
     }
 
-    class WebSocket extends gc.sdk.GCObject {
-      static readonly _type = 'http::WebSocket';
+    class WebSocketRequest extends gc.sdk.GCObject {
+      static readonly _type = 'http::WebSocketRequest';
+      static readonly $fields: WebSocketRequest.$Fields;
+      url: string;
+      headers: globalThis.Map<string, string> | null;
+      subprotocols: globalThis.Array<string> | null;
+      connect_timeout: gc.core.duration | null;
+      idle_timeout: gc.core.duration | null;
+      max_message_size: number | bigint | null;
+      unix_socket: string | null;
+      constructor(url: string, headers?: globalThis.Map<string, string> | null, subprotocols?: globalThis.Array<string> | null, connect_timeout?: gc.core.duration | null, idle_timeout?: gc.core.duration | null, max_message_size?: number | bigint | null, unix_socket?: string | null);
+      static createFrom(fields: {url: string, headers?: globalThis.Map<string, string> | null, subprotocols?: globalThis.Array<string> | null, connect_timeout?: gc.core.duration | null, idle_timeout?: gc.core.duration | null, max_message_size?: number | bigint | null, unix_socket?: string | null}): WebSocketRequest;
     }
-
-    class FileBody extends gc.sdk.GCObject {
-      static readonly _type = 'http::FileBody';
-      static readonly $fields: FileBody.$Fields;
-      path: string;
-      offset: number | bigint | null;
-      size: number | bigint | null;
-      constructor(path: string, offset?: number | bigint | null, size?: number | bigint | null);
-      static createFrom(fields: {path: string, offset?: number | bigint | null, size?: number | bigint | null}): FileBody;
-    }
-    namespace FileBody {
+    namespace WebSocketRequest {
       interface $Fields {
-        path: 0;
-        offset: 1;
-        size: 2;
+        url: 0;
+        headers: 1;
+        subprotocols: 2;
+        connect_timeout: 3;
+        idle_timeout: 4;
+        max_message_size: 5;
+        unix_socket: 6;
       }
     }
 
@@ -6522,27 +6484,52 @@ declare namespace gc {
       type Field = "GET"|"HEAD"|"POST"|"PUT"|"DELETE"|"CONNECT"|"OPTIONS"|"TRACE"|"PATCH";
     }
 
+    class WebSocket extends gc.sdk.GCObject {
+      static readonly _type = 'http::WebSocket';
+    }
+
     class Http<T = any> extends gc.sdk.GCObject {
       static readonly _type = 'http::Http';
     }
 
-    class FileSink extends gc.sdk.GCObject {
-      static readonly _type = 'http::FileSink';
-      static readonly $fields: FileSink.$Fields;
-      path: string;
-      append: boolean | null;
-      constructor(path: string, append?: boolean | null);
-      static createFrom(fields: {path: string, append?: boolean | null}): FileSink;
+    class HttpResponse<T = any> extends gc.sdk.GCObject {
+      static readonly _type = 'http::HttpResponse';
+      static readonly $fields: HttpResponse.$Fields;
+      status_code: number | bigint;
+      headers: globalThis.Map<string, string>;
+      content: T | null;
+      error_msg: string | null;
+      constructor(status_code: number | bigint, headers: globalThis.Map<string, string>, content?: T | null, error_msg?: string | null);
+      static createFrom<T>(fields: {status_code: number | bigint, headers: globalThis.Map<string, string>, content?: T | null, error_msg?: string | null}): HttpResponse;
     }
-    namespace FileSink {
+    namespace HttpResponse {
       interface $Fields {
-        path: 0;
-        append: 1;
+        status_code: 0;
+        headers: 1;
+        content: 2;
+        error_msg: 3;
       }
     }
 
     class HttpReader<T = any> extends gc.sdk.GCObject {
       static readonly _type = 'http::HttpReader';
+    }
+
+    class FileBody extends gc.sdk.GCObject {
+      static readonly _type = 'http::FileBody';
+      static readonly $fields: FileBody.$Fields;
+      path: string;
+      offset: number | bigint | null;
+      size: number | bigint | null;
+      constructor(path: string, offset?: number | bigint | null, size?: number | bigint | null);
+      static createFrom(fields: {path: string, offset?: number | bigint | null, size?: number | bigint | null}): FileBody;
+    }
+    namespace FileBody {
+      interface $Fields {
+        path: 0;
+        offset: 1;
+        size: 2;
+      }
     }
 
     class HttpRequest extends gc.sdk.GCObject {
@@ -6582,28 +6569,18 @@ declare namespace gc {
       }
     }
 
-    class WebSocketRequest extends gc.sdk.GCObject {
-      static readonly _type = 'http::WebSocketRequest';
-      static readonly $fields: WebSocketRequest.$Fields;
-      url: string;
-      headers: globalThis.Map<string, string> | null;
-      subprotocols: globalThis.Array<string> | null;
-      connect_timeout: gc.core.duration | null;
-      idle_timeout: gc.core.duration | null;
-      max_message_size: number | bigint | null;
-      unix_socket: string | null;
-      constructor(url: string, headers?: globalThis.Map<string, string> | null, subprotocols?: globalThis.Array<string> | null, connect_timeout?: gc.core.duration | null, idle_timeout?: gc.core.duration | null, max_message_size?: number | bigint | null, unix_socket?: string | null);
-      static createFrom(fields: {url: string, headers?: globalThis.Map<string, string> | null, subprotocols?: globalThis.Array<string> | null, connect_timeout?: gc.core.duration | null, idle_timeout?: gc.core.duration | null, max_message_size?: number | bigint | null, unix_socket?: string | null}): WebSocketRequest;
+    class FileSink extends gc.sdk.GCObject {
+      static readonly _type = 'http::FileSink';
+      static readonly $fields: FileSink.$Fields;
+      path: string;
+      append: boolean | null;
+      constructor(path: string, append?: boolean | null);
+      static createFrom(fields: {path: string, append?: boolean | null}): FileSink;
     }
-    namespace WebSocketRequest {
+    namespace FileSink {
       interface $Fields {
-        url: 0;
-        headers: 1;
-        subprotocols: 2;
-        connect_timeout: 3;
-        idle_timeout: 4;
-        max_message_size: 5;
-        unix_socket: 6;
+        path: 0;
+        append: 1;
       }
     }
 
@@ -6631,6 +6608,25 @@ declare namespace gc {
   }
 
   namespace snippet {
+    class SnippetFragment extends gc.sdk.GCObject {
+      static readonly _type = 'snippet::SnippetFragment';
+      static readonly $fields: SnippetFragment.$Fields;
+      text: string;
+      score: number;
+      startPos: number | bigint;
+      endPos: number | bigint;
+      constructor(text: string, score: number, startPos: number | bigint, endPos: number | bigint);
+      static createFrom(fields: {text: string, score: number, startPos: number | bigint, endPos: number | bigint}): SnippetFragment;
+    }
+    namespace SnippetFragment {
+      interface $Fields {
+        text: 0;
+        score: 1;
+        startPos: 2;
+        endPos: 3;
+      }
+    }
+
     class WindowResult extends gc.sdk.GCObject {
       static readonly _type = 'snippet::WindowResult';
       static readonly $fields: WindowResult.$Fields;
@@ -6643,50 +6639,6 @@ declare namespace gc {
       interface $Fields {
         startWord: 0;
         endWord: 1;
-      }
-    }
-
-    class SnippetExtractor extends gc.sdk.GCObject {
-      static readonly _type = 'snippet::SnippetExtractor';
-    }
-
-    class SnippetWords extends gc.sdk.GCObject {
-      static readonly _type = 'snippet::SnippetWords';
-      static readonly $fields: SnippetWords.$Fields;
-      body: string;
-      words: globalThis.Array<string>;
-      wordStarts: globalThis.Array<number | bigint>;
-      normalized: globalThis.Array<string>;
-      isHit: globalThis.Array<number | bigint>;
-      hits: number | bigint;
-      constructor(body: string, words: globalThis.Array<string>, wordStarts: globalThis.Array<number | bigint>, normalized: globalThis.Array<string>, isHit: globalThis.Array<number | bigint>, hits: number | bigint);
-      static createFrom(fields: {body: string, words: globalThis.Array<string>, wordStarts: globalThis.Array<number | bigint>, normalized: globalThis.Array<string>, isHit: globalThis.Array<number | bigint>, hits: number | bigint}): SnippetWords;
-    }
-    namespace SnippetWords {
-      interface $Fields {
-        body: 0;
-        words: 1;
-        wordStarts: 2;
-        normalized: 3;
-        isHit: 4;
-        hits: 5;
-      }
-    }
-
-    class SnippetHit extends gc.sdk.GCObject {
-      static readonly _type = 'snippet::SnippetHit';
-      static readonly $fields: SnippetHit.$Fields;
-      start: number | bigint;
-      len: number | bigint;
-      exact: boolean;
-      constructor(start: number | bigint, len: number | bigint, exact: boolean);
-      static createFrom(fields: {start: number | bigint, len: number | bigint, exact: boolean}): SnippetHit;
-    }
-    namespace SnippetHit {
-      interface $Fields {
-        start: 0;
-        len: 1;
-        exact: 2;
       }
     }
 
@@ -6730,23 +6682,48 @@ declare namespace gc {
       }
     }
 
-    class SnippetFragment extends gc.sdk.GCObject {
-      static readonly _type = 'snippet::SnippetFragment';
-      static readonly $fields: SnippetFragment.$Fields;
-      text: string;
-      score: number;
-      startPos: number | bigint;
-      endPos: number | bigint;
-      constructor(text: string, score: number, startPos: number | bigint, endPos: number | bigint);
-      static createFrom(fields: {text: string, score: number, startPos: number | bigint, endPos: number | bigint}): SnippetFragment;
+    class SnippetWords extends gc.sdk.GCObject {
+      static readonly _type = 'snippet::SnippetWords';
+      static readonly $fields: SnippetWords.$Fields;
+      body: string;
+      words: globalThis.Array<string>;
+      wordStarts: globalThis.Array<number | bigint>;
+      normalized: globalThis.Array<string>;
+      isHit: globalThis.Array<number | bigint>;
+      hits: number | bigint;
+      constructor(body: string, words: globalThis.Array<string>, wordStarts: globalThis.Array<number | bigint>, normalized: globalThis.Array<string>, isHit: globalThis.Array<number | bigint>, hits: number | bigint);
+      static createFrom(fields: {body: string, words: globalThis.Array<string>, wordStarts: globalThis.Array<number | bigint>, normalized: globalThis.Array<string>, isHit: globalThis.Array<number | bigint>, hits: number | bigint}): SnippetWords;
     }
-    namespace SnippetFragment {
+    namespace SnippetWords {
       interface $Fields {
-        text: 0;
-        score: 1;
-        startPos: 2;
-        endPos: 3;
+        body: 0;
+        words: 1;
+        wordStarts: 2;
+        normalized: 3;
+        isHit: 4;
+        hits: 5;
       }
+    }
+
+    class SnippetHit extends gc.sdk.GCObject {
+      static readonly _type = 'snippet::SnippetHit';
+      static readonly $fields: SnippetHit.$Fields;
+      start: number | bigint;
+      len: number | bigint;
+      exact: boolean;
+      constructor(start: number | bigint, len: number | bigint, exact: boolean);
+      static createFrom(fields: {start: number | bigint, len: number | bigint, exact: boolean}): SnippetHit;
+    }
+    namespace SnippetHit {
+      interface $Fields {
+        start: 0;
+        len: 1;
+        exact: 2;
+      }
+    }
+
+    class SnippetExtractor extends gc.sdk.GCObject {
+      static readonly _type = 'snippet::SnippetExtractor';
     }
 
   }
@@ -6835,10 +6812,6 @@ declare namespace gc {
       }
     }
 
-    class TextTokenizer extends gc.sdk.GCObject {
-      static readonly _type = 'text_tokenizer::TextTokenizer';
-    }
-
     class TermFrequency extends gc.sdk.GCObject {
       static readonly _type = 'text_tokenizer::TermFrequency';
       static readonly $fields: TermFrequency.$Fields;
@@ -6860,6 +6833,10 @@ declare namespace gc {
       static readonly _type = 'text_tokenizer::TokenizerAccel';
     }
 
+    class TextTokenizer extends gc.sdk.GCObject {
+      static readonly _type = 'text_tokenizer::TextTokenizer';
+    }
+
   }
 
   namespace string_utils {
@@ -6870,10 +6847,6 @@ declare namespace gc {
   }
 
   namespace text_parser {
-    class TextParser extends gc.sdk.GCObject {
-      static readonly _type = 'text_parser::TextParser';
-    }
-
     class ParsedSection extends gc.sdk.GCObject {
       static readonly _type = 'text_parser::ParsedSection';
       static readonly $fields: ParsedSection.$Fields;
@@ -6895,6 +6868,10 @@ declare namespace gc {
       }
     }
 
+    class TextParser extends gc.sdk.GCObject {
+      static readonly _type = 'text_parser::TextParser';
+    }
+
   }
 
   namespace text_normalizer {
@@ -6905,18 +6882,8 @@ declare namespace gc {
   }
 
   namespace boolean_parser {
-    class BooleanOperator extends gc.sdk.GCEnum {
-      static readonly _type = 'boolean_parser::BooleanOperator';
-      static readonly $fields: BooleanOperator[];
-      key: BooleanOperator.Field;
-      constructor(type: gc.sdk.AbiType, offset: number, key: BooleanOperator.Field);
-      static AND: BooleanOperator;
-      static OR: BooleanOperator;
-      static NOT: BooleanOperator;
-      static WEAKAND: BooleanOperator;
-    }
-    namespace BooleanOperator  {
-      type Field = "AND"|"OR"|"NOT"|"WEAKAND";
+    class BooleanParser extends gc.sdk.GCObject {
+      static readonly _type = 'boolean_parser::BooleanParser';
     }
 
     class BooleanQuery extends gc.sdk.GCObject {
@@ -6942,6 +6909,20 @@ declare namespace gc {
       }
     }
 
+    class BooleanOperator extends gc.sdk.GCEnum {
+      static readonly _type = 'boolean_parser::BooleanOperator';
+      static readonly $fields: BooleanOperator[];
+      key: BooleanOperator.Field;
+      constructor(type: gc.sdk.AbiType, offset: number, key: BooleanOperator.Field);
+      static AND: BooleanOperator;
+      static OR: BooleanOperator;
+      static NOT: BooleanOperator;
+      static WEAKAND: BooleanOperator;
+    }
+    namespace BooleanOperator  {
+      type Field = "AND"|"OR"|"NOT"|"WEAKAND";
+    }
+
     class ParseResult extends gc.sdk.GCObject {
       static readonly _type = 'boolean_parser::ParseResult';
       static readonly $fields: ParseResult.$Fields;
@@ -6957,17 +6938,9 @@ declare namespace gc {
       }
     }
 
-    class BooleanParser extends gc.sdk.GCObject {
-      static readonly _type = 'boolean_parser::BooleanParser';
-    }
-
   }
 
   namespace span_parser {
-    class SpanParser extends gc.sdk.GCObject {
-      static readonly _type = 'span_parser::SpanParser';
-    }
-
     class SpanQuery extends gc.sdk.GCObject {
       static readonly _type = 'span_parser::SpanQuery';
       static readonly $fields: SpanQuery.$Fields;
@@ -6987,6 +6960,10 @@ declare namespace gc {
         right: 3;
         distance: 4;
       }
+    }
+
+    class SpanParser extends gc.sdk.GCObject {
+      static readonly _type = 'span_parser::SpanParser';
     }
 
   }
@@ -7020,6 +6997,25 @@ declare namespace gc {
         sentence_count: 7;
         heading_count: 8;
         document_type: 9;
+      }
+    }
+
+    class Section extends gc.sdk.GCObject {
+      static readonly _type = 'document::Section';
+      static readonly $fields: Section.$Fields;
+      title: string;
+      position: number | bigint;
+      sentences: gc.core.nodeList<gc.document.Sentence>;
+      sectionType: gc.document.SectionType;
+      constructor(title: string, position: number | bigint, sentences: gc.core.nodeList<gc.document.Sentence>, sectionType: gc.document.SectionType);
+      static createFrom(fields: {title: string, position: number | bigint, sentences: gc.core.nodeList<gc.document.Sentence>, sectionType: gc.document.SectionType}): Section;
+    }
+    namespace Section {
+      interface $Fields {
+        title: 0;
+        position: 1;
+        sentences: 2;
+        sectionType: 3;
       }
     }
 
@@ -7067,25 +7063,6 @@ declare namespace gc {
       type Field = "paragraph"|"heading"|"table"|"code"|"list"|"blockquote"|"horizontalRule";
     }
 
-    class Section extends gc.sdk.GCObject {
-      static readonly _type = 'document::Section';
-      static readonly $fields: Section.$Fields;
-      title: string;
-      position: number | bigint;
-      sentences: gc.core.nodeList<gc.document.Sentence>;
-      sectionType: gc.document.SectionType;
-      constructor(title: string, position: number | bigint, sentences: gc.core.nodeList<gc.document.Sentence>, sectionType: gc.document.SectionType);
-      static createFrom(fields: {title: string, position: number | bigint, sentences: gc.core.nodeList<gc.document.Sentence>, sectionType: gc.document.SectionType}): Section;
-    }
-    namespace Section {
-      interface $Fields {
-        title: 0;
-        position: 1;
-        sentences: 2;
-        sectionType: 3;
-      }
-    }
-
     class Sentence extends gc.sdk.GCObject {
       static readonly _type = 'document::Sentence';
       static readonly $fields: Sentence.$Fields;
@@ -7104,131 +7081,6 @@ declare namespace gc {
   }
 
   namespace facet_types {
-    class AggregationRequest extends gc.sdk.GCObject {
-      static readonly _type = 'facet_types::AggregationRequest';
-      static readonly $fields: AggregationRequest.$Fields;
-      metrics: globalThis.Array<gc.facet_types.MetricAggregation> | null;
-      histograms: globalThis.Array<gc.facet_types.HistogramAggregation> | null;
-      constructor(metrics?: globalThis.Array<gc.facet_types.MetricAggregation> | null, histograms?: globalThis.Array<gc.facet_types.HistogramAggregation> | null);
-      static createFrom(fields: {metrics?: globalThis.Array<gc.facet_types.MetricAggregation> | null, histograms?: globalThis.Array<gc.facet_types.HistogramAggregation> | null}): AggregationRequest;
-    }
-    namespace AggregationRequest {
-      interface $Fields {
-        metrics: 0;
-        histograms: 1;
-      }
-    }
-
-    class HistogramBucket extends gc.sdk.GCObject {
-      static readonly _type = 'facet_types::HistogramBucket';
-      static readonly $fields: HistogramBucket.$Fields;
-      from: number;
-      to: number;
-      count: number | bigint;
-      constructor(from: number, to: number, count: number | bigint);
-      static createFrom(fields: {from: number, to: number, count: number | bigint}): HistogramBucket;
-    }
-    namespace HistogramBucket {
-      interface $Fields {
-        from: 0;
-        to: 1;
-        count: 2;
-      }
-    }
-
-    class MetricAggregation extends gc.sdk.GCObject {
-      static readonly _type = 'facet_types::MetricAggregation';
-      static readonly $fields: MetricAggregation.$Fields;
-      f: gc.core.field | null;
-      fieldName: string | null;
-      metric: gc.facet_types.MetricType;
-      constructor(f: gc.core.field | null, fieldName: string | null, metric: gc.facet_types.MetricType);
-      static createFrom(fields: {f?: gc.core.field | null, fieldName?: string | null, metric: gc.facet_types.MetricType}): MetricAggregation;
-    }
-    namespace MetricAggregation {
-      interface $Fields {
-        f: 0;
-        fieldName: 1;
-        metric: 2;
-      }
-    }
-
-    class FacetType extends gc.sdk.GCEnum {
-      static readonly _type = 'facet_types::FacetType';
-      static readonly $fields: FacetType[];
-      key: FacetType.Field;
-      constructor(type: gc.sdk.AbiType, offset: number, key: FacetType.Field);
-      static term: FacetType;
-      static numericRange: FacetType;
-    }
-    namespace FacetType  {
-      type Field = "term"|"numericRange";
-    }
-
-    class TermCount extends gc.sdk.GCObject {
-      static readonly _type = 'facet_types::TermCount';
-      static readonly $fields: TermCount.$Fields;
-      value: string;
-      count: number | bigint;
-      constructor(value: string, count: number | bigint);
-      static createFrom(fields: {value: string, count: number | bigint}): TermCount;
-    }
-    namespace TermCount {
-      interface $Fields {
-        value: 0;
-        count: 1;
-      }
-    }
-
-    class NumericBucketCount extends gc.sdk.GCObject {
-      static readonly _type = 'facet_types::NumericBucketCount';
-      static readonly $fields: NumericBucketCount.$Fields;
-      label: string;
-      count: number | bigint;
-      constructor(label: string, count: number | bigint);
-      static createFrom(fields: {label: string, count: number | bigint}): NumericBucketCount;
-    }
-    namespace NumericBucketCount {
-      interface $Fields {
-        label: 0;
-        count: 1;
-      }
-    }
-
-    class NumericRangeBucket extends gc.sdk.GCObject {
-      static readonly _type = 'facet_types::NumericRangeBucket';
-      static readonly $fields: NumericRangeBucket.$Fields;
-      label: string;
-      from: number | null;
-      to: number | null;
-      constructor(label: string, from?: number | null, to?: number | null);
-      static createFrom(fields: {label: string, from?: number | null, to?: number | null}): NumericRangeBucket;
-    }
-    namespace NumericRangeBucket {
-      interface $Fields {
-        label: 0;
-        from: 1;
-        to: 2;
-      }
-    }
-
-    class HistogramResult extends gc.sdk.GCObject {
-      static readonly _type = 'facet_types::HistogramResult';
-      static readonly $fields: HistogramResult.$Fields;
-      f: gc.core.field | null;
-      fieldName: string;
-      buckets: globalThis.Array<gc.facet_types.HistogramBucket>;
-      constructor(f: gc.core.field | null, fieldName: string, buckets: globalThis.Array<gc.facet_types.HistogramBucket>);
-      static createFrom(fields: {f?: gc.core.field | null, fieldName: string, buckets: globalThis.Array<gc.facet_types.HistogramBucket>}): HistogramResult;
-    }
-    namespace HistogramResult {
-      interface $Fields {
-        f: 0;
-        fieldName: 1;
-        buckets: 2;
-      }
-    }
-
     class MetricResult extends gc.sdk.GCObject {
       static readonly _type = 'facet_types::MetricResult';
       static readonly $fields: MetricResult.$Fields;
@@ -7245,23 +7097,6 @@ declare namespace gc {
         fieldName: 1;
         metric: 2;
         value: 3;
-      }
-    }
-
-    class AdvancedFacetedResult extends gc.sdk.GCObject {
-      static readonly _type = 'facet_types::AdvancedFacetedResult';
-      static readonly $fields: AdvancedFacetedResult.$Fields;
-      results: globalThis.Array<gc.text_index_types.TextResult>;
-      termFacets: globalThis.Map<string, globalThis.Array<gc.facet_types.TermCount>>;
-      numericFacets: globalThis.Map<string, globalThis.Array<gc.facet_types.NumericBucketCount>>;
-      constructor(results: globalThis.Array<gc.text_index_types.TextResult>, termFacets: globalThis.Map<string, globalThis.Array<gc.facet_types.TermCount>>, numericFacets: globalThis.Map<string, globalThis.Array<gc.facet_types.NumericBucketCount>>);
-      static createFrom(fields: {results: globalThis.Array<gc.text_index_types.TextResult>, termFacets: globalThis.Map<string, globalThis.Array<gc.facet_types.TermCount>>, numericFacets: globalThis.Map<string, globalThis.Array<gc.facet_types.NumericBucketCount>>}): AdvancedFacetedResult;
-    }
-    namespace AdvancedFacetedResult {
-      interface $Fields {
-        results: 0;
-        termFacets: 1;
-        numericFacets: 2;
       }
     }
 
@@ -7286,23 +7121,40 @@ declare namespace gc {
       }
     }
 
-    class MetricType extends gc.sdk.GCEnum {
-      static readonly _type = 'facet_types::MetricType';
-      static readonly $fields: MetricType[];
-      key: MetricType.Field;
-      constructor(type: gc.sdk.AbiType, offset: number, key: MetricType.Field);
-      static sum: MetricType;
-      static avg: MetricType;
-      static min: MetricType;
-      static max: MetricType;
-      static cardinality: MetricType;
-    }
-    namespace MetricType  {
-      type Field = "sum"|"avg"|"min"|"max"|"cardinality";
-    }
-
     class AggregationEngine extends gc.sdk.GCObject {
       static readonly _type = 'facet_types::AggregationEngine';
+    }
+
+    class AdvancedFacetedResult extends gc.sdk.GCObject {
+      static readonly _type = 'facet_types::AdvancedFacetedResult';
+      static readonly $fields: AdvancedFacetedResult.$Fields;
+      results: globalThis.Array<gc.text_index_types.TextResult>;
+      termFacets: globalThis.Map<string, globalThis.Array<gc.facet_types.TermCount>>;
+      numericFacets: globalThis.Map<string, globalThis.Array<gc.facet_types.NumericBucketCount>>;
+      constructor(results: globalThis.Array<gc.text_index_types.TextResult>, termFacets: globalThis.Map<string, globalThis.Array<gc.facet_types.TermCount>>, numericFacets: globalThis.Map<string, globalThis.Array<gc.facet_types.NumericBucketCount>>);
+      static createFrom(fields: {results: globalThis.Array<gc.text_index_types.TextResult>, termFacets: globalThis.Map<string, globalThis.Array<gc.facet_types.TermCount>>, numericFacets: globalThis.Map<string, globalThis.Array<gc.facet_types.NumericBucketCount>>}): AdvancedFacetedResult;
+    }
+    namespace AdvancedFacetedResult {
+      interface $Fields {
+        results: 0;
+        termFacets: 1;
+        numericFacets: 2;
+      }
+    }
+
+    class AggregationRequest extends gc.sdk.GCObject {
+      static readonly _type = 'facet_types::AggregationRequest';
+      static readonly $fields: AggregationRequest.$Fields;
+      metrics: globalThis.Array<gc.facet_types.MetricAggregation> | null;
+      histograms: globalThis.Array<gc.facet_types.HistogramAggregation> | null;
+      constructor(metrics?: globalThis.Array<gc.facet_types.MetricAggregation> | null, histograms?: globalThis.Array<gc.facet_types.HistogramAggregation> | null);
+      static createFrom(fields: {metrics?: globalThis.Array<gc.facet_types.MetricAggregation> | null, histograms?: globalThis.Array<gc.facet_types.HistogramAggregation> | null}): AggregationRequest;
+    }
+    namespace AggregationRequest {
+      interface $Fields {
+        metrics: 0;
+        histograms: 1;
+      }
     }
 
     class FacetRequest extends gc.sdk.GCObject {
@@ -7326,6 +7178,131 @@ declare namespace gc {
       }
     }
 
+    class HistogramResult extends gc.sdk.GCObject {
+      static readonly _type = 'facet_types::HistogramResult';
+      static readonly $fields: HistogramResult.$Fields;
+      f: gc.core.field | null;
+      fieldName: string;
+      buckets: globalThis.Array<gc.facet_types.HistogramBucket>;
+      constructor(f: gc.core.field | null, fieldName: string, buckets: globalThis.Array<gc.facet_types.HistogramBucket>);
+      static createFrom(fields: {f?: gc.core.field | null, fieldName: string, buckets: globalThis.Array<gc.facet_types.HistogramBucket>}): HistogramResult;
+    }
+    namespace HistogramResult {
+      interface $Fields {
+        f: 0;
+        fieldName: 1;
+        buckets: 2;
+      }
+    }
+
+    class TermCount extends gc.sdk.GCObject {
+      static readonly _type = 'facet_types::TermCount';
+      static readonly $fields: TermCount.$Fields;
+      value: string;
+      count: number | bigint;
+      constructor(value: string, count: number | bigint);
+      static createFrom(fields: {value: string, count: number | bigint}): TermCount;
+    }
+    namespace TermCount {
+      interface $Fields {
+        value: 0;
+        count: 1;
+      }
+    }
+
+    class FacetType extends gc.sdk.GCEnum {
+      static readonly _type = 'facet_types::FacetType';
+      static readonly $fields: FacetType[];
+      key: FacetType.Field;
+      constructor(type: gc.sdk.AbiType, offset: number, key: FacetType.Field);
+      static term: FacetType;
+      static numericRange: FacetType;
+    }
+    namespace FacetType  {
+      type Field = "term"|"numericRange";
+    }
+
+    class HistogramBucket extends gc.sdk.GCObject {
+      static readonly _type = 'facet_types::HistogramBucket';
+      static readonly $fields: HistogramBucket.$Fields;
+      from: number;
+      to: number;
+      count: number | bigint;
+      constructor(from: number, to: number, count: number | bigint);
+      static createFrom(fields: {from: number, to: number, count: number | bigint}): HistogramBucket;
+    }
+    namespace HistogramBucket {
+      interface $Fields {
+        from: 0;
+        to: 1;
+        count: 2;
+      }
+    }
+
+    class NumericRangeBucket extends gc.sdk.GCObject {
+      static readonly _type = 'facet_types::NumericRangeBucket';
+      static readonly $fields: NumericRangeBucket.$Fields;
+      label: string;
+      from: number | null;
+      to: number | null;
+      constructor(label: string, from?: number | null, to?: number | null);
+      static createFrom(fields: {label: string, from?: number | null, to?: number | null}): NumericRangeBucket;
+    }
+    namespace NumericRangeBucket {
+      interface $Fields {
+        label: 0;
+        from: 1;
+        to: 2;
+      }
+    }
+
+    class NumericBucketCount extends gc.sdk.GCObject {
+      static readonly _type = 'facet_types::NumericBucketCount';
+      static readonly $fields: NumericBucketCount.$Fields;
+      label: string;
+      count: number | bigint;
+      constructor(label: string, count: number | bigint);
+      static createFrom(fields: {label: string, count: number | bigint}): NumericBucketCount;
+    }
+    namespace NumericBucketCount {
+      interface $Fields {
+        label: 0;
+        count: 1;
+      }
+    }
+
+    class MetricType extends gc.sdk.GCEnum {
+      static readonly _type = 'facet_types::MetricType';
+      static readonly $fields: MetricType[];
+      key: MetricType.Field;
+      constructor(type: gc.sdk.AbiType, offset: number, key: MetricType.Field);
+      static sum: MetricType;
+      static avg: MetricType;
+      static min: MetricType;
+      static max: MetricType;
+      static cardinality: MetricType;
+    }
+    namespace MetricType  {
+      type Field = "sum"|"avg"|"min"|"max"|"cardinality";
+    }
+
+    class MetricAggregation extends gc.sdk.GCObject {
+      static readonly _type = 'facet_types::MetricAggregation';
+      static readonly $fields: MetricAggregation.$Fields;
+      f: gc.core.field | null;
+      fieldName: string | null;
+      metric: gc.facet_types.MetricType;
+      constructor(f: gc.core.field | null, fieldName: string | null, metric: gc.facet_types.MetricType);
+      static createFrom(fields: {f?: gc.core.field | null, fieldName?: string | null, metric: gc.facet_types.MetricType}): MetricAggregation;
+    }
+    namespace MetricAggregation {
+      interface $Fields {
+        f: 0;
+        fieldName: 1;
+        metric: 2;
+      }
+    }
+
     class AggregatedSearchResult extends gc.sdk.GCObject {
       static readonly _type = 'facet_types::AggregatedSearchResult';
       static readonly $fields: AggregatedSearchResult.$Fields;
@@ -7346,10 +7323,6 @@ declare namespace gc {
   }
 
   namespace text_index_internal {
-    class TextIndexInternal<T = any> extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_internal::TextIndexInternal';
-    }
-
     class TypoBest extends gc.sdk.GCObject {
       static readonly _type = 'text_index_internal::TypoBest';
       static readonly $fields: TypoBest.$Fields;
@@ -7382,6 +7355,10 @@ declare namespace gc {
         key: 0;
         pos: 1;
       }
+    }
+
+    class TextIndexInternal<T = any> extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_internal::TextIndexInternal';
     }
 
   }
@@ -7459,35 +7436,95 @@ declare namespace gc {
   }
 
   namespace text_index_types {
-    class LMDirichletOptions extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::LMDirichletOptions';
-      static readonly $fields: LMDirichletOptions.$Fields;
-      mu: number | null;
-      constructor(mu?: number | null);
-      static createFrom(fields: {mu?: number | null}): LMDirichletOptions;
+    class ShortCircuitOptions extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::ShortCircuitOptions';
+      static readonly $fields: ShortCircuitOptions.$Fields;
+      enabled: boolean | null;
+      minScore: number | null;
+      minGap: number | null;
+      constructor(enabled?: boolean | null, minScore?: number | null, minGap?: number | null);
+      static createFrom(fields: {enabled?: boolean | null, minScore?: number | null, minGap?: number | null}): ShortCircuitOptions;
     }
-    namespace LMDirichletOptions {
+    namespace ShortCircuitOptions {
       interface $Fields {
-        mu: 0;
+        enabled: 0;
+        minScore: 1;
+        minGap: 2;
       }
     }
 
-    class TermFilter extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::TermFilter';
-      static readonly $fields: TermFilter.$Fields;
-      f: gc.core.field | null;
-      fieldName: string | null;
-      values: globalThis.Array<string>;
-      exclude: boolean | null;
-      constructor(f: gc.core.field | null, fieldName: string | null, values: globalThis.Array<string>, exclude?: boolean | null);
-      static createFrom(fields: {f?: gc.core.field | null, fieldName?: string | null, values: globalThis.Array<string>, exclude?: boolean | null}): TermFilter;
+    class SearchCursor extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::SearchCursor';
+      static readonly $fields: SearchCursor.$Fields;
+      score: number;
+      id: number | bigint;
+      constructor(score: number, id: number | bigint);
+      static createFrom(fields: {score: number, id: number | bigint}): SearchCursor;
     }
-    namespace TermFilter {
+    namespace SearchCursor {
       interface $Fields {
-        f: 0;
-        fieldName: 1;
-        values: 2;
-        exclude: 3;
+        score: 0;
+        id: 1;
+      }
+    }
+
+    class Snippet extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::Snippet';
+      static readonly $fields: Snippet.$Fields;
+      text: string;
+      highlighted: string;
+      fragments: globalThis.Array<string> | null;
+      constructor(text: string, highlighted: string, fragments?: globalThis.Array<string> | null);
+      static createFrom(fields: {text: string, highlighted: string, fragments?: globalThis.Array<string> | null}): Snippet;
+    }
+    namespace Snippet {
+      interface $Fields {
+        text: 0;
+        highlighted: 1;
+        fragments: 2;
+      }
+    }
+
+    class PhoneticPostings extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::PhoneticPostings';
+      static readonly $fields: PhoneticPostings.$Fields;
+      terms: globalThis.Array<number | bigint>;
+      constructor(terms: globalThis.Array<number | bigint>);
+      static createFrom(fields: {terms: globalThis.Array<number | bigint>}): PhoneticPostings;
+    }
+    namespace PhoneticPostings {
+      interface $Fields {
+        terms: 0;
+      }
+    }
+
+    class PhraseOptions extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::PhraseOptions';
+      static readonly $fields: PhraseOptions.$Fields;
+      slop: number | bigint | null;
+      constructor(slop?: number | bigint | null);
+      static createFrom(fields: {slop?: number | bigint | null}): PhraseOptions;
+    }
+    namespace PhraseOptions {
+      interface $Fields {
+        slop: 0;
+      }
+    }
+
+    class TextIndexStats extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::TextIndexStats';
+      static readonly $fields: TextIndexStats.$Fields;
+      totalEntries: number | bigint;
+      totalTerms: number | bigint;
+      avgTokenCount: number;
+      constructor(totalEntries: number | bigint, totalTerms: number | bigint, avgTokenCount: number);
+      static createFrom(fields: {totalEntries: number | bigint, totalTerms: number | bigint, avgTokenCount: number}): TextIndexStats;
+    }
+    namespace TextIndexStats {
+      interface $Fields {
+        totalEntries: 0;
+        totalTerms: 1;
+        avgTokenCount: 2;
       }
     }
 
@@ -7530,19 +7567,89 @@ declare namespace gc {
       }
     }
 
-    class BM25Variant extends gc.sdk.GCEnum {
-      static readonly _type = 'text_index_types::BM25Variant';
-      static readonly $fields: BM25Variant[];
-      key: BM25Variant.Field;
-      constructor(type: gc.sdk.AbiType, offset: number, key: BM25Variant.Field);
-      static lucene: BM25Variant;
-      static plus: BM25Variant;
-      static bm25l: BM25Variant;
-      static atire: BM25Variant;
-      static robertson: BM25Variant;
+    class Normalization extends gc.sdk.GCEnum {
+      static readonly _type = 'text_index_types::Normalization';
+      static readonly $fields: Normalization[];
+      key: Normalization.Field;
+      constructor(type: gc.sdk.AbiType, offset: number, key: Normalization.Field);
+      static minmax: Normalization;
+      static zscore: Normalization;
     }
-    namespace BM25Variant  {
-      type Field = "lucene"|"plus"|"bm25l"|"atire"|"robertson";
+    namespace Normalization  {
+      type Field = "minmax"|"zscore";
+    }
+
+    class MoreLikeThisOptions extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::MoreLikeThisOptions';
+      static readonly $fields: MoreLikeThisOptions.$Fields;
+      maxQueryTerms: number | bigint | null;
+      constructor(maxQueryTerms?: number | bigint | null);
+      static createFrom(fields: {maxQueryTerms?: number | bigint | null}): MoreLikeThisOptions;
+    }
+    namespace MoreLikeThisOptions {
+      interface $Fields {
+        maxQueryTerms: 0;
+      }
+    }
+
+    class NormalizedTerm extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::NormalizedTerm';
+      static readonly $fields: NormalizedTerm.$Fields;
+      text: gc.core.node<string>;
+      totalCount: number | bigint | null;
+      ordinal: number | bigint;
+      originalForm: string | null;
+      isPrefix: boolean | null;
+      idf: number | null;
+      maxTermScore: number | null;
+      postingDocs: globalThis.Array<number | bigint> | null;
+      postingTFs: globalThis.Array<number | bigint> | null;
+      postingFieldnormIds: globalThis.Array<number | bigint> | null;
+      postingBlockMaxScores: globalThis.Array<number> | null;
+      constructor(text: gc.core.node<string>, totalCount: number | bigint | null, ordinal: number | bigint, originalForm?: string | null, isPrefix?: boolean | null, idf?: number | null, maxTermScore?: number | null, postingDocs?: globalThis.Array<number | bigint> | null, postingTFs?: globalThis.Array<number | bigint> | null, postingFieldnormIds?: globalThis.Array<number | bigint> | null, postingBlockMaxScores?: globalThis.Array<number> | null);
+      static createFrom(fields: {text: gc.core.node<string>, totalCount?: number | bigint | null, ordinal: number | bigint, originalForm?: string | null, isPrefix?: boolean | null, idf?: number | null, maxTermScore?: number | null, postingDocs?: globalThis.Array<number | bigint> | null, postingTFs?: globalThis.Array<number | bigint> | null, postingFieldnormIds?: globalThis.Array<number | bigint> | null, postingBlockMaxScores?: globalThis.Array<number> | null}): NormalizedTerm;
+    }
+    namespace NormalizedTerm {
+      interface $Fields {
+        text: 0;
+        totalCount: 1;
+        ordinal: 2;
+        originalForm: 3;
+        isPrefix: 4;
+        idf: 5;
+        maxTermScore: 6;
+        postingDocs: 7;
+        postingTFs: 8;
+        postingFieldnormIds: 9;
+        postingBlockMaxScores: 10;
+      }
+    }
+
+    class DiversifyOptions extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::DiversifyOptions';
+      static readonly $fields: DiversifyOptions.$Fields;
+      enabled: boolean | null;
+      lambda: number | null;
+      constructor(enabled?: boolean | null, lambda?: number | null);
+      static createFrom(fields: {enabled?: boolean | null, lambda?: number | null}): DiversifyOptions;
+    }
+    namespace DiversifyOptions {
+      interface $Fields {
+        enabled: 0;
+        lambda: 1;
+      }
+    }
+
+    class FuzzyMode extends gc.sdk.GCEnum {
+      static readonly _type = 'text_index_types::FuzzyMode';
+      static readonly $fields: FuzzyMode[];
+      key: FuzzyMode.Field;
+      constructor(type: gc.sdk.AbiType, offset: number, key: FuzzyMode.Field);
+      static key: FuzzyMode;
+      static term: FuzzyMode;
+    }
+    namespace FuzzyMode  {
+      type Field = "key"|"term";
     }
 
     class FieldConfig extends gc.sdk.GCObject {
@@ -7564,36 +7671,83 @@ declare namespace gc {
       }
     }
 
-    class TextEntry extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::TextEntry';
-      static readonly $fields: TextEntry.$Fields;
-      key: string;
-      value: any | null;
-      externalId: string | null;
-      vector: gc.core.Tensor | null;
-      constructor(key: string, value?: any | null, externalId?: string | null, vector?: gc.core.Tensor | null);
-      static createFrom(fields: {key: string, value?: any | null, externalId?: string | null, vector?: gc.core.Tensor | null}): TextEntry;
+    class PercolateMode extends gc.sdk.GCEnum {
+      static readonly _type = 'text_index_types::PercolateMode';
+      static readonly $fields: PercolateMode[];
+      key: PercolateMode.Field;
+      constructor(type: gc.sdk.AbiType, offset: number, key: PercolateMode.Field);
+      static bm25: PercolateMode;
+      static boolean: PercolateMode;
     }
-    namespace TextEntry {
+    namespace PercolateMode  {
+      type Field = "bm25"|"boolean";
+    }
+
+    class RangeFilter extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::RangeFilter';
+      static readonly $fields: RangeFilter.$Fields;
+      f: gc.core.field | null;
+      fieldName: string | null;
+      from: number | null;
+      to: number | null;
+      constructor(f?: gc.core.field | null, fieldName?: string | null, from?: number | null, to?: number | null);
+      static createFrom(fields: {f?: gc.core.field | null, fieldName?: string | null, from?: number | null, to?: number | null}): RangeFilter;
+    }
+    namespace RangeFilter {
       interface $Fields {
-        key: 0;
-        value: 1;
-        externalId: 2;
-        vector: 3;
+        f: 0;
+        fieldName: 1;
+        from: 2;
+        to: 3;
       }
     }
 
-    class MoreLikeThisOptions extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::MoreLikeThisOptions';
-      static readonly $fields: MoreLikeThisOptions.$Fields;
-      maxQueryTerms: number | bigint | null;
-      constructor(maxQueryTerms?: number | bigint | null);
-      static createFrom(fields: {maxQueryTerms?: number | bigint | null}): MoreLikeThisOptions;
+    class BM25Variant extends gc.sdk.GCEnum {
+      static readonly _type = 'text_index_types::BM25Variant';
+      static readonly $fields: BM25Variant[];
+      key: BM25Variant.Field;
+      constructor(type: gc.sdk.AbiType, offset: number, key: BM25Variant.Field);
+      static lucene: BM25Variant;
+      static plus: BM25Variant;
+      static bm25l: BM25Variant;
+      static atire: BM25Variant;
+      static robertson: BM25Variant;
     }
-    namespace MoreLikeThisOptions {
+    namespace BM25Variant  {
+      type Field = "lucene"|"plus"|"bm25l"|"atire"|"robertson";
+    }
+
+    class TermFilter extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::TermFilter';
+      static readonly $fields: TermFilter.$Fields;
+      f: gc.core.field | null;
+      fieldName: string | null;
+      values: globalThis.Array<string>;
+      exclude: boolean | null;
+      constructor(f: gc.core.field | null, fieldName: string | null, values: globalThis.Array<string>, exclude?: boolean | null);
+      static createFrom(fields: {f?: gc.core.field | null, fieldName?: string | null, values: globalThis.Array<string>, exclude?: boolean | null}): TermFilter;
+    }
+    namespace TermFilter {
       interface $Fields {
-        maxQueryTerms: 0;
+        f: 0;
+        fieldName: 1;
+        values: 2;
+        exclude: 3;
       }
+    }
+
+    class StopWordMode extends gc.sdk.GCEnum {
+      static readonly _type = 'text_index_types::StopWordMode';
+      static readonly $fields: StopWordMode[];
+      key: StopWordMode.Field;
+      constructor(type: gc.sdk.AbiType, offset: number, key: StopWordMode.Field);
+      static none: StopWordMode;
+      static auto: StopWordMode;
+      static default: StopWordMode;
+      static custom: StopWordMode;
+    }
+    namespace StopWordMode  {
+      type Field = "none"|"auto"|"default"|"custom";
     }
 
     class SnippetOptions extends gc.sdk.GCObject {
@@ -7613,89 +7767,57 @@ declare namespace gc {
       }
     }
 
-    class SearchMode extends gc.sdk.GCEnum {
-      static readonly _type = 'text_index_types::SearchMode';
-      static readonly $fields: SearchMode[];
-      key: SearchMode.Field;
-      constructor(type: gc.sdk.AbiType, offset: number, key: SearchMode.Field);
-      static hybrid: SearchMode;
-      static bm25: SearchMode;
-      static semantic: SearchMode;
-      static exact: SearchMode;
-      static fuzzy: SearchMode;
-      static boolean: SearchMode;
-      static proximity: SearchMode;
-      static phrase: SearchMode;
-      static prefix: SearchMode;
-      static wildcard: SearchMode;
-      static span: SearchMode;
-      static dfr: SearchMode;
-      static lm_dirichlet: SearchMode;
-      static phonetic: SearchMode;
-      static quorum: SearchMode;
+    class BoostMode extends gc.sdk.GCEnum {
+      static readonly _type = 'text_index_types::BoostMode';
+      static readonly $fields: BoostMode[];
+      key: BoostMode.Field;
+      constructor(type: gc.sdk.AbiType, offset: number, key: BoostMode.Field);
+      static multiply: BoostMode;
+      static sum: BoostMode;
+      static replace: BoostMode;
     }
-    namespace SearchMode  {
-      type Field = "hybrid"|"bm25"|"semantic"|"exact"|"fuzzy"|"boolean"|"proximity"|"phrase"|"prefix"|"wildcard"|"span"|"dfr"|"lm_dirichlet"|"phonetic"|"quorum";
+    namespace BoostMode  {
+      type Field = "multiply"|"sum"|"replace";
     }
 
-    class Snippet extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::Snippet';
-      static readonly $fields: Snippet.$Fields;
-      text: string;
-      highlighted: string;
-      fragments: globalThis.Array<string> | null;
-      constructor(text: string, highlighted: string, fragments?: globalThis.Array<string> | null);
-      static createFrom(fields: {text: string, highlighted: string, fragments?: globalThis.Array<string> | null}): Snippet;
+    class IndexChunk extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::IndexChunk';
+      static readonly $fields: IndexChunk.$Fields;
+      content: gc.core.node<string>;
+      parentId: number | bigint;
+      vector: gc.core.node<gc.core.Tensor> | null;
+      tokenCount: number | bigint;
+      position: number | bigint;
+      constructor(content: gc.core.node<string>, parentId: number | bigint, vector: gc.core.node<gc.core.Tensor> | null, tokenCount: number | bigint, position: number | bigint);
+      static createFrom(fields: {content: gc.core.node<string>, parentId: number | bigint, vector?: gc.core.node<gc.core.Tensor> | null, tokenCount: number | bigint, position: number | bigint}): IndexChunk;
     }
-    namespace Snippet {
+    namespace IndexChunk {
       interface $Fields {
-        text: 0;
-        highlighted: 1;
-        fragments: 2;
+        content: 0;
+        parentId: 1;
+        vector: 2;
+        tokenCount: 3;
+        position: 4;
       }
     }
 
-    class ProximityOptions extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::ProximityOptions';
-      static readonly $fields: ProximityOptions.$Fields;
-      distance: number | bigint | null;
-      constructor(distance?: number | bigint | null);
-      static createFrom(fields: {distance?: number | bigint | null}): ProximityOptions;
+    class ChunkStrategy extends gc.sdk.GCEnum {
+      static readonly _type = 'text_index_types::ChunkStrategy';
+      static readonly $fields: ChunkStrategy[];
+      key: ChunkStrategy.Field;
+      constructor(type: gc.sdk.AbiType, offset: number, key: ChunkStrategy.Field);
+      static none: ChunkStrategy;
+      static fixed: ChunkStrategy;
+      static sentence: ChunkStrategy;
+      static paragraph: ChunkStrategy;
+      static recursive: ChunkStrategy;
     }
-    namespace ProximityOptions {
-      interface $Fields {
-        distance: 0;
-      }
-    }
-
-    class PhoneticPostings extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::PhoneticPostings';
-      static readonly $fields: PhoneticPostings.$Fields;
-      terms: globalThis.Array<number | bigint>;
-      constructor(terms: globalThis.Array<number | bigint>);
-      static createFrom(fields: {terms: globalThis.Array<number | bigint>}): PhoneticPostings;
-    }
-    namespace PhoneticPostings {
-      interface $Fields {
-        terms: 0;
-      }
+    namespace ChunkStrategy  {
+      type Field = "none"|"fixed"|"sentence"|"paragraph"|"recursive";
     }
 
-    class HighlightOptions extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::HighlightOptions';
-      static readonly $fields: HighlightOptions.$Fields;
-      preTag: string | null;
-      postTag: string | null;
-      escapeHtml: boolean | null;
-      constructor(preTag?: string | null, postTag?: string | null, escapeHtml?: boolean | null);
-      static createFrom(fields: {preTag?: string | null, postTag?: string | null, escapeHtml?: boolean | null}): HighlightOptions;
-    }
-    namespace HighlightOptions {
-      interface $Fields {
-        preTag: 0;
-        postTag: 1;
-        escapeHtml: 2;
-      }
+    class FieldRef extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::FieldRef';
     }
 
     class TokenizationOptions extends gc.sdk.GCObject {
@@ -7729,46 +7851,225 @@ declare namespace gc {
       }
     }
 
-    class TermScorePair extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::TermScorePair';
-      static readonly $fields: TermScorePair.$Fields;
-      ordinal: number | bigint;
+    class TermExplanation extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::TermExplanation';
+      static readonly $fields: TermExplanation.$Fields;
+      term: string;
+      tf: number;
+      idf: number;
+      tfNorm: number;
       score: number;
-      constructor(ordinal: number | bigint, score: number);
-      static createFrom(fields: {ordinal: number | bigint, score: number}): TermScorePair;
+      constructor(term: string, tf: number, idf: number, tfNorm: number, score: number);
+      static createFrom(fields: {term: string, tf: number, idf: number, tfNorm: number, score: number}): TermExplanation;
     }
-    namespace TermScorePair {
+    namespace TermExplanation {
       interface $Fields {
-        ordinal: 0;
-        score: 1;
+        term: 0;
+        tf: 1;
+        idf: 2;
+        tfNorm: 3;
+        score: 4;
       }
     }
 
-    class Normalization extends gc.sdk.GCEnum {
-      static readonly _type = 'text_index_types::Normalization';
-      static readonly $fields: Normalization[];
-      key: Normalization.Field;
-      constructor(type: gc.sdk.AbiType, offset: number, key: Normalization.Field);
-      static minmax: Normalization;
-      static zscore: Normalization;
+    class TypoOptions extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::TypoOptions';
+      static readonly $fields: TypoOptions.$Fields;
+      enabled: boolean | null;
+      minWordLength: number | bigint | null;
+      maxEdits1: number | bigint | null;
+      maxEdits2: number | bigint | null;
+      constructor(enabled?: boolean | null, minWordLength?: number | bigint | null, maxEdits1?: number | bigint | null, maxEdits2?: number | bigint | null);
+      static createFrom(fields: {enabled?: boolean | null, minWordLength?: number | bigint | null, maxEdits1?: number | bigint | null, maxEdits2?: number | bigint | null}): TypoOptions;
     }
-    namespace Normalization  {
-      type Field = "minmax"|"zscore";
+    namespace TypoOptions {
+      interface $Fields {
+        enabled: 0;
+        minWordLength: 1;
+        maxEdits1: 2;
+        maxEdits2: 3;
+      }
     }
 
-    class ChunkStrategy extends gc.sdk.GCEnum {
-      static readonly _type = 'text_index_types::ChunkStrategy';
-      static readonly $fields: ChunkStrategy[];
-      key: ChunkStrategy.Field;
-      constructor(type: gc.sdk.AbiType, offset: number, key: ChunkStrategy.Field);
-      static none: ChunkStrategy;
-      static fixed: ChunkStrategy;
-      static sentence: ChunkStrategy;
-      static paragraph: ChunkStrategy;
-      static recursive: ChunkStrategy;
+    class Term extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::Term';
+      static readonly $fields: Term.$Fields;
+      text: gc.core.node<string>;
+      totalCount: number | bigint | null;
     }
-    namespace ChunkStrategy  {
-      type Field = "none"|"fixed"|"sentence"|"paragraph"|"recursive";
+    namespace Term {
+      interface $Fields {
+        text: 0;
+        totalCount: 1;
+      }
+    }
+
+    class ChunkingOptions extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::ChunkingOptions';
+      static readonly $fields: ChunkingOptions.$Fields;
+      strategy: gc.text_index_types.ChunkStrategy | null;
+      size: number | bigint | null;
+      overlap: number | bigint | null;
+      constructor(strategy?: gc.text_index_types.ChunkStrategy | null, size?: number | bigint | null, overlap?: number | bigint | null);
+      static createFrom(fields: {strategy?: gc.text_index_types.ChunkStrategy | null, size?: number | bigint | null, overlap?: number | bigint | null}): ChunkingOptions;
+    }
+    namespace ChunkingOptions {
+      interface $Fields {
+        strategy: 0;
+        size: 1;
+        overlap: 2;
+      }
+    }
+
+    class ProximityOptions extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::ProximityOptions';
+      static readonly $fields: ProximityOptions.$Fields;
+      distance: number | bigint | null;
+      constructor(distance?: number | bigint | null);
+      static createFrom(fields: {distance?: number | bigint | null}): ProximityOptions;
+    }
+    namespace ProximityOptions {
+      interface $Fields {
+        distance: 0;
+      }
+    }
+
+    class StopWordOptions extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::StopWordOptions';
+      static readonly $fields: StopWordOptions.$Fields;
+      mode: gc.text_index_types.StopWordMode | null;
+      language: gc.text_index_types.TextSearchLanguage | null;
+      custom: globalThis.Array<string> | null;
+      autoThreshold: number | null;
+      autoMinDocs: number | bigint | null;
+      constructor(mode?: gc.text_index_types.StopWordMode | null, language?: gc.text_index_types.TextSearchLanguage | null, custom?: globalThis.Array<string> | null, autoThreshold?: number | null, autoMinDocs?: number | bigint | null);
+      static createFrom(fields: {mode?: gc.text_index_types.StopWordMode | null, language?: gc.text_index_types.TextSearchLanguage | null, custom?: globalThis.Array<string> | null, autoThreshold?: number | null, autoMinDocs?: number | bigint | null}): StopWordOptions;
+    }
+    namespace StopWordOptions {
+      interface $Fields {
+        mode: 0;
+        language: 1;
+        custom: 2;
+        autoThreshold: 3;
+        autoMinDocs: 4;
+      }
+    }
+
+    class EdgeNgramOptions extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::EdgeNgramOptions';
+      static readonly $fields: EdgeNgramOptions.$Fields;
+      enabled: boolean | null;
+      indexAsTerms: boolean | null;
+      min: number | bigint | null;
+      max: number | bigint | null;
+      constructor(enabled?: boolean | null, indexAsTerms?: boolean | null, min?: number | bigint | null, max?: number | bigint | null);
+      static createFrom(fields: {enabled?: boolean | null, indexAsTerms?: boolean | null, min?: number | bigint | null, max?: number | bigint | null}): EdgeNgramOptions;
+    }
+    namespace EdgeNgramOptions {
+      interface $Fields {
+        enabled: 0;
+        indexAsTerms: 1;
+        min: 2;
+        max: 3;
+      }
+    }
+
+    class HighlightOptions extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::HighlightOptions';
+      static readonly $fields: HighlightOptions.$Fields;
+      preTag: string | null;
+      postTag: string | null;
+      escapeHtml: boolean | null;
+      constructor(preTag?: string | null, postTag?: string | null, escapeHtml?: boolean | null);
+      static createFrom(fields: {preTag?: string | null, postTag?: string | null, escapeHtml?: boolean | null}): HighlightOptions;
+    }
+    namespace HighlightOptions {
+      interface $Fields {
+        preTag: 0;
+        postTag: 1;
+        escapeHtml: 2;
+      }
+    }
+
+    class DFROptions extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::DFROptions';
+      static readonly $fields: DFROptions.$Fields;
+      basicModel: gc.dfr_engine.DFRBasicModel | null;
+      afterEffect: gc.dfr_engine.DFRAfterEffect | null;
+      normalization: gc.dfr_engine.DFRNormalization | null;
+      constructor(basicModel?: gc.dfr_engine.DFRBasicModel | null, afterEffect?: gc.dfr_engine.DFRAfterEffect | null, normalization?: gc.dfr_engine.DFRNormalization | null);
+      static createFrom(fields: {basicModel?: gc.dfr_engine.DFRBasicModel | null, afterEffect?: gc.dfr_engine.DFRAfterEffect | null, normalization?: gc.dfr_engine.DFRNormalization | null}): DFROptions;
+    }
+    namespace DFROptions {
+      interface $Fields {
+        basicModel: 0;
+        afterEffect: 1;
+        normalization: 2;
+      }
+    }
+
+    class CurationRule extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::CurationRule';
+      static readonly $fields: CurationRule.$Fields;
+      documentKey: string;
+      position: number | bigint | null;
+      boost: number | null;
+      suppress: boolean | null;
+      constructor(documentKey: string, position?: number | bigint | null, boost?: number | null, suppress?: boolean | null);
+      static createFrom(fields: {documentKey: string, position?: number | bigint | null, boost?: number | null, suppress?: boolean | null}): CurationRule;
+    }
+    namespace CurationRule {
+      interface $Fields {
+        documentKey: 0;
+        position: 1;
+        boost: 2;
+        suppress: 3;
+      }
+    }
+
+    class ScoreMode extends gc.sdk.GCEnum {
+      static readonly _type = 'text_index_types::ScoreMode';
+      static readonly $fields: ScoreMode[];
+      key: ScoreMode.Field;
+      constructor(type: gc.sdk.AbiType, offset: number, key: ScoreMode.Field);
+      static multiply: ScoreMode;
+      static sum: ScoreMode;
+      static avg: ScoreMode;
+      static max: ScoreMode;
+      static min: ScoreMode;
+    }
+    namespace ScoreMode  {
+      type Field = "multiply"|"sum"|"avg"|"max"|"min";
+    }
+
+    class FuzzyOptions extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::FuzzyOptions';
+      static readonly $fields: FuzzyOptions.$Fields;
+      maxEdits: number | bigint | null;
+      mode: gc.text_index_types.FuzzyMode | null;
+      maxTextLength: number | bigint | null;
+      constructor(maxEdits?: number | bigint | null, mode?: gc.text_index_types.FuzzyMode | null, maxTextLength?: number | bigint | null);
+      static createFrom(fields: {maxEdits?: number | bigint | null, mode?: gc.text_index_types.FuzzyMode | null, maxTextLength?: number | bigint | null}): FuzzyOptions;
+    }
+    namespace FuzzyOptions {
+      interface $Fields {
+        maxEdits: 0;
+        mode: 1;
+        maxTextLength: 2;
+      }
+    }
+
+    class TrigramPostings extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::TrigramPostings';
+      static readonly $fields: TrigramPostings.$Fields;
+      terms: globalThis.Array<number | bigint>;
+      constructor(terms: globalThis.Array<number | bigint>);
+      static createFrom(fields: {terms: globalThis.Array<number | bigint>}): TrigramPostings;
+    }
+    namespace TrigramPostings {
+      interface $Fields {
+        terms: 0;
+      }
     }
 
     class FieldModifier extends gc.sdk.GCEnum {
@@ -7786,6 +8087,146 @@ declare namespace gc {
       type Field = "none"|"log"|"log1p"|"sqrt"|"square";
     }
 
+    class SortClause extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::SortClause';
+      static readonly $fields: SortClause.$Fields;
+      f: gc.core.field | null;
+      fieldName: string | null;
+      order: gc.core.SortOrder;
+      constructor(f: gc.core.field | null, fieldName: string | null, order: gc.core.SortOrder);
+      static createFrom(fields: {f?: gc.core.field | null, fieldName?: string | null, order: gc.core.SortOrder}): SortClause;
+    }
+    namespace SortClause {
+      interface $Fields {
+        f: 0;
+        fieldName: 1;
+        order: 2;
+      }
+    }
+
+    class TextEntry extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::TextEntry';
+      static readonly $fields: TextEntry.$Fields;
+      key: string;
+      value: any | null;
+      externalId: string | null;
+      vector: gc.core.Tensor | null;
+      constructor(key: string, value?: any | null, externalId?: string | null, vector?: gc.core.Tensor | null);
+      static createFrom(fields: {key: string, value?: any | null, externalId?: string | null, vector?: gc.core.Tensor | null}): TextEntry;
+    }
+    namespace TextEntry {
+      interface $Fields {
+        key: 0;
+        value: 1;
+        externalId: 2;
+        vector: 3;
+      }
+    }
+
+    class TermBoost extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::TermBoost';
+      static readonly $fields: TermBoost.$Fields;
+      term: string;
+      boost: number;
+      constructor(term: string, boost: number);
+      static createFrom(fields: {term: string, boost: number}): TermBoost;
+    }
+    namespace TermBoost {
+      interface $Fields {
+        term: 0;
+        boost: 1;
+      }
+    }
+
+    class ScoreExplanation extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::ScoreExplanation';
+      static readonly $fields: ScoreExplanation.$Fields;
+      totalScore: number;
+      terms: globalThis.Array<gc.text_index_types.TermExplanation>;
+      variant: gc.text_index_types.BM25Variant;
+      k1: number;
+      b: number;
+      docLen: number | bigint;
+      avgDocLen: number;
+      constructor(totalScore: number, terms: globalThis.Array<gc.text_index_types.TermExplanation>, variant: gc.text_index_types.BM25Variant, k1: number, b: number, docLen: number | bigint, avgDocLen: number);
+      static createFrom(fields: {totalScore: number, terms: globalThis.Array<gc.text_index_types.TermExplanation>, variant: gc.text_index_types.BM25Variant, k1: number, b: number, docLen: number | bigint, avgDocLen: number}): ScoreExplanation;
+    }
+    namespace ScoreExplanation {
+      interface $Fields {
+        totalScore: 0;
+        terms: 1;
+        variant: 2;
+        k1: 3;
+        b: 4;
+        docLen: 5;
+        avgDocLen: 6;
+      }
+    }
+
+    class TextSearchLanguage extends gc.sdk.GCEnum {
+      static readonly _type = 'text_index_types::TextSearchLanguage';
+      static readonly $fields: TextSearchLanguage[];
+      key: TextSearchLanguage.Field;
+      constructor(type: gc.sdk.AbiType, offset: number, key: TextSearchLanguage.Field);
+      static ar: TextSearchLanguage;
+      static bg: TextSearchLanguage;
+      static ca: TextSearchLanguage;
+      static cs: TextSearchLanguage;
+      static da: TextSearchLanguage;
+      static de: TextSearchLanguage;
+      static el: TextSearchLanguage;
+      static en: TextSearchLanguage;
+      static es: TextSearchLanguage;
+      static fa: TextSearchLanguage;
+      static fi: TextSearchLanguage;
+      static fr: TextSearchLanguage;
+      static gu: TextSearchLanguage;
+      static he: TextSearchLanguage;
+      static hi: TextSearchLanguage;
+      static hu: TextSearchLanguage;
+      static id: TextSearchLanguage;
+      static it: TextSearchLanguage;
+      static ja: TextSearchLanguage;
+      static ko: TextSearchLanguage;
+      static ms: TextSearchLanguage;
+      static nl: TextSearchLanguage;
+      static no: TextSearchLanguage;
+      static pl: TextSearchLanguage;
+      static pt: TextSearchLanguage;
+      static ro: TextSearchLanguage;
+      static ru: TextSearchLanguage;
+      static sk: TextSearchLanguage;
+      static sv: TextSearchLanguage;
+      static tr: TextSearchLanguage;
+      static uk: TextSearchLanguage;
+      static vi: TextSearchLanguage;
+      static zh: TextSearchLanguage;
+    }
+    namespace TextSearchLanguage  {
+      type Field = "ar"|"bg"|"ca"|"cs"|"da"|"de"|"el"|"en"|"es"|"fa"|"fi"|"fr"|"gu"|"he"|"hi"|"hu"|"id"|"it"|"ja"|"ko"|"ms"|"nl"|"no"|"pl"|"pt"|"ro"|"ru"|"sk"|"sv"|"tr"|"uk"|"vi"|"zh";
+    }
+
+    class RRFOptions extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::RRFOptions';
+      static readonly $fields: RRFOptions.$Fields;
+      k: number | bigint | null;
+      topRankBonus: boolean | null;
+      topBonus: number | null;
+      nearTopBonus: number | null;
+      nearTopCutoff: number | bigint | null;
+      constructor(k?: number | bigint | null, topRankBonus?: boolean | null, topBonus?: number | null, nearTopBonus?: number | null, nearTopCutoff?: number | bigint | null);
+      static createFrom(fields: {k?: number | bigint | null, topRankBonus?: boolean | null, topBonus?: number | null, nearTopBonus?: number | null, nearTopCutoff?: number | bigint | null}): RRFOptions;
+    }
+    namespace RRFOptions {
+      interface $Fields {
+        k: 0;
+        topRankBonus: 1;
+        topBonus: 2;
+        nearTopBonus: 3;
+        nearTopCutoff: 4;
+      }
+    }
+
     class FusionMethod extends gc.sdk.GCEnum {
       static readonly _type = 'text_index_types::FusionMethod';
       static readonly $fields: FusionMethod[];
@@ -7798,48 +8239,165 @@ declare namespace gc {
       type Field = "rrf"|"linear";
     }
 
-    class PhraseOptions extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::PhraseOptions';
-      static readonly $fields: PhraseOptions.$Fields;
-      slop: number | bigint | null;
-      constructor(slop?: number | bigint | null);
-      static createFrom(fields: {slop?: number | bigint | null}): PhraseOptions;
+    class TextResult extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::TextResult';
+      static readonly $fields: TextResult.$Fields;
+      id: number | bigint;
+      externalId: string | null;
+      value: any | null;
+      score: number;
+      text: string | null;
+      matchedTerms: globalThis.Array<string> | null;
+      chunkKey: string | null;
+      constructor(id: number | bigint, externalId: string | null, value: any | null, score: number, text?: string | null, matchedTerms?: globalThis.Array<string> | null, chunkKey?: string | null);
+      static createFrom(fields: {id: number | bigint, externalId?: string | null, value?: any | null, score: number, text?: string | null, matchedTerms?: globalThis.Array<string> | null, chunkKey?: string | null}): TextResult;
     }
-    namespace PhraseOptions {
+    namespace TextResult {
       interface $Fields {
-        slop: 0;
+        id: 0;
+        externalId: 1;
+        value: 2;
+        score: 3;
+        text: 4;
+        matchedTerms: 5;
+        chunkKey: 6;
       }
     }
 
-    class StopWordMode extends gc.sdk.GCEnum {
-      static readonly _type = 'text_index_types::StopWordMode';
-      static readonly $fields: StopWordMode[];
-      key: StopWordMode.Field;
-      constructor(type: gc.sdk.AbiType, offset: number, key: StopWordMode.Field);
-      static none: StopWordMode;
-      static auto: StopWordMode;
-      static default: StopWordMode;
-      static custom: StopWordMode;
+    class BM25Options extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::BM25Options';
+      static readonly $fields: BM25Options.$Fields;
+      k1: number | null;
+      b: number | null;
+      variant: gc.text_index_types.BM25Variant | null;
+      delta: number | null;
+      constructor(k1?: number | null, b?: number | null, variant?: gc.text_index_types.BM25Variant | null, delta?: number | null);
+      static createFrom(fields: {k1?: number | null, b?: number | null, variant?: gc.text_index_types.BM25Variant | null, delta?: number | null}): BM25Options;
     }
-    namespace StopWordMode  {
-      type Field = "none"|"auto"|"default"|"custom";
+    namespace BM25Options {
+      interface $Fields {
+        k1: 0;
+        b: 1;
+        variant: 2;
+        delta: 3;
+      }
     }
 
-    class ShortCircuitOptions extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::ShortCircuitOptions';
-      static readonly $fields: ShortCircuitOptions.$Fields;
-      enabled: boolean | null;
-      minScore: number | null;
-      minGap: number | null;
-      constructor(enabled?: boolean | null, minScore?: number | null, minGap?: number | null);
-      static createFrom(fields: {enabled?: boolean | null, minScore?: number | null, minGap?: number | null}): ShortCircuitOptions;
+    class LMDirichletOptions extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::LMDirichletOptions';
+      static readonly $fields: LMDirichletOptions.$Fields;
+      mu: number | null;
+      constructor(mu?: number | null);
+      static createFrom(fields: {mu?: number | null}): LMDirichletOptions;
     }
-    namespace ShortCircuitOptions {
+    namespace LMDirichletOptions {
       interface $Fields {
-        enabled: 0;
-        minScore: 1;
-        minGap: 2;
+        mu: 0;
       }
+    }
+
+    class SpanOperator extends gc.sdk.GCEnum {
+      static readonly _type = 'text_index_types::SpanOperator';
+      static readonly $fields: SpanOperator[];
+      key: SpanOperator.Field;
+      constructor(type: gc.sdk.AbiType, offset: number, key: SpanOperator.Field);
+      static NEAR: SpanOperator;
+      static ONEAR: SpanOperator;
+      static FIRST: SpanOperator;
+      static TERM: SpanOperator;
+    }
+    namespace SpanOperator  {
+      type Field = "NEAR"|"ONEAR"|"FIRST"|"TERM";
+    }
+
+    class TrieNode extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::TrieNode';
+      static readonly $fields: TrieNode.$Fields;
+      children: globalThis.Map<number | bigint, gc.core.node<gc.text_index_types.TrieNode>> | null;
+      terms: globalThis.Array<number | bigint> | null;
+      isTerminal: boolean | null;
+      constructor(children?: globalThis.Map<number | bigint, gc.core.node<gc.text_index_types.TrieNode>> | null, terms?: globalThis.Array<number | bigint> | null, isTerminal?: boolean | null);
+      static createFrom(fields: {children?: globalThis.Map<number | bigint, gc.core.node<gc.text_index_types.TrieNode>> | null, terms?: globalThis.Array<number | bigint> | null, isTerminal?: boolean | null}): TrieNode;
+    }
+    namespace TrieNode {
+      interface $Fields {
+        children: 0;
+        terms: 1;
+        isTerminal: 2;
+      }
+    }
+
+    class TermScorePair extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::TermScorePair';
+      static readonly $fields: TermScorePair.$Fields;
+      ordinal: number | bigint;
+      score: number;
+      constructor(ordinal: number | bigint, score: number);
+      static createFrom(fields: {ordinal: number | bigint, score: number}): TermScorePair;
+    }
+    namespace TermScorePair {
+      interface $Fields {
+        ordinal: 0;
+        score: 1;
+      }
+    }
+
+    class NormOptions extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::NormOptions';
+      static readonly $fields: NormOptions.$Fields;
+      stripAccents: boolean | null;
+      stripControlChars: boolean | null;
+      stripHtmlTags: boolean | null;
+      decodeHtmlEntities: boolean | null;
+      stripUrls: boolean | null;
+      stripEmails: boolean | null;
+      normalizeQuotes: boolean | null;
+      normalizeLineBreaks: boolean | null;
+      normalizeRepeatingChars: boolean | null;
+      maxRepeat: number | bigint | null;
+      rejoinHyphenatedWords: boolean | null;
+      constructor(stripAccents?: boolean | null, stripControlChars?: boolean | null, stripHtmlTags?: boolean | null, decodeHtmlEntities?: boolean | null, stripUrls?: boolean | null, stripEmails?: boolean | null, normalizeQuotes?: boolean | null, normalizeLineBreaks?: boolean | null, normalizeRepeatingChars?: boolean | null, maxRepeat?: number | bigint | null, rejoinHyphenatedWords?: boolean | null);
+      static createFrom(fields: {stripAccents?: boolean | null, stripControlChars?: boolean | null, stripHtmlTags?: boolean | null, decodeHtmlEntities?: boolean | null, stripUrls?: boolean | null, stripEmails?: boolean | null, normalizeQuotes?: boolean | null, normalizeLineBreaks?: boolean | null, normalizeRepeatingChars?: boolean | null, maxRepeat?: number | bigint | null, rejoinHyphenatedWords?: boolean | null}): NormOptions;
+    }
+    namespace NormOptions {
+      interface $Fields {
+        stripAccents: 0;
+        stripControlChars: 1;
+        stripHtmlTags: 2;
+        decodeHtmlEntities: 3;
+        stripUrls: 4;
+        stripEmails: 5;
+        normalizeQuotes: 6;
+        normalizeLineBreaks: 7;
+        normalizeRepeatingChars: 8;
+        maxRepeat: 9;
+        rejoinHyphenatedWords: 10;
+      }
+    }
+
+    class SearchMode extends gc.sdk.GCEnum {
+      static readonly _type = 'text_index_types::SearchMode';
+      static readonly $fields: SearchMode[];
+      key: SearchMode.Field;
+      constructor(type: gc.sdk.AbiType, offset: number, key: SearchMode.Field);
+      static hybrid: SearchMode;
+      static bm25: SearchMode;
+      static semantic: SearchMode;
+      static exact: SearchMode;
+      static fuzzy: SearchMode;
+      static boolean: SearchMode;
+      static proximity: SearchMode;
+      static phrase: SearchMode;
+      static prefix: SearchMode;
+      static wildcard: SearchMode;
+      static span: SearchMode;
+      static dfr: SearchMode;
+      static lm_dirichlet: SearchMode;
+      static phonetic: SearchMode;
+      static quorum: SearchMode;
+    }
+    namespace SearchMode  {
+      type Field = "hybrid"|"bm25"|"semantic"|"exact"|"fuzzy"|"boolean"|"proximity"|"phrase"|"prefix"|"wildcard"|"span"|"dfr"|"lm_dirichlet"|"phonetic"|"quorum";
     }
 
     class TextIndexConfig extends gc.sdk.GCObject {
@@ -7907,381 +8465,6 @@ declare namespace gc {
       }
     }
 
-    class SortClause extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::SortClause';
-      static readonly $fields: SortClause.$Fields;
-      f: gc.core.field | null;
-      fieldName: string | null;
-      order: gc.core.SortOrder;
-      constructor(f: gc.core.field | null, fieldName: string | null, order: gc.core.SortOrder);
-      static createFrom(fields: {f?: gc.core.field | null, fieldName?: string | null, order: gc.core.SortOrder}): SortClause;
-    }
-    namespace SortClause {
-      interface $Fields {
-        f: 0;
-        fieldName: 1;
-        order: 2;
-      }
-    }
-
-    class FuzzyOptions extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::FuzzyOptions';
-      static readonly $fields: FuzzyOptions.$Fields;
-      maxEdits: number | bigint | null;
-      mode: gc.text_index_types.FuzzyMode | null;
-      maxTextLength: number | bigint | null;
-      constructor(maxEdits?: number | bigint | null, mode?: gc.text_index_types.FuzzyMode | null, maxTextLength?: number | bigint | null);
-      static createFrom(fields: {maxEdits?: number | bigint | null, mode?: gc.text_index_types.FuzzyMode | null, maxTextLength?: number | bigint | null}): FuzzyOptions;
-    }
-    namespace FuzzyOptions {
-      interface $Fields {
-        maxEdits: 0;
-        mode: 1;
-        maxTextLength: 2;
-      }
-    }
-
-    class TypoOptions extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::TypoOptions';
-      static readonly $fields: TypoOptions.$Fields;
-      enabled: boolean | null;
-      minWordLength: number | bigint | null;
-      maxEdits1: number | bigint | null;
-      maxEdits2: number | bigint | null;
-      constructor(enabled?: boolean | null, minWordLength?: number | bigint | null, maxEdits1?: number | bigint | null, maxEdits2?: number | bigint | null);
-      static createFrom(fields: {enabled?: boolean | null, minWordLength?: number | bigint | null, maxEdits1?: number | bigint | null, maxEdits2?: number | bigint | null}): TypoOptions;
-    }
-    namespace TypoOptions {
-      interface $Fields {
-        enabled: 0;
-        minWordLength: 1;
-        maxEdits1: 2;
-        maxEdits2: 3;
-      }
-    }
-
-    class EdgeNgramOptions extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::EdgeNgramOptions';
-      static readonly $fields: EdgeNgramOptions.$Fields;
-      enabled: boolean | null;
-      indexAsTerms: boolean | null;
-      min: number | bigint | null;
-      max: number | bigint | null;
-      constructor(enabled?: boolean | null, indexAsTerms?: boolean | null, min?: number | bigint | null, max?: number | bigint | null);
-      static createFrom(fields: {enabled?: boolean | null, indexAsTerms?: boolean | null, min?: number | bigint | null, max?: number | bigint | null}): EdgeNgramOptions;
-    }
-    namespace EdgeNgramOptions {
-      interface $Fields {
-        enabled: 0;
-        indexAsTerms: 1;
-        min: 2;
-        max: 3;
-      }
-    }
-
-    class FusionOptions extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::FusionOptions';
-      static readonly $fields: FusionOptions.$Fields;
-      method: gc.text_index_types.FusionMethod | null;
-      normalization: gc.text_index_types.Normalization | null;
-      weights: globalThis.Map<gc.text_index_types.SearchMode, number> | null;
-      rrf: gc.text_index_types.RRFOptions | null;
-      constructor(method?: gc.text_index_types.FusionMethod | null, normalization?: gc.text_index_types.Normalization | null, weights?: globalThis.Map<gc.text_index_types.SearchMode, number> | null, rrf?: gc.text_index_types.RRFOptions | null);
-      static createFrom(fields: {method?: gc.text_index_types.FusionMethod | null, normalization?: gc.text_index_types.Normalization | null, weights?: globalThis.Map<gc.text_index_types.SearchMode, number> | null, rrf?: gc.text_index_types.RRFOptions | null}): FusionOptions;
-    }
-    namespace FusionOptions {
-      interface $Fields {
-        method: 0;
-        normalization: 1;
-        weights: 2;
-        rrf: 3;
-      }
-    }
-
-    class TermBoost extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::TermBoost';
-      static readonly $fields: TermBoost.$Fields;
-      term: string;
-      boost: number;
-      constructor(term: string, boost: number);
-      static createFrom(fields: {term: string, boost: number}): TermBoost;
-    }
-    namespace TermBoost {
-      interface $Fields {
-        term: 0;
-        boost: 1;
-      }
-    }
-
-    class TextSearchLanguage extends gc.sdk.GCEnum {
-      static readonly _type = 'text_index_types::TextSearchLanguage';
-      static readonly $fields: TextSearchLanguage[];
-      key: TextSearchLanguage.Field;
-      constructor(type: gc.sdk.AbiType, offset: number, key: TextSearchLanguage.Field);
-      static ar: TextSearchLanguage;
-      static bg: TextSearchLanguage;
-      static ca: TextSearchLanguage;
-      static cs: TextSearchLanguage;
-      static da: TextSearchLanguage;
-      static de: TextSearchLanguage;
-      static el: TextSearchLanguage;
-      static en: TextSearchLanguage;
-      static es: TextSearchLanguage;
-      static fa: TextSearchLanguage;
-      static fi: TextSearchLanguage;
-      static fr: TextSearchLanguage;
-      static gu: TextSearchLanguage;
-      static he: TextSearchLanguage;
-      static hi: TextSearchLanguage;
-      static hu: TextSearchLanguage;
-      static id: TextSearchLanguage;
-      static it: TextSearchLanguage;
-      static ja: TextSearchLanguage;
-      static ko: TextSearchLanguage;
-      static ms: TextSearchLanguage;
-      static nl: TextSearchLanguage;
-      static no: TextSearchLanguage;
-      static pl: TextSearchLanguage;
-      static pt: TextSearchLanguage;
-      static ro: TextSearchLanguage;
-      static ru: TextSearchLanguage;
-      static sk: TextSearchLanguage;
-      static sv: TextSearchLanguage;
-      static tr: TextSearchLanguage;
-      static uk: TextSearchLanguage;
-      static vi: TextSearchLanguage;
-      static zh: TextSearchLanguage;
-    }
-    namespace TextSearchLanguage  {
-      type Field = "ar"|"bg"|"ca"|"cs"|"da"|"de"|"el"|"en"|"es"|"fa"|"fi"|"fr"|"gu"|"he"|"hi"|"hu"|"id"|"it"|"ja"|"ko"|"ms"|"nl"|"no"|"pl"|"pt"|"ro"|"ru"|"sk"|"sv"|"tr"|"uk"|"vi"|"zh";
-    }
-
-    class RangeFilter extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::RangeFilter';
-      static readonly $fields: RangeFilter.$Fields;
-      f: gc.core.field | null;
-      fieldName: string | null;
-      from: number | null;
-      to: number | null;
-      constructor(f?: gc.core.field | null, fieldName?: string | null, from?: number | null, to?: number | null);
-      static createFrom(fields: {f?: gc.core.field | null, fieldName?: string | null, from?: number | null, to?: number | null}): RangeFilter;
-    }
-    namespace RangeFilter {
-      interface $Fields {
-        f: 0;
-        fieldName: 1;
-        from: 2;
-        to: 3;
-      }
-    }
-
-    class DFROptions extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::DFROptions';
-      static readonly $fields: DFROptions.$Fields;
-      basicModel: gc.dfr_engine.DFRBasicModel | null;
-      afterEffect: gc.dfr_engine.DFRAfterEffect | null;
-      normalization: gc.dfr_engine.DFRNormalization | null;
-      constructor(basicModel?: gc.dfr_engine.DFRBasicModel | null, afterEffect?: gc.dfr_engine.DFRAfterEffect | null, normalization?: gc.dfr_engine.DFRNormalization | null);
-      static createFrom(fields: {basicModel?: gc.dfr_engine.DFRBasicModel | null, afterEffect?: gc.dfr_engine.DFRAfterEffect | null, normalization?: gc.dfr_engine.DFRNormalization | null}): DFROptions;
-    }
-    namespace DFROptions {
-      interface $Fields {
-        basicModel: 0;
-        afterEffect: 1;
-        normalization: 2;
-      }
-    }
-
-    class TrieNode extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::TrieNode';
-      static readonly $fields: TrieNode.$Fields;
-      children: globalThis.Map<number | bigint, gc.core.node<gc.text_index_types.TrieNode>> | null;
-      terms: globalThis.Array<number | bigint> | null;
-      isTerminal: boolean | null;
-      constructor(children?: globalThis.Map<number | bigint, gc.core.node<gc.text_index_types.TrieNode>> | null, terms?: globalThis.Array<number | bigint> | null, isTerminal?: boolean | null);
-      static createFrom(fields: {children?: globalThis.Map<number | bigint, gc.core.node<gc.text_index_types.TrieNode>> | null, terms?: globalThis.Array<number | bigint> | null, isTerminal?: boolean | null}): TrieNode;
-    }
-    namespace TrieNode {
-      interface $Fields {
-        children: 0;
-        terms: 1;
-        isTerminal: 2;
-      }
-    }
-
-    class TermExplanation extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::TermExplanation';
-      static readonly $fields: TermExplanation.$Fields;
-      term: string;
-      tf: number;
-      idf: number;
-      tfNorm: number;
-      score: number;
-      constructor(term: string, tf: number, idf: number, tfNorm: number, score: number);
-      static createFrom(fields: {term: string, tf: number, idf: number, tfNorm: number, score: number}): TermExplanation;
-    }
-    namespace TermExplanation {
-      interface $Fields {
-        term: 0;
-        tf: 1;
-        idf: 2;
-        tfNorm: 3;
-        score: 4;
-      }
-    }
-
-    class TrigramPostings extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::TrigramPostings';
-      static readonly $fields: TrigramPostings.$Fields;
-      terms: globalThis.Array<number | bigint>;
-      constructor(terms: globalThis.Array<number | bigint>);
-      static createFrom(fields: {terms: globalThis.Array<number | bigint>}): TrigramPostings;
-    }
-    namespace TrigramPostings {
-      interface $Fields {
-        terms: 0;
-      }
-    }
-
-    class TextIndexStats extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::TextIndexStats';
-      static readonly $fields: TextIndexStats.$Fields;
-      totalEntries: number | bigint;
-      totalTerms: number | bigint;
-      avgTokenCount: number;
-      constructor(totalEntries: number | bigint, totalTerms: number | bigint, avgTokenCount: number);
-      static createFrom(fields: {totalEntries: number | bigint, totalTerms: number | bigint, avgTokenCount: number}): TextIndexStats;
-    }
-    namespace TextIndexStats {
-      interface $Fields {
-        totalEntries: 0;
-        totalTerms: 1;
-        avgTokenCount: 2;
-      }
-    }
-
-    class BoostMode extends gc.sdk.GCEnum {
-      static readonly _type = 'text_index_types::BoostMode';
-      static readonly $fields: BoostMode[];
-      key: BoostMode.Field;
-      constructor(type: gc.sdk.AbiType, offset: number, key: BoostMode.Field);
-      static multiply: BoostMode;
-      static sum: BoostMode;
-      static replace: BoostMode;
-    }
-    namespace BoostMode  {
-      type Field = "multiply"|"sum"|"replace";
-    }
-
-    class NormOptions extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::NormOptions';
-      static readonly $fields: NormOptions.$Fields;
-      stripAccents: boolean | null;
-      stripControlChars: boolean | null;
-      stripHtmlTags: boolean | null;
-      decodeHtmlEntities: boolean | null;
-      stripUrls: boolean | null;
-      stripEmails: boolean | null;
-      normalizeQuotes: boolean | null;
-      normalizeLineBreaks: boolean | null;
-      normalizeRepeatingChars: boolean | null;
-      maxRepeat: number | bigint | null;
-      rejoinHyphenatedWords: boolean | null;
-      constructor(stripAccents?: boolean | null, stripControlChars?: boolean | null, stripHtmlTags?: boolean | null, decodeHtmlEntities?: boolean | null, stripUrls?: boolean | null, stripEmails?: boolean | null, normalizeQuotes?: boolean | null, normalizeLineBreaks?: boolean | null, normalizeRepeatingChars?: boolean | null, maxRepeat?: number | bigint | null, rejoinHyphenatedWords?: boolean | null);
-      static createFrom(fields: {stripAccents?: boolean | null, stripControlChars?: boolean | null, stripHtmlTags?: boolean | null, decodeHtmlEntities?: boolean | null, stripUrls?: boolean | null, stripEmails?: boolean | null, normalizeQuotes?: boolean | null, normalizeLineBreaks?: boolean | null, normalizeRepeatingChars?: boolean | null, maxRepeat?: number | bigint | null, rejoinHyphenatedWords?: boolean | null}): NormOptions;
-    }
-    namespace NormOptions {
-      interface $Fields {
-        stripAccents: 0;
-        stripControlChars: 1;
-        stripHtmlTags: 2;
-        decodeHtmlEntities: 3;
-        stripUrls: 4;
-        stripEmails: 5;
-        normalizeQuotes: 6;
-        normalizeLineBreaks: 7;
-        normalizeRepeatingChars: 8;
-        maxRepeat: 9;
-        rejoinHyphenatedWords: 10;
-      }
-    }
-
-    class ChunkingOptions extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::ChunkingOptions';
-      static readonly $fields: ChunkingOptions.$Fields;
-      strategy: gc.text_index_types.ChunkStrategy | null;
-      size: number | bigint | null;
-      overlap: number | bigint | null;
-      constructor(strategy?: gc.text_index_types.ChunkStrategy | null, size?: number | bigint | null, overlap?: number | bigint | null);
-      static createFrom(fields: {strategy?: gc.text_index_types.ChunkStrategy | null, size?: number | bigint | null, overlap?: number | bigint | null}): ChunkingOptions;
-    }
-    namespace ChunkingOptions {
-      interface $Fields {
-        strategy: 0;
-        size: 1;
-        overlap: 2;
-      }
-    }
-
-    class CurationRule extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::CurationRule';
-      static readonly $fields: CurationRule.$Fields;
-      documentKey: string;
-      position: number | bigint | null;
-      boost: number | null;
-      suppress: boolean | null;
-      constructor(documentKey: string, position?: number | bigint | null, boost?: number | null, suppress?: boolean | null);
-      static createFrom(fields: {documentKey: string, position?: number | bigint | null, boost?: number | null, suppress?: boolean | null}): CurationRule;
-    }
-    namespace CurationRule {
-      interface $Fields {
-        documentKey: 0;
-        position: 1;
-        boost: 2;
-        suppress: 3;
-      }
-    }
-
-    class Term extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::Term';
-      static readonly $fields: Term.$Fields;
-      text: gc.core.node<string>;
-      totalCount: number | bigint | null;
-    }
-    namespace Term {
-      interface $Fields {
-        text: 0;
-        totalCount: 1;
-      }
-    }
-
-    class DiversifyOptions extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::DiversifyOptions';
-      static readonly $fields: DiversifyOptions.$Fields;
-      enabled: boolean | null;
-      lambda: number | null;
-      constructor(enabled?: boolean | null, lambda?: number | null);
-      static createFrom(fields: {enabled?: boolean | null, lambda?: number | null}): DiversifyOptions;
-    }
-    namespace DiversifyOptions {
-      interface $Fields {
-        enabled: 0;
-        lambda: 1;
-      }
-    }
-
-    class PercolateMode extends gc.sdk.GCEnum {
-      static readonly _type = 'text_index_types::PercolateMode';
-      static readonly $fields: PercolateMode[];
-      key: PercolateMode.Field;
-      constructor(type: gc.sdk.AbiType, offset: number, key: PercolateMode.Field);
-      static bm25: PercolateMode;
-      static boolean: PercolateMode;
-    }
-    namespace PercolateMode  {
-      type Field = "bm25"|"boolean";
-    }
-
     class SearchOptions extends gc.sdk.GCObject {
       static readonly _type = 'text_index_types::SearchOptions';
       static readonly $fields: SearchOptions.$Fields;
@@ -8335,245 +8518,30 @@ declare namespace gc {
       }
     }
 
-    class SearchCursor extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::SearchCursor';
-      static readonly $fields: SearchCursor.$Fields;
-      score: number;
-      id: number | bigint;
-      constructor(score: number, id: number | bigint);
-      static createFrom(fields: {score: number, id: number | bigint}): SearchCursor;
+    class FusionOptions extends gc.sdk.GCObject {
+      static readonly _type = 'text_index_types::FusionOptions';
+      static readonly $fields: FusionOptions.$Fields;
+      method: gc.text_index_types.FusionMethod | null;
+      normalization: gc.text_index_types.Normalization | null;
+      weights: globalThis.Map<gc.text_index_types.SearchMode, number> | null;
+      rrf: gc.text_index_types.RRFOptions | null;
+      constructor(method?: gc.text_index_types.FusionMethod | null, normalization?: gc.text_index_types.Normalization | null, weights?: globalThis.Map<gc.text_index_types.SearchMode, number> | null, rrf?: gc.text_index_types.RRFOptions | null);
+      static createFrom(fields: {method?: gc.text_index_types.FusionMethod | null, normalization?: gc.text_index_types.Normalization | null, weights?: globalThis.Map<gc.text_index_types.SearchMode, number> | null, rrf?: gc.text_index_types.RRFOptions | null}): FusionOptions;
     }
-    namespace SearchCursor {
+    namespace FusionOptions {
       interface $Fields {
-        score: 0;
-        id: 1;
-      }
-    }
-
-    class StopWordOptions extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::StopWordOptions';
-      static readonly $fields: StopWordOptions.$Fields;
-      mode: gc.text_index_types.StopWordMode | null;
-      language: gc.text_index_types.TextSearchLanguage | null;
-      custom: globalThis.Array<string> | null;
-      autoThreshold: number | null;
-      autoMinDocs: number | bigint | null;
-      constructor(mode?: gc.text_index_types.StopWordMode | null, language?: gc.text_index_types.TextSearchLanguage | null, custom?: globalThis.Array<string> | null, autoThreshold?: number | null, autoMinDocs?: number | bigint | null);
-      static createFrom(fields: {mode?: gc.text_index_types.StopWordMode | null, language?: gc.text_index_types.TextSearchLanguage | null, custom?: globalThis.Array<string> | null, autoThreshold?: number | null, autoMinDocs?: number | bigint | null}): StopWordOptions;
-    }
-    namespace StopWordOptions {
-      interface $Fields {
-        mode: 0;
-        language: 1;
-        custom: 2;
-        autoThreshold: 3;
-        autoMinDocs: 4;
-      }
-    }
-
-    class IndexChunk extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::IndexChunk';
-      static readonly $fields: IndexChunk.$Fields;
-      content: gc.core.node<string>;
-      parentId: number | bigint;
-      vector: gc.core.node<gc.core.Tensor> | null;
-      tokenCount: number | bigint;
-      position: number | bigint;
-      constructor(content: gc.core.node<string>, parentId: number | bigint, vector: gc.core.node<gc.core.Tensor> | null, tokenCount: number | bigint, position: number | bigint);
-      static createFrom(fields: {content: gc.core.node<string>, parentId: number | bigint, vector?: gc.core.node<gc.core.Tensor> | null, tokenCount: number | bigint, position: number | bigint}): IndexChunk;
-    }
-    namespace IndexChunk {
-      interface $Fields {
-        content: 0;
-        parentId: 1;
-        vector: 2;
-        tokenCount: 3;
-        position: 4;
-      }
-    }
-
-    class FuzzyMode extends gc.sdk.GCEnum {
-      static readonly _type = 'text_index_types::FuzzyMode';
-      static readonly $fields: FuzzyMode[];
-      key: FuzzyMode.Field;
-      constructor(type: gc.sdk.AbiType, offset: number, key: FuzzyMode.Field);
-      static key: FuzzyMode;
-      static term: FuzzyMode;
-    }
-    namespace FuzzyMode  {
-      type Field = "key"|"term";
-    }
-
-    class SpanOperator extends gc.sdk.GCEnum {
-      static readonly _type = 'text_index_types::SpanOperator';
-      static readonly $fields: SpanOperator[];
-      key: SpanOperator.Field;
-      constructor(type: gc.sdk.AbiType, offset: number, key: SpanOperator.Field);
-      static NEAR: SpanOperator;
-      static ONEAR: SpanOperator;
-      static FIRST: SpanOperator;
-      static TERM: SpanOperator;
-    }
-    namespace SpanOperator  {
-      type Field = "NEAR"|"ONEAR"|"FIRST"|"TERM";
-    }
-
-    class RRFOptions extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::RRFOptions';
-      static readonly $fields: RRFOptions.$Fields;
-      k: number | bigint | null;
-      topRankBonus: boolean | null;
-      topBonus: number | null;
-      nearTopBonus: number | null;
-      nearTopCutoff: number | bigint | null;
-      constructor(k?: number | bigint | null, topRankBonus?: boolean | null, topBonus?: number | null, nearTopBonus?: number | null, nearTopCutoff?: number | bigint | null);
-      static createFrom(fields: {k?: number | bigint | null, topRankBonus?: boolean | null, topBonus?: number | null, nearTopBonus?: number | null, nearTopCutoff?: number | bigint | null}): RRFOptions;
-    }
-    namespace RRFOptions {
-      interface $Fields {
-        k: 0;
-        topRankBonus: 1;
-        topBonus: 2;
-        nearTopBonus: 3;
-        nearTopCutoff: 4;
-      }
-    }
-
-    class ScoreExplanation extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::ScoreExplanation';
-      static readonly $fields: ScoreExplanation.$Fields;
-      totalScore: number;
-      terms: globalThis.Array<gc.text_index_types.TermExplanation>;
-      variant: gc.text_index_types.BM25Variant;
-      k1: number;
-      b: number;
-      docLen: number | bigint;
-      avgDocLen: number;
-      constructor(totalScore: number, terms: globalThis.Array<gc.text_index_types.TermExplanation>, variant: gc.text_index_types.BM25Variant, k1: number, b: number, docLen: number | bigint, avgDocLen: number);
-      static createFrom(fields: {totalScore: number, terms: globalThis.Array<gc.text_index_types.TermExplanation>, variant: gc.text_index_types.BM25Variant, k1: number, b: number, docLen: number | bigint, avgDocLen: number}): ScoreExplanation;
-    }
-    namespace ScoreExplanation {
-      interface $Fields {
-        totalScore: 0;
-        terms: 1;
-        variant: 2;
-        k1: 3;
-        b: 4;
-        docLen: 5;
-        avgDocLen: 6;
-      }
-    }
-
-    class NormalizedTerm extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::NormalizedTerm';
-      static readonly $fields: NormalizedTerm.$Fields;
-      text: gc.core.node<string>;
-      totalCount: number | bigint | null;
-      ordinal: number | bigint;
-      originalForm: string | null;
-      isPrefix: boolean | null;
-      idf: number | null;
-      maxTermScore: number | null;
-      postingDocs: globalThis.Array<number | bigint> | null;
-      postingTFs: globalThis.Array<number | bigint> | null;
-      postingFieldnormIds: globalThis.Array<number | bigint> | null;
-      postingBlockMaxScores: globalThis.Array<number> | null;
-      constructor(text: gc.core.node<string>, totalCount: number | bigint | null, ordinal: number | bigint, originalForm?: string | null, isPrefix?: boolean | null, idf?: number | null, maxTermScore?: number | null, postingDocs?: globalThis.Array<number | bigint> | null, postingTFs?: globalThis.Array<number | bigint> | null, postingFieldnormIds?: globalThis.Array<number | bigint> | null, postingBlockMaxScores?: globalThis.Array<number> | null);
-      static createFrom(fields: {text: gc.core.node<string>, totalCount?: number | bigint | null, ordinal: number | bigint, originalForm?: string | null, isPrefix?: boolean | null, idf?: number | null, maxTermScore?: number | null, postingDocs?: globalThis.Array<number | bigint> | null, postingTFs?: globalThis.Array<number | bigint> | null, postingFieldnormIds?: globalThis.Array<number | bigint> | null, postingBlockMaxScores?: globalThis.Array<number> | null}): NormalizedTerm;
-    }
-    namespace NormalizedTerm {
-      interface $Fields {
-        text: 0;
-        totalCount: 1;
-        ordinal: 2;
-        originalForm: 3;
-        isPrefix: 4;
-        idf: 5;
-        maxTermScore: 6;
-        postingDocs: 7;
-        postingTFs: 8;
-        postingFieldnormIds: 9;
-        postingBlockMaxScores: 10;
-      }
-    }
-
-    class ScoreMode extends gc.sdk.GCEnum {
-      static readonly _type = 'text_index_types::ScoreMode';
-      static readonly $fields: ScoreMode[];
-      key: ScoreMode.Field;
-      constructor(type: gc.sdk.AbiType, offset: number, key: ScoreMode.Field);
-      static multiply: ScoreMode;
-      static sum: ScoreMode;
-      static avg: ScoreMode;
-      static max: ScoreMode;
-      static min: ScoreMode;
-    }
-    namespace ScoreMode  {
-      type Field = "multiply"|"sum"|"avg"|"max"|"min";
-    }
-
-    class FieldRef extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::FieldRef';
-    }
-
-    class BM25Options extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::BM25Options';
-      static readonly $fields: BM25Options.$Fields;
-      k1: number | null;
-      b: number | null;
-      variant: gc.text_index_types.BM25Variant | null;
-      delta: number | null;
-      constructor(k1?: number | null, b?: number | null, variant?: gc.text_index_types.BM25Variant | null, delta?: number | null);
-      static createFrom(fields: {k1?: number | null, b?: number | null, variant?: gc.text_index_types.BM25Variant | null, delta?: number | null}): BM25Options;
-    }
-    namespace BM25Options {
-      interface $Fields {
-        k1: 0;
-        b: 1;
-        variant: 2;
-        delta: 3;
-      }
-    }
-
-    class TextResult extends gc.sdk.GCObject {
-      static readonly _type = 'text_index_types::TextResult';
-      static readonly $fields: TextResult.$Fields;
-      id: number | bigint;
-      externalId: string | null;
-      value: any | null;
-      score: number;
-      text: string | null;
-      matchedTerms: globalThis.Array<string> | null;
-      chunkKey: string | null;
-      constructor(id: number | bigint, externalId: string | null, value: any | null, score: number, text?: string | null, matchedTerms?: globalThis.Array<string> | null, chunkKey?: string | null);
-      static createFrom(fields: {id: number | bigint, externalId?: string | null, value?: any | null, score: number, text?: string | null, matchedTerms?: globalThis.Array<string> | null, chunkKey?: string | null}): TextResult;
-    }
-    namespace TextResult {
-      interface $Fields {
-        id: 0;
-        externalId: 1;
-        value: 2;
-        score: 3;
-        text: 4;
-        matchedTerms: 5;
-        chunkKey: 6;
+        method: 0;
+        normalization: 1;
+        weights: 2;
+        rrf: 3;
       }
     }
 
   }
 
   namespace function_score {
-    class DecayType extends gc.sdk.GCEnum {
-      static readonly _type = 'function_score::DecayType';
-      static readonly $fields: DecayType[];
-      key: DecayType.Field;
-      constructor(type: gc.sdk.AbiType, offset: number, key: DecayType.Field);
-      static gaussian: DecayType;
-      static linear: DecayType;
-      static exponential: DecayType;
-    }
-    namespace DecayType  {
-      type Field = "gaussian"|"linear"|"exponential";
+    class FunctionScoreEngine extends gc.sdk.GCObject {
+      static readonly _type = 'function_score::FunctionScoreEngine';
     }
 
     class FieldValueFactor extends gc.sdk.GCObject {
@@ -8622,12 +8590,17 @@ declare namespace gc {
       }
     }
 
-    class FunctionScoreAccel extends gc.sdk.GCObject {
-      static readonly _type = 'function_score::FunctionScoreAccel';
+    class DecayType extends gc.sdk.GCEnum {
+      static readonly _type = 'function_score::DecayType';
+      static readonly $fields: DecayType[];
+      key: DecayType.Field;
+      constructor(type: gc.sdk.AbiType, offset: number, key: DecayType.Field);
+      static gaussian: DecayType;
+      static linear: DecayType;
+      static exponential: DecayType;
     }
-
-    class FunctionScoreEngine extends gc.sdk.GCObject {
-      static readonly _type = 'function_score::FunctionScoreEngine';
+    namespace DecayType  {
+      type Field = "gaussian"|"linear"|"exponential";
     }
 
     class FunctionScoreConfig extends gc.sdk.GCObject {
@@ -8649,6 +8622,10 @@ declare namespace gc {
       }
     }
 
+    class FunctionScoreAccel extends gc.sdk.GCObject {
+      static readonly _type = 'function_score::FunctionScoreAccel';
+    }
+
   }
 
   namespace search_accel {
@@ -8661,6 +8638,10 @@ declare namespace gc {
   namespace lm_dirichlet_engine {
     class LMDirichletAccel extends gc.sdk.GCObject {
       static readonly _type = 'lm_dirichlet_engine::LMDirichletAccel';
+    }
+
+    class LMDirichletEngine extends gc.sdk.GCObject {
+      static readonly _type = 'lm_dirichlet_engine::LMDirichletEngine';
     }
 
     class LMDAccum extends gc.sdk.GCObject {
@@ -8676,10 +8657,6 @@ declare namespace gc {
         score: 0;
         terms: 1;
       }
-    }
-
-    class LMDirichletEngine extends gc.sdk.GCObject {
-      static readonly _type = 'lm_dirichlet_engine::LMDirichletEngine';
     }
 
   }
@@ -8746,21 +8723,6 @@ declare namespace gc {
   }
 
   namespace fusion {
-    class FusionInput extends gc.sdk.GCObject {
-      static readonly _type = 'fusion::FusionInput';
-      static readonly $fields: FusionInput.$Fields;
-      results: globalThis.Array<gc.bm25_engine.BM25Result>;
-      weight: number;
-      constructor(results: globalThis.Array<gc.bm25_engine.BM25Result>, weight: number);
-      static createFrom(fields: {results: globalThis.Array<gc.bm25_engine.BM25Result>, weight: number}): FusionInput;
-    }
-    namespace FusionInput {
-      interface $Fields {
-        results: 0;
-        weight: 1;
-      }
-    }
-
     class FederatedSearch extends gc.sdk.GCObject {
       static readonly _type = 'fusion::FederatedSearch';
     }
@@ -8786,21 +8748,24 @@ declare namespace gc {
       }
     }
 
+    class FusionInput extends gc.sdk.GCObject {
+      static readonly _type = 'fusion::FusionInput';
+      static readonly $fields: FusionInput.$Fields;
+      results: globalThis.Array<gc.bm25_engine.BM25Result>;
+      weight: number;
+      constructor(results: globalThis.Array<gc.bm25_engine.BM25Result>, weight: number);
+      static createFrom(fields: {results: globalThis.Array<gc.bm25_engine.BM25Result>, weight: number}): FusionInput;
+    }
+    namespace FusionInput {
+      interface $Fields {
+        results: 0;
+        weight: 1;
+      }
+    }
+
   }
 
   namespace dfr_engine {
-    class DFRAfterEffect extends gc.sdk.GCEnum {
-      static readonly _type = 'dfr_engine::DFRAfterEffect';
-      static readonly $fields: DFRAfterEffect[];
-      key: DFRAfterEffect.Field;
-      constructor(type: gc.sdk.AbiType, offset: number, key: DFRAfterEffect.Field);
-      static Laplace: DFRAfterEffect;
-      static Bernoulli: DFRAfterEffect;
-    }
-    namespace DFRAfterEffect  {
-      type Field = "Laplace"|"Bernoulli";
-    }
-
     class DFRBasicModel extends gc.sdk.GCEnum {
       static readonly _type = 'dfr_engine::DFRBasicModel';
       static readonly $fields: DFRBasicModel[];
@@ -8813,6 +8778,26 @@ declare namespace gc {
     }
     namespace DFRBasicModel  {
       type Field = "G"|"In"|"Ine"|"IF";
+    }
+
+    class DFREngine extends gc.sdk.GCObject {
+      static readonly _type = 'dfr_engine::DFREngine';
+    }
+
+    class DFRScorer extends gc.sdk.GCObject {
+      static readonly _type = 'dfr_engine::DFRScorer';
+    }
+
+    class DFRAfterEffect extends gc.sdk.GCEnum {
+      static readonly _type = 'dfr_engine::DFRAfterEffect';
+      static readonly $fields: DFRAfterEffect[];
+      key: DFRAfterEffect.Field;
+      constructor(type: gc.sdk.AbiType, offset: number, key: DFRAfterEffect.Field);
+      static Laplace: DFRAfterEffect;
+      static Bernoulli: DFRAfterEffect;
+    }
+    namespace DFRAfterEffect  {
+      type Field = "Laplace"|"Bernoulli";
     }
 
     class DFRAccum extends gc.sdk.GCObject {
@@ -8830,10 +8815,6 @@ declare namespace gc {
       }
     }
 
-    class DFRScorer extends gc.sdk.GCObject {
-      static readonly _type = 'dfr_engine::DFRScorer';
-    }
-
     class DFRNormalization extends gc.sdk.GCEnum {
       static readonly _type = 'dfr_engine::DFRNormalization';
       static readonly $fields: DFRNormalization[];
@@ -8848,32 +8829,9 @@ declare namespace gc {
       type Field = "H1"|"H2"|"H3"|"Z";
     }
 
-    class DFREngine extends gc.sdk.GCObject {
-      static readonly _type = 'dfr_engine::DFREngine';
-    }
-
   }
 
   namespace percolate_engine {
-    class PercolateEngine extends gc.sdk.GCObject {
-      static readonly _type = 'percolate_engine::PercolateEngine';
-    }
-
-    class PercolateHit extends gc.sdk.GCObject {
-      static readonly _type = 'percolate_engine::PercolateHit';
-      static readonly $fields: PercolateHit.$Fields;
-      id: string;
-      seq: number | bigint;
-      constructor(id: string, seq: number | bigint);
-      static createFrom(fields: {id: string, seq: number | bigint}): PercolateHit;
-    }
-    namespace PercolateHit {
-      interface $Fields {
-        id: 0;
-        seq: 1;
-      }
-    }
-
     class PercolateIndex extends gc.sdk.GCObject {
       static readonly _type = 'percolate_engine::PercolateIndex';
       static readonly $fields: PercolateIndex.$Fields;
@@ -8890,6 +8848,25 @@ declare namespace gc {
         queries: 1;
         nextSeq: 2;
         cachedStopWordMap: 3;
+      }
+    }
+
+    class PercolateEngine extends gc.sdk.GCObject {
+      static readonly _type = 'percolate_engine::PercolateEngine';
+    }
+
+    class PercolateHit extends gc.sdk.GCObject {
+      static readonly _type = 'percolate_engine::PercolateHit';
+      static readonly $fields: PercolateHit.$Fields;
+      id: string;
+      seq: number | bigint;
+      constructor(id: string, seq: number | bigint);
+      static createFrom(fields: {id: string, seq: number | bigint}): PercolateHit;
+    }
+    namespace PercolateHit {
+      interface $Fields {
+        id: 0;
+        seq: 1;
       }
     }
 
@@ -8932,31 +8909,6 @@ declare namespace gc {
   }
 
   namespace boolean_engine {
-    class BooleanEvalResult extends gc.sdk.GCObject {
-      static readonly _type = 'boolean_engine::BooleanEvalResult';
-      static readonly $fields: BooleanEvalResult.$Fields;
-      results: globalThis.Array<gc.bm25_engine.BM25Result>;
-      complement: boolean;
-      excluded: globalThis.Array<number | bigint> | null;
-      constructor(results: globalThis.Array<gc.bm25_engine.BM25Result>, complement: boolean, excluded?: globalThis.Array<number | bigint> | null);
-      static createFrom(fields: {results: globalThis.Array<gc.bm25_engine.BM25Result>, complement: boolean, excluded?: globalThis.Array<number | bigint> | null}): BooleanEvalResult;
-    }
-    namespace BooleanEvalResult {
-      interface $Fields {
-        results: 0;
-        complement: 1;
-        excluded: 2;
-      }
-    }
-
-    class BooleanEngine extends gc.sdk.GCObject {
-      static readonly _type = 'boolean_engine::BooleanEngine';
-    }
-
-    class BooleanAccel extends gc.sdk.GCObject {
-      static readonly _type = 'boolean_engine::BooleanAccel';
-    }
-
     class BooleanProgram extends gc.sdk.GCObject {
       static readonly _type = 'boolean_engine::BooleanProgram';
       static readonly $fields: BooleanProgram.$Fields;
@@ -8976,6 +8928,10 @@ declare namespace gc {
         positive: 3;
         complement: 4;
       }
+    }
+
+    class BooleanEngine extends gc.sdk.GCObject {
+      static readonly _type = 'boolean_engine::BooleanEngine';
     }
 
     class BooleanAnalysis extends gc.sdk.GCObject {
@@ -8999,15 +8955,36 @@ declare namespace gc {
       }
     }
 
+    class BooleanEvalResult extends gc.sdk.GCObject {
+      static readonly _type = 'boolean_engine::BooleanEvalResult';
+      static readonly $fields: BooleanEvalResult.$Fields;
+      results: globalThis.Array<gc.bm25_engine.BM25Result>;
+      complement: boolean;
+      excluded: globalThis.Array<number | bigint> | null;
+      constructor(results: globalThis.Array<gc.bm25_engine.BM25Result>, complement: boolean, excluded?: globalThis.Array<number | bigint> | null);
+      static createFrom(fields: {results: globalThis.Array<gc.bm25_engine.BM25Result>, complement: boolean, excluded?: globalThis.Array<number | bigint> | null}): BooleanEvalResult;
+    }
+    namespace BooleanEvalResult {
+      interface $Fields {
+        results: 0;
+        complement: 1;
+        excluded: 2;
+      }
+    }
+
+    class BooleanAccel extends gc.sdk.GCObject {
+      static readonly _type = 'boolean_engine::BooleanAccel';
+    }
+
   }
 
   namespace span_engine {
-    class SpanEngine extends gc.sdk.GCObject {
-      static readonly _type = 'span_engine::SpanEngine';
-    }
-
     class SpanAccel extends gc.sdk.GCObject {
       static readonly _type = 'span_engine::SpanAccel';
+    }
+
+    class SpanEngine extends gc.sdk.GCObject {
+      static readonly _type = 'span_engine::SpanEngine';
     }
 
   }
@@ -9077,21 +9054,6 @@ declare namespace gc {
   }
 
   namespace fuzzy_engine {
-    class TrigramCandidate extends gc.sdk.GCObject {
-      static readonly _type = 'fuzzy_engine::TrigramCandidate';
-      static readonly $fields: TrigramCandidate.$Fields;
-      overlap: number | bigint;
-      ord: number | bigint;
-      constructor(overlap: number | bigint, ord: number | bigint);
-      static createFrom(fields: {overlap: number | bigint, ord: number | bigint}): TrigramCandidate;
-    }
-    namespace TrigramCandidate {
-      interface $Fields {
-        overlap: 0;
-        ord: 1;
-      }
-    }
-
     class FuzzyScoreResult extends gc.sdk.GCObject {
       static readonly _type = 'fuzzy_engine::FuzzyScoreResult';
       static readonly $fields: FuzzyScoreResult.$Fields;
@@ -9111,6 +9073,21 @@ declare namespace gc {
       static readonly _type = 'fuzzy_engine::FuzzyEngine';
     }
 
+    class TrigramCandidate extends gc.sdk.GCObject {
+      static readonly _type = 'fuzzy_engine::TrigramCandidate';
+      static readonly $fields: TrigramCandidate.$Fields;
+      overlap: number | bigint;
+      ord: number | bigint;
+      constructor(overlap: number | bigint, ord: number | bigint);
+      static createFrom(fields: {overlap: number | bigint, ord: number | bigint}): TrigramCandidate;
+    }
+    namespace TrigramCandidate {
+      interface $Fields {
+        overlap: 0;
+        ord: 1;
+      }
+    }
+
   }
 
   namespace curation_engine {
@@ -9121,6 +9098,10 @@ declare namespace gc {
   }
 
   namespace phrase_engine {
+    class PhraseEngine extends gc.sdk.GCObject {
+      static readonly _type = 'phrase_engine::PhraseEngine';
+    }
+
     class PhraseCandidate extends gc.sdk.GCObject {
       static readonly _type = 'phrase_engine::PhraseCandidate';
       static readonly $fields: PhraseCandidate.$Fields;
@@ -9140,27 +9121,25 @@ declare namespace gc {
       static readonly _type = 'phrase_engine::PhraseAccel';
     }
 
-    class PhraseEngine extends gc.sdk.GCObject {
-      static readonly _type = 'phrase_engine::PhraseEngine';
-    }
-
   }
 
   namespace suggest_engine {
-    class DidYouMeanResult extends gc.sdk.GCObject {
-      static readonly _type = 'suggest_engine::DidYouMeanResult';
-      static readonly $fields: DidYouMeanResult.$Fields;
-      originalQuery: string;
-      correctedQuery: string | null;
-      corrections: globalThis.Array<string>;
-      constructor(originalQuery: string, correctedQuery: string | null, corrections: globalThis.Array<string>);
-      static createFrom(fields: {originalQuery: string, correctedQuery?: string | null, corrections: globalThis.Array<string>}): DidYouMeanResult;
+    class Suggestion extends gc.sdk.GCObject {
+      static readonly _type = 'suggest_engine::Suggestion';
+      static readonly $fields: Suggestion.$Fields;
+      term: string;
+      score: number;
+      df: number | bigint;
+      originalForm: string | null;
+      constructor(term: string, score: number, df: number | bigint, originalForm?: string | null);
+      static createFrom(fields: {term: string, score: number, df: number | bigint, originalForm?: string | null}): Suggestion;
     }
-    namespace DidYouMeanResult {
+    namespace Suggestion {
       interface $Fields {
-        originalQuery: 0;
-        correctedQuery: 1;
-        corrections: 2;
+        term: 0;
+        score: 1;
+        df: 2;
+        originalForm: 3;
       }
     }
 
@@ -9193,22 +9172,20 @@ declare namespace gc {
       }
     }
 
-    class Suggestion extends gc.sdk.GCObject {
-      static readonly _type = 'suggest_engine::Suggestion';
-      static readonly $fields: Suggestion.$Fields;
-      term: string;
-      score: number;
-      df: number | bigint;
-      originalForm: string | null;
-      constructor(term: string, score: number, df: number | bigint, originalForm?: string | null);
-      static createFrom(fields: {term: string, score: number, df: number | bigint, originalForm?: string | null}): Suggestion;
+    class DidYouMeanResult extends gc.sdk.GCObject {
+      static readonly _type = 'suggest_engine::DidYouMeanResult';
+      static readonly $fields: DidYouMeanResult.$Fields;
+      originalQuery: string;
+      correctedQuery: string | null;
+      corrections: globalThis.Array<string>;
+      constructor(originalQuery: string, correctedQuery: string | null, corrections: globalThis.Array<string>);
+      static createFrom(fields: {originalQuery: string, correctedQuery?: string | null, corrections: globalThis.Array<string>}): DidYouMeanResult;
     }
-    namespace Suggestion {
+    namespace DidYouMeanResult {
       interface $Fields {
-        term: 0;
-        score: 1;
-        df: 2;
-        originalForm: 3;
+        originalQuery: 0;
+        correctedQuery: 1;
+        corrections: 2;
       }
     }
 
@@ -9222,25 +9199,6 @@ declare namespace gc {
   }
 
   namespace postal {
-    class PostalAddress extends gc.sdk.GCObject {
-      static readonly _type = 'postal::PostalAddress';
-    }
-
-    class PostalComponent extends gc.sdk.GCObject {
-      static readonly _type = 'postal::PostalComponent';
-      static readonly $fields: PostalComponent.$Fields;
-      label: string;
-      value: string;
-      constructor(label: string, value: string);
-      static createFrom(fields: {label: string, value: string}): PostalComponent;
-    }
-    namespace PostalComponent {
-      interface $Fields {
-        label: 0;
-        value: 1;
-      }
-    }
-
     class PostalParsedAddress extends gc.sdk.GCObject {
       static readonly _type = 'postal::PostalParsedAddress';
       static readonly $fields: PostalParsedAddress.$Fields;
@@ -9290,19 +9248,6 @@ declare namespace gc {
       }
     }
 
-    class PostalExpandOptions extends gc.sdk.GCObject {
-      static readonly _type = 'postal::PostalExpandOptions';
-      static readonly $fields: PostalExpandOptions.$Fields;
-      languages: globalThis.Array<string> | null;
-      constructor(languages?: globalThis.Array<string> | null);
-      static createFrom(fields: {languages?: globalThis.Array<string> | null}): PostalExpandOptions;
-    }
-    namespace PostalExpandOptions {
-      interface $Fields {
-        languages: 0;
-      }
-    }
-
     class PostalOptions extends gc.sdk.GCObject {
       static readonly _type = 'postal::PostalOptions';
       static readonly $fields: PostalOptions.$Fields;
@@ -9318,9 +9263,54 @@ declare namespace gc {
       }
     }
 
+    class PostalExpandOptions extends gc.sdk.GCObject {
+      static readonly _type = 'postal::PostalExpandOptions';
+      static readonly $fields: PostalExpandOptions.$Fields;
+      languages: globalThis.Array<string> | null;
+      constructor(languages?: globalThis.Array<string> | null);
+      static createFrom(fields: {languages?: globalThis.Array<string> | null}): PostalExpandOptions;
+    }
+    namespace PostalExpandOptions {
+      interface $Fields {
+        languages: 0;
+      }
+    }
+
+    class PostalAddress extends gc.sdk.GCObject {
+      static readonly _type = 'postal::PostalAddress';
+    }
+
+    class PostalComponent extends gc.sdk.GCObject {
+      static readonly _type = 'postal::PostalComponent';
+      static readonly $fields: PostalComponent.$Fields;
+      label: string;
+      value: string;
+      constructor(label: string, value: string);
+      static createFrom(fields: {label: string, value: string}): PostalComponent;
+    }
+    namespace PostalComponent {
+      interface $Fields {
+        label: 0;
+        value: 1;
+      }
+    }
+
   }
 
   namespace address_index {
+    class AddressMatchLevel extends gc.sdk.GCEnum {
+      static readonly _type = 'address_index::AddressMatchLevel';
+      static readonly $fields: AddressMatchLevel[];
+      key: AddressMatchLevel.Field;
+      constructor(type: gc.sdk.AbiType, offset: number, key: AddressMatchLevel.Field);
+      static address: AddressMatchLevel;
+      static street: AddressMatchLevel;
+      static area: AddressMatchLevel;
+    }
+    namespace AddressMatchLevel  {
+      type Field = "address"|"street"|"area";
+    }
+
     class AddressSearchHit extends gc.sdk.GCObject {
       static readonly _type = 'address_index::AddressSearchHit';
       static readonly $fields: AddressSearchHit.$Fields;
@@ -9338,17 +9328,19 @@ declare namespace gc {
       }
     }
 
-    class AddressMatchLevel extends gc.sdk.GCEnum {
-      static readonly _type = 'address_index::AddressMatchLevel';
-      static readonly $fields: AddressMatchLevel[];
-      key: AddressMatchLevel.Field;
-      constructor(type: gc.sdk.AbiType, offset: number, key: AddressMatchLevel.Field);
-      static address: AddressMatchLevel;
-      static street: AddressMatchLevel;
-      static area: AddressMatchLevel;
+    class AddressIndex<T = any> extends gc.sdk.GCObject {
+      static readonly _type = 'address_index::AddressIndex';
+      static readonly $fields: AddressIndex.$Fields;
+      index: gc.text_index.TextIndex<gc.address_index.AddressDoc>;
+      lang: gc.text_index_types.TextSearchLanguage;
+      constructor(index: gc.text_index.TextIndex<gc.address_index.AddressDoc>, lang: gc.text_index_types.TextSearchLanguage);
+      static createFrom<T>(fields: {index: gc.text_index.TextIndex<gc.address_index.AddressDoc>, lang: gc.text_index_types.TextSearchLanguage}): AddressIndex;
     }
-    namespace AddressMatchLevel  {
-      type Field = "address"|"street"|"area";
+    namespace AddressIndex {
+      interface $Fields {
+        index: 0;
+        lang: 1;
+      }
     }
 
     class AddressComponents extends gc.sdk.GCObject {
@@ -9367,21 +9359,6 @@ declare namespace gc {
         houseNumbers: 1;
         city: 2;
         postcode: 3;
-      }
-    }
-
-    class AddressIndex<T = any> extends gc.sdk.GCObject {
-      static readonly _type = 'address_index::AddressIndex';
-      static readonly $fields: AddressIndex.$Fields;
-      index: gc.text_index.TextIndex<gc.address_index.AddressDoc>;
-      lang: gc.text_index_types.TextSearchLanguage;
-      constructor(index: gc.text_index.TextIndex<gc.address_index.AddressDoc>, lang: gc.text_index_types.TextSearchLanguage);
-      static createFrom<T>(fields: {index: gc.text_index.TextIndex<gc.address_index.AddressDoc>, lang: gc.text_index_types.TextSearchLanguage}): AddressIndex;
-    }
-    namespace AddressIndex {
-      interface $Fields {
-        index: 0;
-        lang: 1;
       }
     }
 
@@ -9411,664 +9388,664 @@ declare namespace gc {
   }
 
   interface $TypesMap {
-    'core::Array<runtime::Task>': 0,
-    'core::Map<core::int,explorer_index::HostAcc>': 0,
-    'core::SearchResult<core::node<core::Tensor>,core::any?>': 0,
-    'core::Array<core::node<text_index_types::NormalizedTerm>>': 0,
-    'core::Tuple<core::int,core::node<text_index_types::IndexChunk>>': 0,
-    'core::Array<core::SearchResult<core::String,core::node<percolate_engine::PercolatedQuery>>>': 0,
-    'core::Array<mengplaz::Match<core::node<golden::GoldenStreet>>>': 0,
-    'core::node<golden::GoldenCanton>': 0,
-    'core::nodeIndexBucket<core::String,core::node<bda::BdaStreet>>': 0,
-    'core::Array<explorer_index::Finding>': 0,
-    'core::Array<core::node<mengplaz::ReconciliationReport>>': 0,
-    'core::Array<facet_types::FacetType>': 0,
-    'core::Array<core::NodeInfo<core::int>>': 0,
-    'core::Array<caclrLoader::CaclrResponseCantonItem>': 0,
-    'core::Array<privateApi::GlobalQualityEntry>': 0,
-    'core::Table$applyMappings$args': 0,
-    'core::SearchResult<core::int,explorer_index::WorldSeries>': 0,
-    'core::Map<core::String,core::any?>': 0,
-    'core::nodeIndexBucket<core::String,core::node<caclr::CaclrMunicipality>>': 0,
+    'core::Array<core::Tuple<core::String,core::String?>>': 0,
+    'core::nodeIndex<core::String,core::node<golden::GoldenAddress>>': 0,
+    'core::Array<mengplaz::QualityEvent>': 0,
+    'core::Map<core::String,core::Array<core::String>>': 0,
+    'core::nodeIndexBucket<core::String,core::Array<core::node<caclr::CaclrStreet>>>': 0,
+    'core::SearchResult<core::String,core::node<percolate_engine::PercolatedQuery>>': 0,
+    'core::nodeIndexBucket<core::String,core::node<golden::GoldenStreet>>': 0,
+    'core::node<golden::GoldenConstituency>': 0,
+    'core::NodeInfo<core::int>': 0,
+    'core::nodeList$info$args': 0,
+    'core::Array<mengplaz::Alias>': 0,
+    'core::nodeIndexBucket<core::int,core::nodeTime<explorer_index::UserHttp>>': 0,
+    'core::Tuple<core::int,document::Section>': 0,
     'core::nodeTime': 0,
-    'core::Tuple<core::int,document::Sentence>': 0,
-    'core::nodeIndexBucket<core::node<mengplaz::AddressRecordProvider>,core::Array<mengplaz::ReconciliationCandidate>>': 0,
-    'core::Array<core::Array<text_index_types::TextResult>>': 0,
-    'core::Array<explorer_index::UserPoint>': 0,
-    'core::nodeList<document::Sentence>': 0,
-    'core::node<core::VectorVertex>': 0,
-    'core::Array<core::float?>': 0,
+    'core::nodeIndex<core::String,core::node<bda::BdaAddress>>': 0,
+    'core::Array<text_tokenizer::TermFrequency>': 0,
+    'core::Array<core::node<bda::BdaAddress>>': 0,
+    'core::Array<core::SearchResult<core::String,core::Array<core::node<bda::BdaCity>>>>': 0,
+    'core::Array<explorer_index::TaskBucket>': 0,
+    'core::Array<explorer_index::UserSummary>': 0,
+    'core::nodeIndex<core::node<core::Tensor>,core::any?>': 0,
     'core::Tensor': 0,
     'core::Error': 0,
-    'core::SearchResult<core::String,core::Array<core::node<osm::OsmStreet>>>': 0,
-    'core::SearchResult<core::String,core::node<text_index_types::PhoneticPostings>>': 0,
-    'core::nodeIndex<core::String,core::node<bda::BdaAddress>>': 0,
-    'core::nodeIndex$search_closest$args': 0,
+    'core::Map<core::String,core::Array<core::int>>': 0,
+    'core::nodeIndexBucket<core::String,core::node<osm::OsmCity>>': 0,
+    'core::Map<core::String,core::float>': 0,
+    'core::node<bda::BdaAddress>': 0,
+    'core::nodeIndex$info$args': 0,
     'core::Map': 0,
     'core::null': 0,
-    'core::Array<core::SearchResult<core::String,core::int>>': 0,
-    'core::SearchResult<core::node<mengplaz::AddressRecordProvider>,core::Array<mengplaz::ReconciliationCandidate>>': 0,
-    'core::nodeTime<explorer_index::Deployment>': 0,
-    'core::Array<text_index_types::TermExplanation>': 0,
-    'core::SearchResult<core::geo,core::node<osm::OsmPartialAddress>>': 0,
-    'core::Array<mengplaz::SourceCountSnapshot>': 0,
-    'core::Array<core::Array<core::float>>': 0,
-    'core::node<text_index_types::TrieNode>': 0,
-    'core::Array<text_index_types::TextResult>': 0,
-    'core::Array<mengplaz::AddressRecord>': 0,
-    'core::nodeIndex<core::String,core::node<golden::GoldenStreet>>': 0,
-    'core::nodeGeo$search$args': 0,
-    'core::Table<core::Tuple<core::time,core::any?>>': 0,
-    'core::nodeIndex<core::String,core::node<caclr::CaclrCity>>': 0,
+    'core::SearchResult<core::String,core::int>': 0,
+    'core::nodeIndexBucket<core::node<mengplaz::AddressRecordProvider>,mengplaz::ReconciliationCandidate>': 0,
+    'core::nodeTime<explorer_index::TaskBucket>': 0,
+    'core::Map<core::int,explorer_index::HostAcc>': 0,
+    'core::Tuple<core::geo,core::node<osm::OsmPartialAddress>>': 0,
+    'core::Array<core::SearchResult<core::String,core::node<golden::GoldenMunicipality>>>': 0,
+    'core::Tuple<core::time,mengplaz::SourceCountSnapshot>': 0,
+    'core::Array<function_score::FieldValueFactor>': 0,
+    'core::node<golden::GoldenStreet>': 0,
+    'core::nodeGeo$info$args': 0,
+    'core::node<caclr::CaclrCity>': 0,
     'core::MathConstants': 0,
-    'core::Array<core::SearchResult<core::Tensor,core::any?>>': 0,
-    'core::nodeIndex<core::node<core::Tensor>,core::node<text_index_types::IndexEntry>>': 0,
-    'core::Array<core::String>': 0,
-    'core::node$resolve_all$args': 0,
-    'core::Array<runtime::Job>': 0,
-    'core::nodeIndexBucket<core::String,core::node<osm::OsmCity>>': 0,
-    'core::nodeIndexBucket<core::String,core::node<percolate_engine::PercolatedQuery>>': 0,
-    'core::Map<core::int,quorum_engine::QuorumAccum>': 0,
-    'core::Array<core::Map<core::String,core::bool>>': 0,
-    'core::Array<core::String?>': 0,
-    'core::nodeIndex<core::String,explorer_index::RouteSeries>': 0,
-    'core::Tuple<core::int,core::node<bda::BdaAddress>>': 0,
-    'core::nodeIndex<core::node<mengplaz::AddressRecordProvider>,mengplaz::ReconciliationCandidate>': 0,
-    'core::SearchResult<core::String,core::node<text_index_types::IndexEntry>>': 0,
+    'core::SearchResult<core::Tensor,core::any?>': 0,
+    'core::Array<core::any>': 0,
+    'core::nodeTime$info$args': 0,
+    'core::Array<runtime::Role>': 0,
+    'core::Map<core::String,core::Map<core::String,core::int>>': 0,
+    'core::Array<text_parser::ParsedSection>': 0,
+    'core::Array<lm_dirichlet_engine::LMDAccum>': 0,
+    'core::Array<core::Array<facet_types::NumericBucketCount>>': 0,
+    'core::Array<core::float?>': 0,
+    'core::Tuple<core::int,document::Sentence>': 0,
+    'core::nodeTime<explorer_index::HttpCounts>': 0,
+    'core::Array<core::Map<core::node<text_index_types::NormalizedTerm>,core::bool>?>': 0,
+    'core::nodeIndexBucket<core::String,core::int>': 0,
     'core::TensorDistance': 0,
     'core::VectorIndex': 0,
-    'core::Array<core::SearchResult<core::String,explorer_index::TaskSeries>>': 0,
-    'core::nodeIndexBucket<core::String,core::node<golden::GoldenAddress>>': 0,
-    'core::nodeTime<explorer_index::HttpCounts>': 0,
+    'core::Array<api::LinkedRecordDetails<caclr::CaclrAddressFullRecord>>': 0,
+    'core::SearchResult<core::String,explorer_index::TaskSeries>': 0,
+    'core::nodeIndex<core::int,core::nodeTime<explorer_index::UserCounts>>': 0,
     'core::any': 0,
-    'core::Array<mengplaz::SearchResult>': 0,
-    'core::SearchResult<core::int,core::nodeTime<explorer_index::UserHttp>>': 0,
-    'core::nodeIndex<core::String,core::node<bda::BdaMunicipality>>': 0,
-    'core::NodeInfo<core::time>': 0,
-    'core::Array<explorer::PermissionInfo>': 0,
-    'core::Map<core::char,core::String>': 0,
-    'core::Array<dfr_engine::DFRAccum>': 0,
-    'core::Array<mengplaz::Alias>': 0,
-    'core::Array<caclrLoader::CaclrAlias>': 0,
-    'core::Map<core::String,runtime::SchemaObject>': 0,
-    'core::nodeIndex<core::String,core::node<caclr::CaclrMunicipality>>': 0,
+    'core::Array<core::SearchResult<core::String,core::node<bda::BdaStreet>>>': 0,
+    'core::Array<core::SearchResult<core::String,core::node<bda::BdaMunicipality>>>': 0,
     'core::Map<core::String,core::node<mengplaz::ReconciliationReport>>': 0,
+    'core::Array<mengplaz::CandidateMatch<core::node<mengplaz::AddressRecordProvider>>>': 0,
     'core::Array<core::SearchResult<core::node<mengplaz::AddressRecordProvider>,core::Array<mengplaz::ReconciliationCandidate>>>': 0,
-    'core::Array<core::SearchResult<core::String,core::node<text_index_types::IndexEntry>>>': 0,
-    'core::Array<explorer_index::HttpPoint>': 0,
-    'core::node<mengplaz::DataSource>': 0,
-    'core::NodeInfo<core::int>': 0,
-    'core::Array<core::Map<core::String,core::bool>?>': 0,
-    'core::SearchResult<core::String,core::node<bda::BdaCity>>': 0,
-    'core::Array<core::SearchResult<core::int,core::nodeTime<explorer_index::UserCounts>>>': 0,
-    'core::Array<explorer_index::HostSample>': 0,
-    'core::Array<caclrLoader::CaclrResponseBuildingItem>': 0,
-    'core::Array<core::nodeIndex>': 0,
-    'core::node<core::bool>': 0,
-    'core::nodeIndex<core::String,core::Array<core::node<golden::GoldenCity>>>': 0,
-    'core::nodeIndexBucket<core::String,core::node<caclr::CaclrStreet>>': 0,
-    'core::Tuple<core::geo,core::node<osm::OsmAddress>>': 0,
-    'core::Array<io::File>': 0,
+    'core::nodeIndex<core::String,core::node<text_index_types::IndexEntry>>': 0,
+    'core::Array<core::SearchResult<core::String,core::node<caclr::CaclrCity>>>': 0,
+    'core::Array<core::nodeTime>': 0,
+    'core::Array<core::SearchResult<core::String,core::node<address_index::AddressIndex<core::String>?>>>': 0,
+    'core::Array<core::Map<core::String,core::bool>>': 0,
+    'core::Array<api::AddressFeatures>': 0,
+    'core::Array<text_tokenizer::TokenInfo>': 0,
+    'core::Array<caclrLoader::CaclrResponseCityItem>': 0,
+    'core::Array<postal::PostalComponent>': 0,
+    'core::Array<explorer::TaskBrief>': 0,
+    'core::nodeList<document::Sentence>': 0,
+    'core::Map<core::String,runtime::MediaTypeObject>': 0,
+    'core::node<caclr::CaclrMunicipality>': 0,
+    'core::node<mengplaz::ReconciliationReport>': 0,
+    'core::Array<core::SearchResult<core::String,core::node<osm::OsmStreet>>>': 0,
+    'core::SearchResult<core::node<mengplaz::AddressRecordProvider>,core::Array<mengplaz::ReconciliationCandidate>>': 0,
+    'core::SearchResult<core::String,core::node<text_index_types::IndexEntry>>': 0,
+    'core::Array<core::node<golden::GoldenAddress>>': 0,
+    'core::nodeTime<core::float>': 0,
+    'core::Array<core::nodeList>': 0,
+    'core::SearchResult<core::int,core::nodeTime<explorer_index::UserCounts>>': 0,
+    'core::Tuple<core::time,explorer_index::HostSample>': 0,
+    'core::Array<caclrLoader::CaclrResponseStreetItem>': 0,
+    'core::Array<core::node?>': 0,
+    'core::nodeIndex<core::String,core::node<mengplaz::DataSource>>': 0,
+    'core::Array<core::node<golden::GoldenCity>>': 0,
+    'core::nodeIndexBucket<core::String,core::node<caclr::CaclrMunicipality>>': 0,
+    'core::Array<mengplaz::StreetRecordRef>': 0,
+    'core::Map<core::node<mengplaz::AddressRecordProvider>,core::node<mengplaz::AddressRecordProvider>>': 0,
+    'core::nodeIndexBucket<core::String,core::node<caclr::CaclrCity>>': 0,
+    'core::Array<io::CsvColumnStatistics>': 0,
     'core::String': 0,
     'core::field': 0,
-    'core::Array<core::SearchResult<core::geo,core::any?>>': 0,
+    'core::node<core::VectorIndex<core::node<text_index_types::IndexEntry>>>': 0,
+    'core::SearchResult<core::geo,core::any?>': 0,
     'core::nodeIndexBucket': 0,
     'core::TensorType': 0,
-    'core::Tuple<core::time,explorer_index::HttpCounts>': 0,
-    'core::node<explorer_index::Cursor?>': 0,
-    'core::node<osm::OsmPartialAddress>': 0,
-    'core::Array<runtime::PeriodicTask>': 0,
-    'core::nodeList<core::node<text_index_types::IndexChunk>>': 0,
-    'core::Array<mengplaz::Match<core::node<golden::GoldenCity>>>': 0,
-    'core::TableColumnMapping': 0,
-    'core::Array<mengplaz::LinkedRecordEntry>': 0,
-    'core::Array<mengplaz::SearchRequest>': 0,
-    'core::Array<core::node<bda::BdaStreet>>': 0,
-    'core::Array<lm_dirichlet_engine::LMDAccum>': 0,
-    'core::Map<core::int,core::float>': 0,
-    'core::Array<phrase_engine::PhraseCandidate>': 0,
-    'core::SearchResult<core::String,core::node<caclr::CaclrCity>>': 0,
-    'core::SearchResult<core::String,explorer_index::TaskSeries>': 0,
-    'core::SearchResult<core::String,core::node<golden::GoldenCity>>': 0,
-    'core::nodeIndexBucket<core::String,core::node<caclr::CaclrCity>>': 0,
-    'core::Array<mengplaz::AddressRecordRef>': 0,
-    'core::Array<bm25_engine::BM25Result>': 0,
-    'core::Array<core::SearchResult<core::String,core::node<osm::OsmCity>>>': 0,
-    'core::nodeGeo<core::node<osm::OsmPartialAddress>>$search$args': 0,
-    'core::nodeIndexBucket<core::String,explorer_index::TaskBucket>': 0,
-    'core::Array<runtime::McpContentBlock>': 0,
-    'core::Array<backupExporter::BkGoldenLinkedRecordDTO>': 0,
-    'core::SearchResult<core::String,core::node<caclr::CaclrAddress>>': 0,
-    'core::Array<runtime::McpResource>': 0,
-    'core::node<percolate_engine::PercolatedQuery>': 0,
-    'core::nodeIndexBucket<core::String,core::Array<core::node<bda::BdaCity>>>': 0,
-    'core::node<explorer_index::Ingest?>': 0,
-    'core::nodeIndexBucket<core::String,core::node<text_index_types::PhoneticPostings>>': 0,
-    'core::Map<core::int,core::node<text_index_types::TrieNode>>': 0,
-    'core::nodeIndexBucket<core::String,core::node<address_index::AddressIndex<core::String>?>>': 0,
-    'core::node<core::int?>': 0,
-    'core::Map<core::String,core::Map<core::String,core::any>>': 0,
-    'core::Array<core::SearchResult<core::String,explorer_index::TaskBucket>>': 0,
-    'core::char': 0,
-    'core::Array<core::node<core::VectorVertex>?>': 0,
-    'core::Array<core::SearchResult<core::String,core::node<core::String>>>': 0,
-    'core::Tuple<core::geo,core::any?>': 0,
-    'core::Array<mengplaz::StreetRecordRef>': 0,
-    'core::Array<runtime::Variable>': 0,
-    'core::Array': 0,
-    'core::nodeIndex<core::String,core::node<golden::GoldenMunicipality>>': 0,
-    'core::nodeIndex<core::String,core::node<text_index_types::TrigramPostings>>': 0,
-    'core::nodeGeo$info$args': 0,
-    'core::Tuple<core::time,explorer_index::HostAcc>': 0,
-    'core::nodeIndexBucket<core::String,core::node<osm::OsmAddress>>': 0,
-    'core::Array<runtime::DayOfWeek>': 0,
-    'core::Array<explorer_index::CountPoint>': 0,
-    'core::Array<core::SearchResult<core::node<core::Tensor>,core::node<text_index_types::IndexChunk>>>': 0,
-    'core::Array<facet_types::MetricResult>': 0,
-    'core::nodeIndex<core::String,core::Array<core::node<caclr::CaclrCity>>>': 0,
-    'core::Array<api::RankedGoldenRecord>': 0,
-    'core::Tuple<core::time,core::any?>': 0,
-    'core::Array<core::SearchResult<core::geo,core::node<bda::BdaAddress>>>': 0,
-    'core::nodeIndexBucket<core::int,core::nodeTime<explorer_index::UserHttp>>': 0,
-    'core::Array<core::node<caclr::CaclrStreet>>': 0,
-    'core::Array<runtime::MediaTypeObject>': 0,
-    'core::Array<backupExporter::BkGoldenQualityDTO>': 0,
-    'core::Array<explorer_index::WorldSummary>': 0,
-    'core::node<mengplaz::AddressRecordProvider>': 0,
-    'core::Array<mengplaz::CandidateMatch<core::node<mengplaz::AddressRecordProvider>>>': 0,
-    'core::nodeIndex<core::String,core::node<mengplaz::DataSource>>': 0,
-    'core::node<text_index::TextIndex<core::String>?>': 0,
-    'core::float': 0,
-    'core::Map<core::String,runtime::PathItemObject>': 0,
-    'core::Array<privateApi::MatchedCandidateDetail>': 0,
-    'core::nodeIndex<core::String,core::node<osm::OsmAddress>>': 0,
-    'core::node<bda::BdaAddress>': 0,
-    'core::Tuple<core::String,core::String?>': 0,
-    'core::Map<core::int,dfr_engine::DFRAccum>': 0,
-    'core::Array<text_index_types::CurationRule>': 0,
-    'core::Map<core::String,core::Array<facet_types::TermCount>>': 0,
-    'core::Map<core::int,explorer_index::UserPoint>': 0,
-    'core::Array<core::field>': 0,
-    'core::ErrorCode': 0,
-    'core::Array<core::Array<core::int>>': 0,
-    'core::SearchResult<core::String,core::node<osm::OsmAddress>>': 0,
-    'core::Array<explorer_index::Deployment>': 0,
-    'core::SearchResult': 0,
-    'core::Array<core::nodeGeo>': 0,
-    'core::Array<runtime::Role>': 0,
-    'core::SearchResult<core::String,core::int>': 0,
-    'core::Array<core::node<osm::OsmStreet>>': 0,
-    'core::NodeInfo<core::geo>': 0,
-    'core::Array<core::SearchResult<core::String,core::node<golden::GoldenCanton>>>': 0,
-    'core::Array<text_index_types::TermFilter>': 0,
-    'core::SearchResult<core::geo,core::node<bda::BdaAddress>>': 0,
-    'core::Map<core::String,core::Array<core::int>>': 0,
-    'core::Array<core::node<golden::GoldenStreet>>': 0,
-    'core::nodeIndex<core::int,core::nodeTime<explorer_index::UserHttp>>': 0,
-    'core::node<text_index_types::TrigramPostings>': 0,
-    'core::Array<privateApi::SourceCountSeries>': 0,
-    'core::Array<caclrLoader::CaclrResponseCityItem>': 0,
-    'core::nodeIndexBucket<core::String,core::node<bda::BdaMunicipality>>': 0,
-    'core::nodeIndex<core::String,core::node<osm::OsmStreet>>': 0,
-    'core::Array<core::GeoBox>': 0,
-    'core::Array<runtime::HeaderObject>': 0,
-    'core::nodeIndexBucket<core::node<core::Tensor>,core::node<text_index_types::IndexEntry>>': 0,
-    'core::SearchResult<core::String,core::node<text_index_types::TrigramPostings>>': 0,
-    'core::nodeList<core::node<text_index_types::NormalizedTerm>>': 0,
-    'core::SearchResult<core::String,core::node<golden::GoldenMunicipality>>': 0,
-    'core::node<mengplaz::StreetRecordProvider>': 0,
-    'core::nodeIndexBucket<core::String,core::node<mengplaz::AddressRecordProvider>>': 0,
-    'core::Array<explorer_index::HostPoint>': 0,
-    'core::Array<core::float>': 0,
-    'core::Array<runtime::McpRole>': 0,
-    'core::node<core::VectorIndex<core::node<text_index_types::IndexEntry>>>': 0,
-    'core::nodeIndex<core::int,core::nodeTime<explorer_index::UserCounts>>': 0,
-    'core::node<caclr::CaclrMunicipality>': 0,
-    'core::SearchResult<core::String,core::node<address_index::AddressIndex<core::String>?>>': 0,
-    'core::Array<explorer_index::LogPoint>': 0,
-    'core::SearchResult<core::String,core::node<mengplaz::AddressRecordProvider>>': 0,
-    'core::Array<text_index_types::TermBoost>': 0,
-    'core::Map<core::String,core::Array<facet_types::NumericBucketCount>>': 0,
-    'core::Map<core::int,text_index_types::Snippet>': 0,
-    'core::node<core::VectorIndex<core::node<text_index_types::IndexChunk>>>': 0,
-    'core::Array<runtime::ResponseObject>': 0,
-    'core::Array<core::SearchResult<core::String,core::node<caclr::CaclrStreet>>>': 0,
-    'core::nodeIndexBucket<core::String,core::node<golden::GoldenCity>>': 0,
-    'core::Map<core::node<mengplaz::AddressRecordProvider>,core::node<mengplaz::AddressRecordProvider>>': 0,
-    'core::nodeIndex<core::String,core::node<caclr::CaclrStreet>>': 0,
     'core::Array<core::SearchResult<core::node<core::Tensor>,core::any?>>': 0,
-    'core::Map<core::String,text_tokenizer::TermFrequency>': 0,
-    'core::Array<core::node<bda::BdaCity>>': 0,
-    'core::CalendarUnit': 0,
-    'core::nodeIndex<core::String,core::node<text_index_types::IndexEntry>>': 0,
-    'core::int': 0,
-    'core::Array<core::SearchResult<core::String,core::node<bda::BdaCity>>>': 0,
-    'core::Array<text_index_types::SearchMode>': 0,
-    'core::Array<core::SearchResult<core::String,core::node<caclr::CaclrConstituency>>>': 0,
-    'core::nodeTime$info$args': 0,
-    'core::Map<core::String,core::bool>': 0,
-    'core::Tuple<core::int,document::Section>': 0,
-    'core::Array<explorer_index::RunMinute>': 0,
-    'core::nodeTime<explorer_index::TaskBucket>': 0,
-    'core::GeoPoly': 0,
-    'core::node<address_index::AddressIndex<core::String>?>': 0,
-    'core::SearchResult<core::String,core::node<percolate_engine::PercolatedQuery>>': 0,
-    'core::Array<facet_types::TermCount>': 0,
-    'core::Array<mengplaz::ReconciliationCandidate>': 0,
-    'core::Map<core::node<osm::OsmAddress>,core::node<golden::GoldenAddress>>': 0,
-    'core::Array<mengplaz::QualityEvent>': 0,
-    'core::nodeIndex<core::int,explorer_index::WorldSeries>': 0,
-    'core::Array<core::int>': 0,
-    'core::SearchResult<core::String,core::node<bda::BdaStreet>>': 0,
-    'core::Array<runtime::Identity>': 0,
-    'core::node<caclr::CaclrAddress>': 0,
-    'core::node<text_index_types::IndexEntry>': 0,
-    'core::nodeIndex<core::node<mengplaz::AddressRecordProvider>,core::Array<mengplaz::ReconciliationCandidate>>': 0,
-    'core::Array<core::nodeTime>': 0,
-    'core::nodeIndexBucket<core::String,core::node<text_index_types::TrigramPostings>>': 0,
-    'core::Map<core::any,core::int>': 0,
-    'core::nodeList<core::node<osm::OsmPartialAddress>>': 0,
-    'core::Array<core::SearchResult<core::String,core::node<caclr::CaclrMunicipality>>>': 0,
-    'core::Tuple': 0,
-    'core::SearchResult<core::String,core::node<osm::OsmStreet>>': 0,
-    'core::nodeTime<core::int>': 0,
-    'core::Map<core::char,core::bool>': 0,
-    'core::SearchResult<core::String,explorer_index::RouteSeries>': 0,
-    'core::nodeIndex<core::String,core::Array<core::node<bda::BdaCity>>>': 0,
-    'core::node<caclr::CaclrConstituency>': 0,
-    'core::SearchResult<core::node<mengplaz::AddressRecordProvider>,mengplaz::ReconciliationCandidate>': 0,
-    'core::GeoBox': 0,
-    'core::Array<explorer_index::UserCounts>': 0,
-    'core::Array<core::SearchResult<core::geo,core::node<golden::GoldenAddress>>>': 0,
-    'core::Array<explorer::TaskUnderDeployment>': 0,
-    'core::node<caclr::CaclrToken?>': 0,
-    'core::Array<core::SearchResult<core::String,core::node<bda::BdaMunicipality>>>': 0,
-    'core::Map<core::node<mengplaz::AddressRecordProvider>,mengplaz::ReconciliationCandidate>': 0,
-    'core::Array<core::nodeList>': 0,
-    'core::Array<runtime::StoreWorldStats>': 0,
-    'core::nodeIndexBucket<core::String,core::Array<core::node<golden::GoldenStreet>>>': 0,
-    'core::Array<core::SearchResult<core::String,explorer_index::ErrorGroup>>': 0,
-    'core::Array<explorer_index::WorldPoint>': 0,
-    'core::SearchResult<core::node<core::Tensor>,core::node<text_index_types::IndexEntry>>': 0,
     'core::nodeIndexBucket<core::int,core::nodeTime<explorer_index::UserCounts>>': 0,
-    'core::SearchResult<core::String,explorer_index::TaskBucket>': 0,
-    'core::Array<core::TableColumnMapping>': 0,
-    'core::Array<privateApi::ReconciliationReportMatchView>': 0,
+    'core::node<explorer_index::Ingest?>': 0,
+    'core::Array<core::SearchResult<core::String,core::node<caclr::CaclrAddress>>>': 0,
+    'core::Array<runtime::Frame>': 0,
     'core::Map<core::int,core::Array<core::String>>': 0,
+    'core::TableColumnMapping': 0,
+    'core::nodeIndex<core::String,core::int>': 0,
+    'core::Tuple<core::time,core::time>': 0,
+    'core::nodeTime<mengplaz::SourceCountSnapshot>': 0,
+    'core::nodeIndex<core::String,core::Array<core::node<bda::BdaCity>>>': 0,
     'core::Array<core::any?>': 0,
-    'core::Map<core::int,explorer_index::HttpCounts>': 0,
-    'core::Array<core::SearchResult>': 0,
-    'core::Array<core::SearchResult<core::String,core::node<mengplaz::DataSource>>>': 0,
-    'core::nodeIndexBucket<core::String,explorer_index::TaskSeries>': 0,
-    'core::Tuple<core::time,explorer_index::UserHttp>': 0,
-    'core::nodeIndexBucket<core::String,core::node<bda::BdaAddress>>': 0,
-    'core::Tuple<core::int,core::node<text_index_types::NormalizedTerm>>': 0,
-    'core::Table<util::GaussianProfileSlot?>': 0,
-    'core::SearchResult<core::String,core::node<caclr::CaclrStreet>>': 0,
-    'core::Array<explorer_index::RecentRuns>': 0,
-    'core::Array<explorer_index::ErrorSample>': 0,
-    'core::Array<core::Map<core::int,core::bool>>': 0,
-    'core::Array<explorer::RouteBrief>': 0,
-    'core::Map<core::String,core::Array<core::String>>': 0,
-    'core::nodeIndexBucket<core::String,core::Array<core::node<bda::BdaStreet>>>': 0,
-    'core::nodeIndexBucket<core::String,core::Array<core::node<caclr::CaclrStreet>>>': 0,
-    'core::node<mengplaz::ReconciliationCandidateScore>': 0,
-    'core::nodeIndex<core::String,core::Array<core::node<golden::GoldenStreet>>>': 0,
-    'core::SearchResult<core::geo,core::node<osm::OsmAddress>>': 0,
-    'core::nodeIndexBucket<core::node<mengplaz::AddressRecordProvider>,mengplaz::ReconciliationCandidate>': 0,
-    'core::geo': 0,
-    'core::nodeIndex<core::node<core::Tensor>,core::any?>': 0,
-    'core::nodeTime<explorer_index::WorldCounts>': 0,
-    'core::TimeZone': 0,
-    'core::Array<core::int?>': 0,
-    'core::Array<explorer::DeploymentChanges>': 0,
-    'core::node<text_index_types::IndexChunk>': 0,
-    'core::SearchResult<core::String,core::node<core::String>>': 0,
-    'core::Array<core::SearchResult<core::int,core::nodeTime<explorer_index::UserHttp>>>': 0,
-    'core::nodeTime<mengplaz::QualityEvent>': 0,
-    'core::Array<explorer_index::Regression>': 0,
-    'core::SearchResult<core::String,core::node<golden::GoldenStreet>>': 0,
-    'core::Tuple<core::time,explorer_index::LogCounts>': 0,
-    'core::SearchResult<core::node<core::Tensor>,core::node<text_index_types::IndexChunk>>': 0,
-    'core::nodeGeo<core::node<bda::BdaAddress>>$search$args': 0,
-    'core::node<core::String>': 0,
-    'core::node<osm::OsmCity>': 0,
-    'core::Array<text_chunker::ChunkInfo>': 0,
-    'core::Array<api::AddressFeatures>': 0,
-    'core::Table': 0,
-    'core::nodeGeo<core::node<osm::OsmPartialAddress>>': 0,
-    'core::nodeTime<core::float>': 0,
-    'core::Tuple<core::int,core::node<osm::OsmPartialAddress>>': 0,
-    'core::nodeIndex<core::String,core::node<golden::GoldenConstituency>>': 0,
-    'core::Array<facet_types::HistogramResult>': 0,
-    'core::Map<core::String,runtime::MediaTypeObject>': 0,
-    'core::SearchResult<core::String,core::node<mengplaz::DataSource>>': 0,
-    'core::Tuple<core::time,core::float>': 0,
-    'core::SearchResult<core::geo,core::node<golden::GoldenAddress>>': 0,
-    'core::Array<util::HistogramBin>': 0,
-    'core::SearchResult<core::String,core::Array<core::node<bda::BdaStreet>>>': 0,
+    'core::Array<text_index_types::Snippet>': 0,
+    'core::nodeList<core::node<text_index_types::NormalizedTerm>>': 0,
+    'core::node<caclr::CaclrToken?>': 0,
+    'core::nodeIndex<core::String,core::node<mengplaz::AddressRecordProvider>>': 0,
+    'core::SearchResult<core::String,core::node<osm::OsmCity>>': 0,
+    'core::nodeGeo<core::node<osm::OsmAddress>>$search$args': 0,
+    'core::Array<runtime::McpResource>': 0,
+    'core::Map<core::String,core::geo>': 0,
+    'core::Array<runtime::McpPrompt>': 0,
+    'core::Map<core::int,dfr_engine::DFRAccum>': 0,
+    'core::node<explorer_index::Config?>': 0,
+    'core::node<text_index_types::TrieNode>': 0,
+    'core::Array<core::SearchResult<core::String,core::Array<core::node<bda::BdaStreet>>>>': 0,
+    'core::Array<core::SearchResult<core::String,core::Array<core::node<caclr::CaclrCity>>>>': 0,
+    'core::Map<core::node<golden::GoldenStreet>,mengplaz::Match<core::node<golden::GoldenStreet>>>': 0,
+    'core::node<core::Map<core::char,core::bool>?>': 0,
     'core::Map<core::String,core::any>': 0,
-    'core::Array<facet_types::HistogramBucket>': 0,
+    'core::SearchResult<core::String,explorer_index::TaskBucket>': 0,
+    'core::char': 0,
+    'core::Array<core::int>': 0,
+    'core::Tuple<core::int,core::node<text_index_types::NormalizedTerm>>': 0,
+    'core::Array<core::SearchResult<core::String,core::node<golden::GoldenCanton>>>': 0,
+    'core::Array<core::SearchResult<core::String,core::Array<core::node<golden::GoldenCity>>>>': 0,
+    'core::SearchResult<core::String,core::node<core::String>>': 0,
+    'core::Array<core::GeoBox>': 0,
+    'core::node<core::int?>': 0,
+    'core::Array<sourceTextSearch::SourceTextIndexStats>': 0,
+    'core::Array<runtime::Identity>': 0,
+    'core::Array': 0,
+    'core::nodeIndex<core::String,core::node<bda::BdaStreet>>': 0,
+    'core::node<text_index_types::TrigramPostings>': 0,
+    'core::node<golden::GoldenMunicipality>': 0,
+    'core::Array<explorer::DeploymentChanges>': 0,
+    'core::nodeTime<explorer_index::WorldCounts>': 0,
+    'core::Array<mengplaz::Match<core::node<golden::GoldenCity>>>': 0,
+    'core::nodeIndex<core::String,core::node<golden::GoldenCanton>>': 0,
+    'core::nodeGeo$sample$args': 0,
+    'core::Array<runtime::PeriodicTask>': 0,
+    'core::Array<explorer_index::ErrorSample>': 0,
+    'core::SearchResult<core::node<core::Tensor>,core::node<text_index_types::IndexChunk>>': 0,
+    'core::Array<facet_types::HistogramAggregation>': 0,
+    'core::Array<core::node<caclr::CaclrCity>>': 0,
+    'core::Array<core::field>': 0,
+    'core::SearchResult<core::geo,core::node<bda::BdaAddress>>': 0,
+    'core::nodeIndex<core::String,core::Array<core::node<caclr::CaclrCity>>>': 0,
+    'core::Array<runtime::ResponseObject>': 0,
+    'core::Array<backupExporter::BkGoldenLinkedRecordDTO>': 0,
+    'core::Array<explorer_index::UserPoint>': 0,
+    'core::nodeList<core::node<golden::GoldenAddress>>': 0,
+    'core::nodeIndexBucket<core::String,core::node<osm::OsmStreet>>': 0,
+    'core::float': 0,
+    'core::Array<runtime::DateTuple>': 0,
+    'core::Array<privateApi::SourceRef>': 0,
+    'core::node<osm::OsmAddress>': 0,
+    'core::Array<runtime::WorldInfo>': 0,
+    'core::Array<text_index_types::SortClause>': 0,
+    'core::Array<facet_types::TermCount>': 0,
+    'core::Map<core::int,explorer_index::LogCounts>': 0,
+    'core::Array<core::type>': 0,
+    'core::Array<core::SearchResult<core::int,core::nodeTime<explorer_index::UserHttp>>>': 0,
+    'core::ErrorCode': 0,
+    'core::Tuple<core::time,explorer_index::Deployment>': 0,
+    'core::Array<core::SearchResult<core::String,core::node<mengplaz::DataSource>>>': 0,
+    'core::SearchResult': 0,
+    'core::Tuple<core::geo,core::any?>': 0,
+    'core::Array<runtime::Permission>': 0,
+    'core::nodeIndex<core::String,core::node<osm::OsmCity>>': 0,
+    'core::Array<api::LinkedRecordDetails<osm::OsmAddressFullRecord>>': 0,
+    'core::Array<core::nodeGeo>': 0,
+    'core::SearchResult<core::String,core::node<golden::GoldenCanton>>': 0,
+    'core::Array<text_index_types::TermExplanation>': 0,
+    'core::Tuple<core::geo,core::node<bda::BdaAddress>>': 0,
+    'core::nodeIndex<core::String,core::Array<core::node<golden::GoldenCity>>>': 0,
+    'core::nodeTime<explorer_index::UserHttp>': 0,
+    'core::Array<text_index_types::NormalizedTerm>': 0,
+    'core::Array<privateApi::SourceStatsRow>': 0,
+    'core::Array<core::SearchResult<core::geo,core::node<osm::OsmAddress>>>': 0,
+    'core::nodeIndexBucket<core::node<mengplaz::AddressRecordProvider>,core::Array<mengplaz::ReconciliationCandidate>>': 0,
+    'core::Array<core::node<text_index_types::NormalizedTerm>>': 0,
+    'core::Array<caclrLoader::CaclrResponseMunicipalityItem>': 0,
+    'core::node<osm::OsmStreet>': 0,
+    'core::Array<core::geo>': 0,
+    'core::Array<runtime::MediaTypeObject>': 0,
+    'core::Array<mengplaz::AddressFullRecordRef>': 0,
+    'core::node<text_index_types::NormalizedTerm>': 0,
+    'core::nodeIndex<core::node<mengplaz::AddressRecordProvider>,core::Array<mengplaz::ReconciliationCandidate>>': 0,
+    'core::Array<explorer::RouteBrief>': 0,
+    'core::Array<core::SearchResult<core::Tensor,core::any?>>': 0,
+    'core::Array<runtime::McpContentBlock>': 0,
+    'core::VectorIndex<core::node<text_index_types::IndexEntry>>': 0,
+    'core::Array<core::SearchResult<core::String,explorer_index::TaskBucket>>': 0,
+    'core::nodeTime<explorer_index::UserCounts>': 0,
+    'core::Array<mengplaz::ReconciliationCandidate>': 0,
+    'core::Map<core::int,quorum_engine::QuorumAccum>': 0,
+    'core::Array<core::SearchResult<core::String,core::node<percolate_engine::PercolatedQuery>>>': 0,
+    'core::Array<explorer_index::CountPoint>': 0,
+    'core::Array<boolean_parser::BooleanQuery>': 0,
+    'core::Array<core::time>': 0,
+    'core::Map<core::String,core::bool>': 0,
+    'core::Array<facet_types::NumericBucketCount>': 0,
+    'core::VectorIndex<core::node<text_index_types::IndexChunk>>': 0,
+    'core::Array<runtime::PathItemObject>': 0,
+    'core::SearchResult<core::String,core::node<caclr::CaclrStreet>>': 0,
+    'core::node<caclr::CaclrStreet>': 0,
+    'core::Array<explorer_index::Point>': 0,
+    'core::SearchResult<core::node<core::Tensor>,core::any?>': 0,
+    'core::nodeIndex<core::String,core::node<bda::BdaMunicipality>>': 0,
+    'core::CalendarUnit': 0,
+    'core::int': 0,
+    'core::SearchResult<core::String,core::node<bda::BdaCity>>': 0,
+    'core::nodeIndex<core::String,core::node<caclr::CaclrMunicipality>>': 0,
+    'core::node<text_index::TextIndex<core::String>?>': 0,
+    'core::Array<core::node<mengplaz::AddressRecordProvider>>': 0,
+    'core::SearchResult<core::String,core::node<caclr::CaclrConstituency>>': 0,
+    'core::nodeTime$sample$args': 0,
+    'core::Tuple<core::int,core::node<golden::GoldenAddress>>': 0,
+    'core::Array<ranking_rules::RankingRule>': 0,
+    'core::Array<explorer_index::ErrorView>': 0,
+    'core::Map<core::char,core::bool>': 0,
+    'core::Map<core::int,explorer_index::TaskBucket>': 0,
+    'core::nodeIndex<core::String,explorer_index::TaskSeries>': 0,
+    'core::GeoPoly': 0,
+    'core::Array<core::SearchResult<core::String,core::int>>': 0,
+    'core::Array<core::SearchResult<core::String,core::Array<core::node<golden::GoldenStreet>>>>': 0,
+    'core::Map<core::int,explorer_index::HttpCounts>': 0,
+    'core::Array<facet_types::NumericRangeBucket>': 0,
+    'core::Array<mengplaz::SearchResult>': 0,
+    'core::Map<core::int,core::int>': 0,
+    'core::Array<core::Array<text_index_types::TextResult>>': 0,
+    'core::Tuple<core::time,mengplaz::QualityEvent>': 0,
+    'core::nodeIndex<core::int,core::nodeTime<explorer_index::UserHttp>>': 0,
+    'core::Array<runtime::McpRole>': 0,
+    'core::Array<core::float>': 0,
+    'core::Array<text_index_types::TermScorePair>': 0,
+    'core::Map<core::int,text_index_types::TextResult>': 0,
+    'core::Array<runtime::IdentityGrant>': 0,
+    'core::Array<explorer_index::RouteSummary>': 0,
+    'core::Array<core::SearchResult<core::String,core::node<bda::BdaCity>>>': 0,
+    'core::Array<core::SearchResult<core::String,core::node<golden::GoldenCity>>>': 0,
+    'core::Array<goldenTextBench::GoldenBenchCase>': 0,
+    'core::nodeIndexBucket<core::node<core::Tensor>,core::any?>': 0,
+    'core::Array<fusion::FusionInput>': 0,
+    'core::nodeIndex<core::node<mengplaz::AddressRecordProvider>,mengplaz::ReconciliationCandidate>': 0,
+    'core::Table<core::Tuple<core::time,core::any?>>': 0,
+    'core::Map<core::int,core::bool>': 0,
+    'core::Tuple<core::time,core::any?>': 0,
+    'core::Map<core::String,core::int>': 0,
+    'core::Tuple': 0,
+    'core::SearchResult<core::String,core::node<caclr::CaclrMunicipality>>': 0,
+    'core::nodeTime<core::time>': 0,
+    'core::Array<core::SearchResult<core::String,core::node<caclr::CaclrCanton>>>': 0,
+    'core::Array<core::Map<core::char,core::String>>': 0,
+    'core::Tuple<core::int,core::node<bda::BdaAddress>>': 0,
+    'core::Array<core::node<bda::BdaCity>>': 0,
+    'core::Array<core::SearchResult<core::String,core::node<caclr::CaclrMunicipality>>>': 0,
+    'core::Array<explorer_index::UserCounts>': 0,
+    'core::GeoBox': 0,
+    'core::Tuple<core::time,explorer_index::UserCounts>': 0,
+    'core::SearchResult<core::geo,core::node<golden::GoldenAddress>>': 0,
+    'core::Array<explorer::PermissionInfo>': 0,
+    'core::Array<core::SearchResult<core::String,core::node<bda::BdaAddress>>>': 0,
+    'core::Array<core::node<caclr::CaclrAddress>>': 0,
+    'core::nodeIndex<core::String,core::node<core::String>>': 0,
+    'core::SearchResult<core::String,core::node<bda::BdaMunicipality>>': 0,
+    'core::Tuple<core::int,core::any?>': 0,
+    'core::Array<runtime::StoreDamagedBlock>': 0,
+    'core::SearchResult<core::String,explorer_index::ErrorGroup>': 0,
+    'core::Array<explorer_index::WorldSummary>': 0,
+    'core::nodeIndexBucket<core::node<core::Tensor>,core::node<text_index_types::IndexChunk>>': 0,
+    'core::nodeIndexBucket<core::int,explorer_index::WorldSeries>': 0,
+    'core::Array<core::SearchResult<core::String,core::node<caclr::CaclrStreet>>>': 0,
+    'core::Array<core::ErrorFrame>': 0,
+    'core::Array<core::nodeTime<explorer_index::HttpCounts>>': 0,
+    'core::Array<core::NodeInfo>': 0,
+    'core::SearchResult<core::String,core::node<mengplaz::DataSource>>': 0,
+    'core::nodeIndexBucket<core::String,explorer_index::RouteSeries>': 0,
+    'core::Array<explorer_index::UserHttp>': 0,
+    'core::Array<core::SearchResult<core::node<core::Tensor>,core::node<text_index_types::IndexChunk>>>': 0,
+    'core::nodeIndexBucket<core::String,core::node<bda::BdaAddress>>': 0,
+    'core::Array<explorer_index::TaskPoint>': 0,
+    'core::nodeIndex<core::String,core::node<bda::BdaCity>>': 0,
+    'core::Array<core::node<golden::GoldenStreet>>': 0,
+    'core::Tuple<core::geo,core::node<osm::OsmAddress>>': 0,
+    'core::geo': 0,
+    'core::node<core::Tensor>': 0,
+    'core::Array<backupExporter::BkGoldenQualityDTO>': 0,
+    'core::nodeIndex<core::String,explorer_index::TaskBucket>': 0,
+    'core::TimeZone': 0,
+    'core::Table<util::GaussianProfileSlot?>': 0,
+    'core::Array<explorer_index::Regression>': 0,
+    'core::nodeIndexBucket<core::String,core::node<text_index_types::IndexEntry>>': 0,
+    'core::SearchResult<core::int,core::nodeTime<explorer_index::UserHttp>>': 0,
+    'core::nodeIndex<core::String,core::node<caclr::CaclrCity>>': 0,
+    'core::Array<mengplaz::LinkedRecordEntry>': 0,
+    'core::Array<explorer_index::TaskDeploymentView>': 0,
+    'core::Array<text_index_types::RangeFilter>': 0,
+    'core::Array<quorum_engine::QuorumAccum>': 0,
+    'core::Array<core::SearchResult<core::String,core::node<text_index_types::TrigramPostings>>>': 0,
+    'core::nodeGeo<core::node<golden::GoldenAddress>>$search$args': 0,
+    'core::Array<regex_utils::RegexMatch>': 0,
+    'core::Table': 0,
+    'core::nodeGeo<core::node<osm::OsmAddress>>': 0,
+    'core::Array<facet_types::MetricResult>': 0,
+    'core::Array<core::node<mengplaz::ReconciliationReport>>': 0,
+    'core::Map<core::String,runtime::ResponseObject>': 0,
+    'core::nodeIndex<core::String,core::node<address_index::AddressIndex<core::String>?>>': 0,
+    'core::Tuple<core::geo,core::node<golden::GoldenAddress>>': 0,
+    'core::Array<core::int?>': 0,
+    'core::nodeIndexBucket<core::String,core::Array<core::node<bda::BdaCity>>>': 0,
+    'core::Map<core::String,runtime::HeaderObject>': 0,
+    'core::Map<core::String,core::Array<facet_types::NumericBucketCount>>': 0,
+    'core::nodeIndex<core::String,core::node<caclr::CaclrCanton>>': 0,
+    'core::nodeIndex<core::String,core::node<caclr::CaclrStreet>>': 0,
     'core::Chars': 0,
     'core::Array<core::SearchResult<core::geo,core::node<osm::OsmPartialAddress>>>': 0,
-    'core::nodeIndex<core::String,core::int>': 0,
-    'core::Array<core::Map<core::String,core::int>>': 0,
-    'core::nodeIndexBucket<core::String,core::node<caclr::CaclrAddress>>': 0,
-    'core::SearchResult<core::Tensor,core::node<text_index_types::IndexChunk>>': 0,
-    'core::nodeIndexBucket<core::String,core::node<golden::GoldenConstituency>>': 0,
-    'core::nodeIndex<core::String,core::node<bda::BdaCity>>': 0,
-    'core::Array<core::SearchResult<core::String,core::node<osm::OsmStreet>>>': 0,
-    'core::Array<core::char>': 0,
-    'core::nodeIndexBucket<core::String,explorer_index::ErrorGroup>': 0,
-    'core::Map<core::String,core::geo>': 0,
-    'core::Map<core::int,core::bool>': 0,
-    'core::Array<bdaLoader::BdaAddressLine>': 0,
-    'core::SearchResult<core::String,core::node<bda::BdaAddress>>': 0,
-    'core::nodeTime<explorer_index::HostSample>': 0,
-    'core::Tuple<core::int,core::node<golden::GoldenAddress>>': 0,
-    'core::nodeTimeCursor': 0,
-    'core::Array<core::NodeInfo<core::geo>>': 0,
-    'core::Array<explorer_index::TaskDeploymentView>': 0,
-    'core::Map<core::int,lm_dirichlet_engine::LMDAccum>': 0,
-    'core::node<caclr::CaclrCity>': 0,
-    'core::nodeIndexBucket<core::String,core::Array<core::node<caclr::CaclrCity>>>': 0,
-    'core::Array<core::SearchResult<core::geo,core::node<osm::OsmAddress>>>': 0,
-    'core::SamplingMode': 0,
-    'core::node<osm::OsmAddress>': 0,
-    'core::Map<core::int,core::int>': 0,
-    'core::Array<sourceTextSearch::SourceTextIndexStats>': 0,
-    'core::nodeIndexBucket<core::String,core::node<mengplaz::DataSource>>': 0,
-    'core::Tuple<core::geo,core::node<bda::BdaAddress>>': 0,
-    'core::nodeIndex<core::String,core::node<golden::GoldenCanton>>': 0,
-    'core::node<explorer_index::Config?>': 0,
-    'core::SearchResult<core::Tensor,core::any?>': 0,
-    'core::nodeIndex<core::String,core::node<text_index_types::PhoneticPostings>>': 0,
-    'core::Array<api::LinkedRecordDetails<caclr::CaclrAddressFullRecord>>': 0,
-    'core::Array<core::SearchResult<core::String,core::node<caclr::CaclrCanton>>>': 0,
-    'core::SearchResult<core::Tensor,core::node<text_index_types::IndexEntry>>': 0,
-    'core::nodeIndexBucket<core::String,core::int>': 0,
-    'core::nodeIndexBucket<core::String,core::node<bda::BdaCity>>': 0,
-    'core::nodeIndex<core::String,core::node<address_index::AddressIndex<core::String>?>>': 0,
-    'core::Array<core::node<golden::GoldenAddress>>': 0,
-    'core::Array<core::NodeInfo<core::time>>': 0,
-    'core::SearchResult<core::String,core::node<bda::BdaMunicipality>>': 0,
-    'core::nodeIndex<core::String,core::node<core::String>>': 0,
-    'core::nodeGeo<core::node<golden::GoldenAddress>>$search$args': 0,
-    'core::Map<core::int,explorer_index::TaskBucket>': 0,
-    'core::Array<core::any>': 0,
-    'core::Array<core::Array<facet_types::TermCount>>': 0,
-    'core::Array<explorer_index::DeploymentView>': 0,
-    'core::Array<text_index_internal::SortKeyRow>': 0,
-    'core::nodeList$info$args': 0,
-    'core::Tuple<core::time,explorer_index::UserCounts>': 0,
-    'core::node<core::Tensor>': 0,
-    'core::FloatPrecision': 0,
-    'core::Array<core::SearchResult<core::node<mengplaz::AddressRecordProvider>,mengplaz::ReconciliationCandidate>>': 0,
-    'core::Array<explorer_index::TaskSummary>': 0,
-    'core::SearchResult<core::String,core::Array<core::node<caclr::CaclrStreet>>>': 0,
-    'core::Array<runtime::Frame>': 0,
-    'core::Buffer': 0,
-    'core::nodeIndexBucket<core::String,core::node<osm::OsmStreet>>': 0,
-    'core::Array<runtime::SchemaObject>': 0,
-    'core::Tuple<core::int,core::any?>': 0,
-    'core::Map<core::String,core::String>': 0,
-    'core::DurationUnit': 0,
-    'core::Array<core::SearchResult<core::String,explorer_index::RouteSeries>>': 0,
-    'core::Array<api::GoldenIndex>': 0,
-    'core::Array<core::Map<core::String,core::any?>>': 0,
-    'core::Array<explorer_index::TaskBucket>': 0,
-    'core::nodeIndex<core::String,core::node<caclr::CaclrConstituency>>': 0,
-    'core::time': 0,
-    'core::Array<facet_types::NumericRangeBucket>': 0,
-    'core::VectorVertex': 0,
-    'core::nodeIndexBucket<core::String,core::Array<core::node<golden::GoldenCity>>>': 0,
-    'core::Array<core::SearchResult<core::Tensor,core::node<text_index_types::IndexChunk>>>': 0,
-    'core::nodeGeo<core::node<osm::OsmAddress>>$search$args': 0,
-    'core::Array<core::node<mengplaz::AddressRecordProvider>>': 0,
-    'core::Array<api::DeprecatedCountRow>': 0,
-    'core::Array<explorer_index::RouteSummary>': 0,
-    'core::Array<core::SearchResult<core::String,core::node<mengplaz::AddressRecordProvider>>>': 0,
-    'core::Array<text_index_types::TextEntry>': 0,
-    'core::Array<core::Map<core::node<text_index_types::NormalizedTerm>,core::bool>?>': 0,
-    'core::nodeIndexBucket<core::String,core::node<golden::GoldenCanton>>': 0,
-    'core::Array<core::Array<core::String>>': 0,
-    'core::SearchResult<core::int,core::nodeTime<explorer_index::UserCounts>>': 0,
-    'core::Array<core::SearchResult<core::String,core::node<golden::GoldenStreet>>>': 0,
-    'core::node': 0,
-    'core::Array<boolean_parser::BooleanQuery>': 0,
-    'core::nodeIndex<core::String,core::Array<core::node<caclr::CaclrStreet>>>': 0,
-    'core::Array<core::SearchResult<core::String,core::node<text_index_types::PhoneticPostings>>>': 0,
-    'core::Array<explorer_index::Point>': 0,
-    'core::Map<core::node<text_index_types::NormalizedTerm>,core::bool>': 0,
-    'core::Array<facet_types::HistogramAggregation>': 0,
-    'core::nodeIndex<core::String,explorer_index::ErrorGroup>': 0,
-    'core::Array<core::node<bda::BdaAddress>>': 0,
-    'core::VectorIndex<core::node<text_index_types::IndexEntry>>': 0,
-    'core::Map<core::node<golden::GoldenStreet>,mengplaz::Match<core::node<golden::GoldenStreet>>>': 0,
-    'core::nodeIndexBucket<core::String,core::node<caclr::CaclrCanton>>': 0,
-    'core::Array<runtime::IdentityGrant>': 0,
-    'core::Array<privateApi::SourceStatsRow>': 0,
-    'core::Array<core::type>': 0,
-    'core::type': 0,
-    'core::Map<core::String,runtime::HeaderObject>': 0,
-    'core::Array<ranking_rules::RankingRule>': 0,
-    'core::Array<core::SearchResult<core::node<core::Tensor>,core::node<text_index_types::IndexEntry>>>': 0,
-    'core::Array<quorum_engine::QuorumAccum>': 0,
-    'core::Array<text_tokenizer::TokenInfo>': 0,
-    'core::Array<text_index_types::NormalizedTerm>': 0,
+    'core::nodeGeo$search$args': 0,
+    'core::SearchResult<core::geo,core::node<osm::OsmPartialAddress>>': 0,
+    'core::Tuple<core::int,core::node<text_index_types::IndexChunk>>': 0,
     'core::nodeList<core::node<text_index_types::IndexEntry>>': 0,
-    'core::Array<runtime::Task?>': 0,
-    'core::Array<core::SearchResult<core::String,core::node<osm::OsmAddress>>>': 0,
-    'core::Array<goldenTextBench::GoldenBenchCase>': 0,
-    'core::Array<core::NodeInfo>': 0,
-    'core::Array<text_index_types::FieldConfig>': 0,
-    'core::Map<core::int,text_index_types::TextResult>': 0,
-    'core::nodeTime<mengplaz::SourceCountSnapshot>': 0,
-    'core::Array<fusion::FusionInput>': 0,
-    'core::Array<core::SearchResult<core::String,core::node<golden::GoldenCity>>>': 0,
-    'core::Array<core::SearchResult<core::String,core::Array<core::node<caclr::CaclrStreet>>>>': 0,
-    'core::nodeIndexBucket<core::String,explorer_index::RouteSeries>': 0,
-    'core::Tuple<core::time,core::time>': 0,
-    'core::Tuple<core::time,explorer_index::WorldCounts>': 0,
-    'core::Array<runtime::McpPromptArgument>': 0,
-    'core::SearchResult<core::String,core::node<caclr::CaclrCanton>>': 0,
-    'core::Array<explorer_index::ErrorView>': 0,
-    'core::Array<core::Tuple<core::String,core::String?>>': 0,
-    'core::Array<function_score::DecayFunction>': 0,
-    'core::Array<util::Quantizer>': 0,
-    'core::Array<text_index_types::Snippet>': 0,
-    'core::nodeIndex<core::String,explorer_index::TaskBucket>': 0,
-    'core::Array<explorer_index::WorldUser>': 0,
-    'core::Array<core::SearchResult<core::String,core::node<bda::BdaAddress>>>': 0,
-    'core::ErrorFrame': 0,
-    'core::Array<regex_utils::RegexMatch>': 0,
-    'core::Array<core::node<golden::GoldenCity>>': 0,
-    'core::Array<runtime::StoreTypeStats>': 0,
-    'core::nodeGeo<core::node<golden::GoldenAddress>>': 0,
-    'core::Array<core::SearchResult<core::String,core::node<text_index_types::TrigramPostings>>>': 0,
-    'core::Array<core::node<caclr::CaclrAddress>>': 0,
-    'core::SearchResult<core::String,core::Array<core::node<bda::BdaCity>>>': 0,
-    'core::Map<core::String,runtime::ResponseObject>': 0,
-    'core::Tuple<core::time,explorer_index::TaskBucket>': 0,
-    'core::nodeList<core::node<bda::BdaAddress>>': 0,
-    'core::Array<text_index_types::TermScorePair>': 0,
-    'core::Date': 0,
-    'core::Array<postal::PostalComponent>': 0,
-    'core::nodeIndexBucket<core::int,explorer_index::WorldSeries>': 0,
-    'core::Array<percolate_engine::PercolateHit>': 0,
-    'core::Array<core::SearchResult<core::String,core::Array<core::node<bda::BdaCity>>>>': 0,
-    'core::nodeList<document::Section>': 0,
-    'core::node<caclr::CaclrCanton>': 0,
-    'core::Array<text_index_types::IndexEntry?>': 0,
-    'core::nodeIndex<core::String,core::Array<core::node<osm::OsmStreet>>>': 0,
-    'core::Array<core::SearchResult<core::int,explorer_index::WorldSeries>>': 0,
-    'core::SearchResult<core::String,core::node<caclr::CaclrConstituency>>': 0,
-    'core::nodeIndex<core::String,core::node<bda::BdaStreet>>': 0,
-    'core::nodeIndex<core::String,core::node<golden::GoldenAddress>>': 0,
-    'core::node<golden::GoldenMunicipality>': 0,
-    'core::Tuple<core::time,core::int>': 0,
-    'core::Array<core::Array<facet_types::NumericBucketCount>>': 0,
-    'core::nodeIndex$sample$args': 0,
-    'core::nodeTime<core::time>': 0,
-    'core::nodeGeo': 0,
-    'core::Array<core::SearchResult<core::String,core::node<caclr::CaclrAddress>>>': 0,
-    'core::Map<core::String,core::Map<core::String,core::int>>': 0,
-    'core::Map<core::int,explorer_index::WorldPoint>': 0,
-    'core::nodeIndex<core::String,core::node<caclr::CaclrAddress>>': 0,
-    'core::Array<text_tokenizer::TermFrequency>': 0,
-    'core::Array<function_score::FieldValueFactor>': 0,
-    'core::node<mengplaz::ReconciliationReport>': 0,
-    'core::Array<mengplaz::AddressFullRecordRef>': 0,
-    'core::VectorIndex<core::node<text_index_types::IndexChunk>>': 0,
-    'core::Array<facet_types::FacetRequest>': 0,
-    'core::Array<core::node<caclr::CaclrCity>>': 0,
-    'core::Array<core::geo>': 0,
-    'core::nodeIndexBucket<core::String,core::node<core::String>>': 0,
-    'core::Array<core::SearchResult<core::String,core::node<bda::BdaStreet>>>': 0,
-    'core::Array<core::nodeTime<explorer_index::HttpCounts>>': 0,
-    'core::Map<core::int,explorer_index::LogCounts>': 0,
-    'core::SortOrder': 0,
-    'core::Tuple<core::time,explorer_index::HostSample>': 0,
-    'core::node<core::Map<core::char,core::bool>?>': 0,
-    'core::Map<core::node<mengplaz::DataSource>,core::Array<core::float>>': 0,
-    'core::nodeIndex<core::String,core::node<golden::GoldenCity>>': 0,
-    'core::Tuple<core::int,core::node<text_index_types::IndexEntry>>': 0,
-    'core::Map<core::String,core::Map<core::String,core::bool>>': 0,
-    'core::nodeIndexBucket<core::node<core::Tensor>,core::any?>': 0,
-    'core::SearchResult<core::String,core::node<golden::GoldenConstituency>>': 0,
-    'core::node<bda::BdaStreet>': 0,
-    'core::Map<text_index_types::SearchMode,core::float>': 0,
-    'core::Array<runtime::StoreDamagedBlock>': 0,
-    'core::Array<core::SearchResult<core::String,core::Array<core::node<osm::OsmStreet>>>>': 0,
-    'core::SearchResult<core::String,core::Array<core::node<caclr::CaclrCity>>>': 0,
-    'core::Array<explorer_index::WorldCounts>': 0,
-    'core::nodeGeo<core::node<bda::BdaAddress>>': 0,
-    'core::nodeIndex': 0,
-    'core::Array<api::LinkedRecordDetails<bda::BdaAddressFullRecord>>': 0,
-    'core::Array<explorer_index::LogCounts>': 0,
-    'core::nodeIndexBucket<core::node<core::Tensor>,core::node<text_index_types::IndexChunk>>': 0,
-    'core::nodeIndexBucket<core::String,core::node<text_index_types::IndexEntry>>': 0,
-    'core::nodeIndex<core::String,core::node<caclr::CaclrCanton>>': 0,
-    'core::Array<core::node?>': 0,
-    'core::GeoCircle': 0,
-    'core::Array<core::SearchResult<core::String,core::node<caclr::CaclrCity>>>': 0,
-    'core::Array<facet_types::MetricAggregation>': 0,
-    'core::Array<core::SearchResult<core::String,core::node<golden::GoldenAddress>>>': 0,
-    'core::Array<io::CsvColumnStatistics>': 0,
-    'core::Tuple<core::time,mengplaz::QualityEvent>': 0,
-    'core::Array<privateApi::SourceRef>': 0,
-    'core::node<core::Map<core::char,core::String>?>': 0,
-    'core::Array<runtime::McpPrompt>': 0,
-    'core::node<text_index_types::NormalizedTerm>': 0,
-    'core::nodeIndex<core::String,explorer_index::TaskSeries>': 0,
-    'core::Array<ranking_rules::RankingCandidate>': 0,
-    'core::SearchResult<core::geo,core::any?>': 0,
-    'core::Array<core::SearchResult<core::String,core::Array<core::node<golden::GoldenStreet>>>>': 0,
-    'core::SearchResult<core::String,core::node<caclr::CaclrMunicipality>>': 0,
-    'core::nodeIndexBucket<core::String,core::Array<core::node<osm::OsmStreet>>>': 0,
-    'core::SearchResult<core::String,core::Array<core::node<golden::GoldenStreet>>>': 0,
-    'core::nodeTime$sample$args': 0,
-    'core::nodeIndex<core::String,core::node<percolate_engine::PercolatedQuery>>': 0,
-    'core::duration': 0,
-    'core::Array<core::SearchResult<core::String,core::Array<core::node<golden::GoldenCity>>>>': 0,
-    'core::Tuple<core::time,mengplaz::SourceCountSnapshot>': 0,
-    'core::Array<caclrLoader::CaclrResponseStreetItem>': 0,
-    'core::function': 0,
-    'core::Array<core::Map<core::char,core::String>>': 0,
-    'core::Array<suggest_engine::Suggestion>': 0,
-    'core::nodeGeo$sample$args': 0,
-    'core::nodeIndexBucket<core::String,core::node<caclr::CaclrConstituency>>': 0,
-    'core::nodeIndex<core::String,core::Array<core::node<bda::BdaStreet>>>': 0,
-    'core::Map<core::String,core::int>': 0,
-    'core::Array<text_index_types::SortClause>': 0,
-    'core::Array<explorer_index::HttpCounts>': 0,
-    'core::Array<core::Tuple<core::int,core::int>>': 0,
-    'core::nodeIndex<core::String,core::node<osm::OsmCity>>': 0,
-    'core::node<text_index_types::PhoneticPostings>': 0,
-    'core::SearchResult<core::String,explorer_index::ErrorGroup>': 0,
-    'core::nodeGeo<core::node<osm::OsmAddress>>': 0,
+    'core::Array<mengplaz::AddressRecordRef>': 0,
     'core::node<bda::BdaCity>': 0,
-    'core::node<bda::BdaMunicipality>': 0,
-    'core::Array<explorer_index::TaskPoint>': 0,
-    'core::SearchResult<core::String,core::node<golden::GoldenAddress>>': 0,
-    'core::nodeTime<explorer_index::HostAcc>': 0,
-    'core::nodeTime<explorer_index::UserHttp>': 0,
-    'core::Array<api::GeoJSONFeature>': 0,
-    'core::node<golden::GoldenStreet>': 0,
+    'core::Array<text_index_internal::SortKeyRow>': 0,
+    'core::SearchResult<core::String,core::node<osm::OsmStreet>>': 0,
+    'core::Array<core::String>': 0,
+    'core::nodeIndex<core::String,core::node<text_index_types::TrigramPostings>>': 0,
+    'core::Map<core::node<osm::OsmAddress>,core::node<golden::GoldenAddress>>': 0,
+    'core::nodeTime<core::int>': 0,
+    'core::nodeIndexBucket<core::String,core::node<mengplaz::AddressRecordProvider>>': 0,
+    'core::nodeTimeCursor': 0,
+    'core::nodeIndex<core::String,core::Array<core::node<osm::OsmStreet>>>': 0,
     'core::Array<core::node<text_index_types::TrieNode>>': 0,
-    'core::nodeIndex$info$args': 0,
-    'core::nodeList': 0,
-    'core::nodeList$sample$args': 0,
-    'core::nodeIndexBucket<core::String,core::node<golden::GoldenMunicipality>>': 0,
-    'core::Tuple<core::int,core::int>': 0,
-    'core::bool': 0,
-    'core::Array<text_index_types::RangeFilter>': 0,
-    'core::Array<backupExporter::BkManifestEntryDTO>': 0,
-    'core::Array<core::SearchResult<core::String,core::node<address_index::AddressIndex<core::String>?>>>': 0,
-    'core::Array<core::ErrorFrame>': 0,
-    'core::node<osm::OsmStreet>': 0,
-    'core::Array<runtime::PathItemObject>': 0,
-    'core::nodeList<core::node<golden::GoldenAddress>>': 0,
-    'core::SearchResult<core::String,core::node<golden::GoldenCanton>>': 0,
-    'core::Array<core::SearchResult<core::String,core::Array<core::node<caclr::CaclrCity>>>>': 0,
-    'core::SearchResult<core::String,core::Array<core::node<golden::GoldenCity>>>': 0,
+    'core::NodeInfo<core::geo>': 0,
+    'core::Array<explorer_index::DeploymentView>': 0,
+    'core::nodeIndexBucket<core::String,core::node<caclr::CaclrStreet>>': 0,
+    'core::SearchResult<core::geo,core::node<osm::OsmAddress>>': 0,
+    'core::Array<core::SearchResult<core::String,core::node<text_index_types::PhoneticPostings>>>': 0,
+    'core::SamplingMode': 0,
+    'core::Array<text_index_types::IndexEntry?>': 0,
+    'core::nodeIndex<core::int,explorer_index::WorldSeries>': 0,
     'core::nodeIndex<core::node<core::Tensor>,core::node<text_index_types::IndexChunk>>': 0,
-    'core::Array<core::SearchResult<core::String,core::node<golden::GoldenMunicipality>>>': 0,
-    'core::Map<core::time,explorer_index::TaskBucket>': 0,
-    'core::Array<privateApi::SourceCountPoint>': 0,
-    'core::Array<core::time>': 0,
-    'core::Array<snippet::SnippetFragment>': 0,
-    'core::Array<core::Map<core::String,core::any>>': 0,
-    'core::Tuple<core::time,explorer_index::Deployment>': 0,
-    'core::Array<core::SearchResult<core::String,core::Array<core::node<bda::BdaStreet>>>>': 0,
-    'core::nodeTime<explorer_index::LogCounts>': 0,
-    'core::SearchResult<core::String,core::node<osm::OsmCity>>': 0,
-    'core::Array<runtime::WorldInfo>': 0,
-    'core::Array<address_index::AddressSearchHit>': 0,
-    'core::Tuple<core::int,core::node<bda::BdaStreet>>': 0,
-    'core::Array<runtime::Permission>': 0,
-    'core::Array<runtime::McpTool>': 0,
-    'core::Array<explorer_index::UserSummary>': 0,
-    'core::Array<explorer_index::HostAcc>': 0,
-    'core::Array<api::LinkedRecordDetails<osm::OsmAddressFullRecord>>': 0,
-    'core::node<golden::GoldenConstituency>': 0,
     'core::Array<privateApi::GoldenRecordScore>': 0,
-    'core::Array<facet_types::NumericBucketCount>': 0,
+    'core::node<golden::GoldenCanton>': 0,
+    'core::node<text_index_types::PhoneticPostings>': 0,
+    'core::node<core::VectorVertex>': 0,
+    'core::Array<mengplaz::Match<core::node<golden::GoldenStreet>>>': 0,
+    'core::SearchResult<core::String,core::node<caclr::CaclrCanton>>': 0,
+    'core::nodeIndexBucket<core::String,core::node<core::String>>': 0,
+    'core::nodeGeo<core::node<osm::OsmPartialAddress>>$search$args': 0,
+    'core::Map<core::int,core::float>': 0,
+    'core::Array<core::Map<core::String,core::any?>>': 0,
+    'core::Array<text_index_types::SearchMode>': 0,
+    'core::node<address_index::AddressIndex<core::String>?>': 0,
+    'core::NodeInfo<core::time>': 0,
+    'core::Map<core::node<mengplaz::DataSource>,core::Array<core::float>>': 0,
+    'core::Array<phrase_engine::PhraseCandidate>': 0,
+    'core::Array<core::TableColumnMapping>': 0,
+    'core::Array<explorer_index::RecentRuns>': 0,
+    'core::nodeList$sample$args': 0,
+    'core::nodeIndexBucket<core::String,core::node<osm::OsmAddress>>': 0,
+    'core::nodeIndexBucket<core::String,explorer_index::ErrorGroup>': 0,
+    'core::Array<core::NodeInfo<core::int>>': 0,
+    'core::FloatPrecision': 0,
+    'core::SearchResult<core::node<mengplaz::AddressRecordProvider>,mengplaz::ReconciliationCandidate>': 0,
+    'core::Array<explorer_index::HostPoint>': 0,
+    'core::nodeIndexBucket<core::String,core::Array<core::node<caclr::CaclrCity>>>': 0,
+    'core::Array<runtime::Variable>': 0,
+    'core::Buffer': 0,
+    'core::Array<runtime::Task>': 0,
+    'core::Map<core::String,runtime::SchemaObject>': 0,
+    'core::Array<core::SearchResult>': 0,
+    'core::DurationUnit': 0,
+    'core::SearchResult<core::String,explorer_index::RouteSeries>': 0,
+    'core::Map<core::String,core::any?>': 0,
+    'core::Tuple<core::time,explorer_index::TaskBucket>': 0,
+    'core::time': 0,
+    'core::Array<backupExporter::BkManifestEntryDTO>': 0,
+    'core::Array<explorer_index::WorldUser>': 0,
+    'core::VectorVertex': 0,
+    'core::SearchResult<core::Tensor,core::node<text_index_types::IndexChunk>>': 0,
+    'core::Array<percolate_engine::PercolateHit>': 0,
+    'core::nodeGeo<core::node<bda::BdaAddress>>$search$args': 0,
+    'core::Array<api::LinkedRecordDetails<bda::BdaAddressFullRecord>>': 0,
+    'core::Array<explorer_index::HttpPoint>': 0,
+    'core::Array<facet_types::FacetRequest>': 0,
+    'core::SearchResult<core::String,core::node<mengplaz::AddressRecordProvider>>': 0,
+    'core::Array<core::Array<core::int>>': 0,
+    'core::Map<core::node<text_index_types::NormalizedTerm>,core::bool>': 0,
+    'core::nodeIndexBucket<core::String,core::node<golden::GoldenCanton>>': 0,
+    'core::Tuple<core::time,core::int>': 0,
+    'core::SearchResult<core::String,core::node<golden::GoldenStreet>>': 0,
+    'core::node': 0,
+    'core::Array<explorer_index::LogCounts>': 0,
+    'core::Array<core::node<caclr::CaclrStreet>>': 0,
+    'core::SearchResult<core::String,core::node<text_index_types::PhoneticPostings>>': 0,
+    'core::Array<bm25_engine::BM25Result>': 0,
+    'core::Array<api::GoldenIndex>': 0,
+    'core::Array<facet_types::MetricAggregation>': 0,
+    'core::Array<explorer_index::Deployment>': 0,
+    'core::nodeTime<explorer_index::Deployment>': 0,
     'core::Array<core::SearchResult<core::String,core::node<golden::GoldenConstituency>>>': 0,
-    'core::nodeIndexBucket<core::String,core::node<golden::GoldenStreet>>': 0,
-    'core::nodeList<core::node<bda::BdaStreet>>': 0,
-    'core::Array<core::SearchResult<core::Tensor,core::node<text_index_types::IndexEntry>>>': 0,
+    'core::Array<runtime::Task?>': 0,
+    'core::Array<util::Quantizer>': 0,
+    'core::nodeList<core::node<bda::BdaAddress>>': 0,
+    'core::Array<explorer_index::HostAcc>': 0,
+    'core::Array<privateApi::SourceCountPoint>': 0,
+    'core::type': 0,
+    'core::Array<ranking_rules::RankingCandidate>': 0,
+    'core::Array<runtime::SchemaObject>': 0,
+    'core::SearchResult<core::node<core::Tensor>,core::node<text_index_types::IndexEntry>>': 0,
+    'core::nodeIndexBucket<core::String,core::node<percolate_engine::PercolatedQuery>>': 0,
+    'core::Array<text_chunker::ChunkInfo>': 0,
+    'core::Array<core::Map<core::int,core::bool>>': 0,
+    'core::node<text_index_types::IndexEntry>': 0,
     'core::Array<core::bool>': 0,
-    'core::NodeInfo': 0,
-    'core::Array<runtime::DateTuple>': 0,
-    'core::Tuple<core::geo,core::node<osm::OsmPartialAddress>>': 0,
-    'core::nodeIndex<core::String,core::node<mengplaz::AddressRecordProvider>>': 0,
-    'core::Map<core::String,core::float>': 0,
-    'core::Array<caclrLoader::CaclrResponseMunicipalityItem>': 0,
-    'core::Array<explorer_index::UserHttp>': 0,
-    'core::node<golden::GoldenAddress>': 0,
-    'core::Tuple<core::geo,core::node<golden::GoldenAddress>>': 0,
-    'core::node<golden::GoldenCity>': 0,
-    'core::nodeTime<explorer_index::UserCounts>': 0,
-    'core::Array<explorer::TaskBrief>': 0,
-    'core::Array<text_parser::ParsedSection>': 0,
+    'core::nodeList<core::node<text_index_types::IndexChunk>>': 0,
+    'core::SearchResult<core::String,core::node<osm::OsmAddress>>': 0,
+    'core::Array<address_index::AddressSearchHit>': 0,
+    'core::Array<core::nodeIndex>': 0,
+    'core::nodeIndexBucket<core::String,core::node<address_index::AddressIndex<core::String>?>>': 0,
+    'core::node<core::bool>': 0,
+    'core::Array<core::SearchResult<core::Tensor,core::node<text_index_types::IndexEntry>>>': 0,
+    'core::SearchResult<core::String,core::node<golden::GoldenCity>>': 0,
+    'core::SearchResult<core::String,core::Array<core::node<caclr::CaclrStreet>>>': 0,
+    'core::Array<core::String?>': 0,
+    'core::Array<explorer_index::WorldCounts>': 0,
+    'core::node<osm::OsmPartialAddress>': 0,
+    'core::nodeIndexBucket<core::String,explorer_index::TaskBucket>': 0,
+    'core::nodeIndex<core::node<core::Tensor>,core::node<text_index_types::IndexEntry>>': 0,
+    'core::Array<runtime::McpTool>': 0,
+    'core::Map<core::node<mengplaz::AddressRecordProvider>,mengplaz::ReconciliationCandidate>': 0,
+    'core::Array<io::File>': 0,
+    'core::Array<explorer::TaskUnderDeployment>': 0,
+    'core::Tuple<core::String,core::String?>': 0,
+    'core::nodeIndexBucket<core::String,core::Array<core::node<osm::OsmStreet>>>': 0,
+    'core::nodeIndexBucket<core::String,core::node<text_index_types::PhoneticPostings>>': 0,
+    'core::Array<explorer_index::WorldPoint>': 0,
+    'core::SearchResult<core::String,core::node<bda::BdaAddress>>': 0,
+    'core::ErrorFrame': 0,
+    'core::nodeIndex<core::String,core::node<golden::GoldenConstituency>>': 0,
     'core::Array<runtime::McpTask>': 0,
-    'core::node<caclr::CaclrStreet>': 0,
+    'core::nodeIndex<core::String,core::Array<core::node<golden::GoldenStreet>>>': 0,
+    'core::SearchResult<core::String,core::node<text_index_types::TrigramPostings>>': 0,
+    'core::nodeIndexBucket<core::String,core::node<bda::BdaMunicipality>>': 0,
+    'core::Map<core::String,runtime::PathItemObject>': 0,
+    'core::nodeIndex<core::String,core::node<text_index_types::PhoneticPostings>>': 0,
+    'core::nodeIndexBucket<core::String,explorer_index::TaskSeries>': 0,
+    'core::nodeIndexBucket<core::String,core::node<golden::GoldenCity>>': 0,
+    'core::nodeGeo<core::node<bda::BdaAddress>>': 0,
+    'core::Date': 0,
+    'core::nodeIndexBucket<core::String,core::node<golden::GoldenMunicipality>>': 0,
+    'core::nodeIndex<core::String,core::node<golden::GoldenCity>>': 0,
+    'core::nodeIndex<core::String,core::node<percolate_engine::PercolatedQuery>>': 0,
+    'core::Array<core::SearchResult<core::String,core::node<mengplaz::AddressRecordProvider>>>': 0,
+    'core::Array<facet_types::HistogramResult>': 0,
+    'core::SearchResult<core::String,core::Array<core::node<bda::BdaCity>>>': 0,
+    'core::node<caclr::CaclrConstituency>': 0,
+    'core::Map<core::int,text_index_types::Snippet>': 0,
+    'core::Array<core::node<osm::OsmStreet>>': 0,
+    'core::SearchResult<core::int,explorer_index::WorldSeries>': 0,
+    'core::Array<dfr_engine::DFRAccum>': 0,
+    'core::Array<privateApi::MatchedCandidateDetail>': 0,
+    'core::node<bda::BdaStreet>': 0,
+    'core::node<golden::GoldenAddress>': 0,
+    'core::Array<core::Array<facet_types::TermCount>>': 0,
+    'core::nodeIndexBucket<core::String,core::node<bda::BdaStreet>>': 0,
+    'core::node$resolve_all$args': 0,
+    'core::Array<core::SearchResult<core::geo,core::node<bda::BdaAddress>>>': 0,
+    'core::node<explorer_index::Cursor?>': 0,
+    'core::nodeGeo': 0,
+    'core::SearchResult<core::String,core::node<caclr::CaclrAddress>>': 0,
+    'core::Array<core::SearchResult<core::node<core::Tensor>,core::node<text_index_types::IndexEntry>>>': 0,
+    'core::Map<core::int,explorer_index::UserPoint>': 0,
+    'core::node<caclr::CaclrAddress>': 0,
+    'core::Array<caclrLoader::CaclrResponseBuildingItem>': 0,
+    'core::Array<function_score::DecayFunction>': 0,
+    'core::Array<core::SearchResult<core::String,core::node<golden::GoldenAddress>>>': 0,
+    'core::nodeIndexBucket<core::String,core::node<bda::BdaCity>>': 0,
+    'core::node<mengplaz::AddressRecordProvider>': 0,
+    'core::Array<mengplaz::SearchRequest>': 0,
+    'core::node<text_index_types::IndexChunk>': 0,
+    'core::Map<core::String,core::Map<core::String,core::bool>>': 0,
+    'core::nodeIndex<core::String,core::node<caclr::CaclrConstituency>>': 0,
+    'core::Array<core::char>': 0,
+    'core::nodeIndex<core::String,core::node<golden::GoldenStreet>>': 0,
+    'core::SearchResult<core::String,core::node<bda::BdaStreet>>': 0,
+    'core::Array<util::HistogramBin>': 0,
+    'core::Map<core::int,explorer_index::WorldPoint>': 0,
+    'core::node<core::VectorIndex<core::node<text_index_types::IndexChunk>>>': 0,
+    'core::SortOrder': 0,
+    'core::nodeTime<mengplaz::QualityEvent>': 0,
+    'core::node<core::Map<core::char,core::String>?>': 0,
+    'core::nodeIndexBucket<core::String,core::node<text_index_types::TrigramPostings>>': 0,
+    'core::nodeIndex<core::String,core::node<golden::GoldenMunicipality>>': 0,
+    'core::node<golden::GoldenCity>': 0,
+    'core::Array<core::SearchResult<core::String,core::Array<core::node<caclr::CaclrStreet>>>>': 0,
+    'core::Map<core::time,explorer_index::TaskBucket>': 0,
+    'core::Array<core::SearchResult<core::String,core::node<core::String>>>': 0,
+    'core::Array<suggest_engine::Suggestion>': 0,
+    'core::Array<runtime::StoreTypeStats>': 0,
+    'core::SearchResult<core::String,core::Array<core::node<osm::OsmStreet>>>': 0,
+    'core::nodeIndexBucket<core::String,core::node<caclr::CaclrConstituency>>': 0,
+    'core::Tuple<core::time,explorer_index::WorldCounts>': 0,
+    'core::Array<text_index_types::TermBoost>': 0,
+    'core::nodeList<core::node<bda::BdaStreet>>': 0,
+    'core::Array<core::SearchResult<core::int,explorer_index::WorldSeries>>': 0,
+    'core::nodeIndex': 0,
+    'core::Array<core::SearchResult<core::String,core::node<osm::OsmCity>>>': 0,
+    'core::Tuple<core::time,explorer_index::LogCounts>': 0,
+    'core::Array<core::Array<core::float>>': 0,
+    'core::Array<core::SearchResult<core::String,explorer_index::TaskSeries>>': 0,
+    'core::node<caclr::CaclrCanton>': 0,
+    'core::GeoCircle': 0,
+    'core::Array<core::NodeInfo<core::time>>': 0,
+    'core::SearchResult<core::String,core::node<caclr::CaclrCity>>': 0,
+    'core::nodeIndexBucket<core::node<core::Tensor>,core::node<text_index_types::IndexEntry>>': 0,
+    'core::Array<facet_types::HistogramBucket>': 0,
+    'core::SearchResult<core::String,core::node<golden::GoldenAddress>>': 0,
+    'core::Map<core::any,core::int>': 0,
+    'core::Map<text_index_types::SearchMode,core::float>': 0,
+    'core::nodeIndexBucket<core::String,core::node<mengplaz::DataSource>>': 0,
+    'core::Array<bdaLoader::BdaAddressLine>': 0,
+    'core::Array<runtime::McpPromptArgument>': 0,
+    'core::nodeTime<explorer_index::LogCounts>': 0,
+    'core::Array<core::NodeInfo<core::geo>>': 0,
+    'core::SearchResult<core::String,core::Array<core::node<golden::GoldenStreet>>>': 0,
+    'core::Array<privateApi::ReconciliationReportMatchView>': 0,
+    'core::nodeIndexBucket<core::String,core::Array<core::node<golden::GoldenCity>>>': 0,
+    'core::Array<explorer_index::HostSample>': 0,
+    'core::nodeIndex<core::String,core::node<osm::OsmAddress>>': 0,
+    'core::node<percolate_engine::PercolatedQuery>': 0,
+    'core::duration': 0,
+    'core::SearchResult<core::String,core::Array<core::node<golden::GoldenCity>>>': 0,
+    'core::nodeIndexBucket<core::String,core::node<caclr::CaclrCanton>>': 0,
+    'core::Array<text_index_types::FieldConfig>': 0,
+    'core::Array<caclrLoader::CaclrAlias>': 0,
+    'core::function': 0,
+    'core::Map<core::char,core::String>': 0,
+    'core::Array<core::Map<core::String,core::int>>': 0,
+    'core::Array<core::Map<core::String,core::any>>': 0,
+    'core::Table$applyMappings$args': 0,
+    'core::Array<core::node<bda::BdaStreet>>': 0,
+    'core::Tuple<core::time,explorer_index::HttpCounts>': 0,
+    'core::Tuple<core::int,core::int>': 0,
+    'core::nodeGeo<core::node<osm::OsmPartialAddress>>': 0,
+    'core::Array<snippet::SnippetFragment>': 0,
+    'core::nodeList<core::node<osm::OsmPartialAddress>>': 0,
+    'core::Array<explorer_index::HttpCounts>': 0,
+    'core::Array<explorer_index::TaskSummary>': 0,
+    'core::node<bda::BdaMunicipality>': 0,
+    'core::nodeTime<explorer_index::HostSample>': 0,
+    'core::nodeIndex<core::String,explorer_index::RouteSeries>': 0,
+    'core::Array<mengplaz::AddressRecord>': 0,
+    'core::Array<core::SearchResult<core::String,core::node<text_index_types::IndexEntry>>>': 0,
+    'core::Array<core::SearchResult<core::int,core::nodeTime<explorer_index::UserCounts>>>': 0,
+    'core::nodeIndex$sample$args': 0,
+    'core::nodeList': 0,
+    'core::nodeIndex<core::String,core::node<osm::OsmStreet>>': 0,
+    'core::nodeIndex$search_closest$args': 0,
+    'core::Array<mengplaz::SourceCountSnapshot>': 0,
+    'core::Array<runtime::Job>': 0,
+    'core::bool': 0,
+    'core::Array<text_index_types::TermFilter>': 0,
+    'core::SearchResult<core::String,core::node<address_index::AddressIndex<core::String>?>>': 0,
+    'core::node<mengplaz::ReconciliationCandidateScore>': 0,
+    'core::Array<api::GeoJSONFeature>': 0,
+    'core::Array<core::node<core::VectorVertex>?>': 0,
+    'core::node<osm::OsmCity>': 0,
+    'core::Array<core::SearchResult<core::node<mengplaz::AddressRecordProvider>,mengplaz::ReconciliationCandidate>>': 0,
+    'core::nodeIndexBucket<core::String,core::node<golden::GoldenAddress>>': 0,
+    'core::SearchResult<core::String,core::Array<core::node<caclr::CaclrCity>>>': 0,
+    'core::nodeIndexBucket<core::String,core::node<golden::GoldenConstituency>>': 0,
+    'core::SearchResult<core::String,core::node<golden::GoldenMunicipality>>': 0,
+    'core::node<mengplaz::StreetRecordProvider>': 0,
+    'core::nodeIndexBucket<core::String,core::node<caclr::CaclrAddress>>': 0,
+    'core::Array<core::SearchResult<core::String,core::node<golden::GoldenStreet>>>': 0,
+    'core::Array<privateApi::GlobalQualityEntry>': 0,
+    'core::Array<core::SearchResult<core::String,core::node<caclr::CaclrConstituency>>>': 0,
+    'core::Array<api::RankedGoldenRecord>': 0,
+    'core::nodeList<document::Section>': 0,
+    'core::Tuple<core::int,core::node<osm::OsmPartialAddress>>': 0,
+    'core::Array<runtime::HeaderObject>': 0,
+    'core::SearchResult<core::String,core::Array<core::node<bda::BdaStreet>>>': 0,
+    'core::Array<text_index_types::TextResult>': 0,
+    'core::nodeIndex<core::String,core::Array<core::node<caclr::CaclrStreet>>>': 0,
+    'core::Map<core::int,lm_dirichlet_engine::LMDAccum>': 0,
+    'core::Array<core::SearchResult<core::geo,core::node<golden::GoldenAddress>>>': 0,
+    'core::nodeTime<explorer_index::HostAcc>': 0,
+    'core::Array<api::DeprecatedCountRow>': 0,
+    'core::Array<core::Array<core::String>>': 0,
+    'core::Array<core::Tuple<core::int,core::int>>': 0,
+    'core::nodeIndexBucket<core::String,core::Array<core::node<bda::BdaStreet>>>': 0,
+    'core::Array<text_index_types::CurationRule>': 0,
+    'core::Array<core::SearchResult<core::geo,core::any?>>': 0,
+    'core::nodeGeo<core::node<golden::GoldenAddress>>': 0,
+    'core::Map<core::String,core::Map<core::String,core::any>>': 0,
+    'core::Array<explorer_index::LogPoint>': 0,
+    'core::Tuple<core::time,explorer_index::HostAcc>': 0,
+    'core::Array<core::SearchResult<core::String,explorer_index::RouteSeries>>': 0,
+    'core::Array<core::Map<core::String,core::bool>?>': 0,
+    'core::Array<facet_types::FacetType>': 0,
+    'core::Array<explorer_index::RunMinute>': 0,
+    'core::Tuple<core::time,core::float>': 0,
+    'core::Array<privateApi::SourceCountSeries>': 0,
+    'core::Array<text_index_types::TextEntry>': 0,
+    'core::Map<core::String,core::Array<facet_types::TermCount>>': 0,
+    'core::Tuple<core::int,core::node<bda::BdaStreet>>': 0,
+    'core::SearchResult<core::String,core::node<golden::GoldenConstituency>>': 0,
+    'core::nodeIndex<core::String,core::Array<core::node<bda::BdaStreet>>>': 0,
+    'core::SearchResult<core::Tensor,core::node<text_index_types::IndexEntry>>': 0,
+    'core::Array<core::SearchResult<core::Tensor,core::node<text_index_types::IndexChunk>>>': 0,
+    'core::Array<core::SearchResult<core::String,core::node<osm::OsmAddress>>>': 0,
+    'core::node<core::String>': 0,
+    'core::Map<core::String,core::String>': 0,
+    'core::NodeInfo': 0,
+    'core::Array<runtime::DayOfWeek>': 0,
+    'core::Array<core::SearchResult<core::String,explorer_index::ErrorGroup>>': 0,
+    'core::Map<core::int,core::node<text_index_types::TrieNode>>': 0,
+    'core::node<mengplaz::DataSource>': 0,
+    'core::Array<caclrLoader::CaclrResponseCantonItem>': 0,
+    'core::Tuple<core::time,explorer_index::UserHttp>': 0,
+    'core::nodeIndex<core::String,core::node<caclr::CaclrAddress>>': 0,
+    'core::nodeIndexBucket<core::String,core::Array<core::node<golden::GoldenStreet>>>': 0,
+    'core::nodeIndex<core::String,explorer_index::ErrorGroup>': 0,
+    'core::Array<explorer_index::Finding>': 0,
+    'core::Map<core::String,text_tokenizer::TermFrequency>': 0,
+    'core::Tuple<core::int,core::node<text_index_types::IndexEntry>>': 0,
+    'core::Array<core::SearchResult<core::String,core::Array<core::node<osm::OsmStreet>>>>': 0,
+    'core::Array<runtime::StoreWorldStats>': 0,
     'runtime::TaskClass': 0,
     'runtime::HostMetric': 0,
-    'runtime::mcp_tools_list$args': 0,
+    'runtime::mcp_tasks_cancel$args': 0,
+    'runtime::mcp_initialize$args': 0,
     'runtime::StoreTypeStats': 0,
     'runtime::Scheduler': 0,
     'runtime::McpResource': 0,
-    'runtime::Identity$set_grants$args': 0,
+    'runtime::Identity$set_password$args': 0,
     'runtime::Job': 0,
     'runtime::SchemaObject': 0,
     'runtime::McpToolExecution': 0,
-    'runtime::Identity$set_world$args': 0,
-    'runtime::Identity$grant$args': 0,
-    'runtime::Permission$all$args': 0,
-    'runtime::World$create$args': 0,
-    'runtime::Scheduler$add$args': 0,
+    'runtime::Identity$revoke$args': 0,
+    'runtime::Identity$remove$args': 0,
+    'runtime::Runtime$export_store$args': 0,
+    'runtime::Debug$resume$args': 0,
     'runtime::McpRole': 0,
     'runtime::McpTasksListResult': 0,
     'runtime::Identity': 0,
@@ -10077,86 +10054,86 @@ declare namespace gc {
     'runtime::McpAudioContent': 0,
     'runtime::OperationObject': 0,
     'runtime::Permission': 0,
-    'runtime::Identity$all$args': 0,
+    'runtime::Identity$get_by_name$args': 0,
     'runtime::Frame': 0,
     'runtime::McpClientRoots': 0,
     'runtime::McpContentType': 0,
     'runtime::HttpMetric': 0,
-    'runtime::System$get_all_envs$args': 0,
+    'runtime::World$list$args': 0,
     'runtime::McpToolsListResult': 0,
-    'runtime::Scheduler$activate$args': 0,
+    'runtime::Scheduler$find$args': 0,
     'runtime::MonthlyPeriodicity': 0,
-    'runtime::Identity$set_worlds$args': 0,
-    'runtime::mcp_tasks_get$args': 0,
-    'runtime::Identity$create_with_password$args': 0,
+    'runtime::Identity$set_world$args': 0,
+    'runtime::mcp_resources_list$args': 0,
+    'runtime::Identity$create$args': 0,
     'runtime::StoreWorldStats': 0,
     'runtime::PeriodicTask': 0,
     'runtime::Periodicity': 0,
     'runtime::IdentityGrantType': 0,
-    'runtime::Runtime$abi$args': 0,
+    'runtime::Runtime$info$args': 0,
     'runtime::HeaderObject': 0,
     'runtime::FixedPeriodicity': 0,
     'runtime::SchemaType': 0,
-    'runtime::Role$all$args': 0,
-    'runtime::mcp_tools_call$args': 0,
-    'runtime::mcp_tasks_result$args': 0,
+    'runtime::Permission$all$args': 0,
+    'runtime::mcp_tools_list$args': 0,
+    'runtime::mcp_tasks_get$args': 0,
     'runtime::McpServerPromptsCapabilities': 0,
     'runtime::DailyPeriodicity': 0,
     'runtime::PeriodicOptions': 0,
     'runtime::MergeStrategy': 0,
     'runtime::McpTasksCreateResult': 0,
-    'runtime::Identity$current$args': 0,
+    'runtime::Identity$current_id$args': 0,
     'runtime::McpInitializeParams': 0,
     'runtime::McpBaseMetadata': 0,
     'runtime::McpServerResourcesCapabilities': 0,
     'runtime::OpenApiVersion': 0,
-    'runtime::World$remove$args': 0,
-    'runtime::Task$tasks$args': 0,
+    'runtime::World$create$args': 0,
+    'runtime::Task$live$args': 0,
     'runtime::McpClientCapabilities': 0,
     'runtime::HostMetricZones': 0,
     'runtime::HttpMethod': 0,
     'runtime::HostMetricClass': 0,
-    'runtime::Scheduler$deactivate$args': 0,
-    'runtime::Identity$set_role$args': 0,
+    'runtime::Scheduler$activate$args': 0,
+    'runtime::Identity$set_grants$args': 0,
     'runtime::ChildProcess': 0,
     'runtime::McpServerCapabilities': 0,
     'runtime::TaskMetric': 0,
     'runtime::ChildProcessResult': 0,
-    'runtime::Debug$get$args': 0,
-    'runtime::Identity$current_id$args': 0,
+    'runtime::Debug$all$args': 0,
+    'runtime::Task$tasks$args': 0,
     'runtime::McpPriority': 0,
-    'runtime::Task$is_running$args': 0,
-    'runtime::Task$running$args': 0,
+    'runtime::Task$cancel$args': 0,
+    'runtime::System$get_all_envs$args': 0,
     'runtime::McpTasksCancelParams': 0,
-    'runtime::Identity$permissions$args': 0,
-    'runtime::Runtime$store_stats$args': 0,
+    'runtime::Identity$logout$args': 0,
+    'runtime::Runtime$backup_full$args': 0,
     'runtime::WeeklyPeriodicity': 0,
-    'runtime::Identity$get_by_id$args': 0,
-    'runtime::World$list$args': 0,
+    'runtime::Identity$current$args': 0,
+    'runtime::World$reset$args': 0,
     'runtime::OpenApiV3': 0,
     'runtime::RuntimeInfo': 0,
-    'runtime::Task$cancel$args': 0,
+    'runtime::Task$events$args': 0,
     'runtime::World': 0,
     'runtime::McpToolsCallResult': 0,
     'runtime::McpTool': 0,
     'runtime::DayOfWeek': 0,
     'runtime::RuntimeInfoClass': 0,
     'runtime::Variable': 0,
-    'runtime::Identity$remove$args': 0,
+    'runtime::Identity$set_role$args': 0,
     'runtime::McpTaskCreateParams': 0,
     'runtime::McpTasksResultParams': 0,
-    'runtime::Scheduler$find$args': 0,
+    'runtime::Scheduler$list$args': 0,
     'runtime::LicenseObject': 0,
     'runtime::LogLevel': 0,
     'runtime::License': 0,
     'runtime::RequestBodyObject': 0,
-    'runtime::Runtime$backup_full$args': 0,
+    'runtime::Runtime$root$args': 0,
     'runtime::LicenseType': 0,
-    'runtime::Scheduler$list$args': 0,
-    'runtime::Runtime$info$args': 0,
-    'runtime::Debug$all$args': 0,
-    'runtime::Identity$login$args': 0,
-    'runtime::mcp_initialize$args': 0,
+    'runtime::Scheduler$add$args': 0,
+    'runtime::Role$all$args': 0,
+    'runtime::Identity$set_worlds$args': 0,
+    'runtime::Identity$token$args': 0,
+    'runtime::OpenApi$v3$args': 0,
     'runtime::McpPrompt': 0,
     'runtime::System': 0,
     'runtime::ContactObject': 0,
@@ -10167,17 +10144,17 @@ declare namespace gc {
     'runtime::McpServerToolsCapabilities': 0,
     'runtime::WorldDiff': 0,
     'runtime::McpTasksGetParams': 0,
-    'runtime::Identity$logout$args': 0,
+    'runtime::Identity$login$args': 0,
     'runtime::McpClientTasksCapabilities': 0,
     'runtime::WorldMode': 0,
-    'runtime::Runtime$root$args': 0,
+    'runtime::Runtime$abi$args': 0,
     'runtime::MediaTypeObject': 0,
     'runtime::McpTask': 0,
     'runtime::PathItemObject': 0,
-    'runtime::mcp_tasks_list$args': 0,
+    'runtime::mcp_tasks_result$args': 0,
     'runtime::SchemaFormat': 0,
     'runtime::NodeReader': 0,
-    'runtime::OpenApi$v3$args': 0,
+    'runtime::Scheduler$deactivate$args': 0,
     'runtime::DateTuple': 0,
     'runtime::McpResourcesListParams': 0,
     'runtime::McpContentBlock': 0,
@@ -10188,204 +10165,205 @@ declare namespace gc {
     'runtime::Month': 0,
     'runtime::McpImplementation': 0,
     'runtime::McpResourceContent': 0,
-    'runtime::mcp_prompts_list$args': 0,
-    'runtime::Identity$get_by_name$args': 0,
+    'runtime::mcp_tools_call$args': 0,
+    'runtime::Identity$get_by_id$args': 0,
     'runtime::Debug': 0,
     'runtime::McpInitializeResult': 0,
-    'runtime::mcp_resources_list$args': 0,
+    'runtime::mcp_prompts_list$args': 0,
     'runtime::Role': 0,
     'runtime::Runtime': 0,
     'runtime::ComponentsObject': 0,
-    'runtime::Identity$revoke$args': 0,
+    'runtime::Identity$grant$args': 0,
     'runtime::InfoObject': 0,
     'runtime::McpImageContent': 0,
     'runtime::McpTaskSupport': 0,
     'runtime::WorldDiffKind': 0,
     'runtime::McpResult': 0,
     'runtime::TaskStatus': 0,
-    'runtime::Identity$create$args': 0,
-    'runtime::Task$events$args': 0,
+    'runtime::Identity$all$args': 0,
+    'runtime::Task$history$args': 0,
     'runtime::ResponseObject': 0,
-    'runtime::World$reset$args': 0,
+    'runtime::World$remove$args': 0,
     'runtime::Log': 0,
     'runtime::McpTasksListParams': 0,
     'runtime::OpenApi': 0,
     'runtime::YearlyPeriodicity': 0,
     'runtime::McpToolsCallParams': 0,
     'runtime::McpPromptsListParams': 0,
-    'runtime::Identity$token$args': 0,
+    'runtime::Identity$create_with_password$args': 0,
     'runtime::StoreStats': 0,
     'runtime::McpTaskStatus': 0,
-    'runtime::Identity$set_password$args': 0,
+    'runtime::Identity$permissions$args': 0,
     'runtime::StoreDamagedBlock': 0,
-    'runtime::Debug$resume$args': 0,
+    'runtime::Debug$get$args': 0,
     'runtime::ResponseCode': 0,
     'runtime::HttpMetricKind': 0,
     'runtime::WorldDiffReader': 0,
-    'runtime::Task$live$args': 0,
-    'runtime::Runtime$export_store$args': 0,
+    'runtime::Task$is_running$args': 0,
+    'runtime::Runtime$store_stats$args': 0,
     'runtime::WorldChangesReader': 0,
     'runtime::McpRequestParams': 0,
-    'runtime::Task$history$args': 0,
-    'runtime::mcp_tasks_cancel$args': 0,
+    'runtime::Task$running$args': 0,
+    'runtime::mcp_tasks_list$args': 0,
+    'io::CsvFormat': 0,
+    'io::JsonReader<backupExporter::BkCaclrStreetDTO>': 0,
     'io::CsvSharding': 0,
-    'io::Reader<runtime::Log>': 0,
+    'io::StreamOptions': 0,
+    'io::JsonReader<backupExporter::BkCaclrCantonDTO>': 0,
     'io::File': 0,
-    'io::JsonReader<backupExporter::BkOsmCityDTO>': 0,
     'io::GcbReader': 0,
-    'io::JsonWriter<backupExporter::BkCaclrStreetDTO>': 0,
-    'io::Writer<backupExporter::BkCaclrConstituencyDTO>': 0,
-    'io::Csv$generate$args': 0,
-    'io::JsonReader<backupExporter::BkGoldenPoiDTO>': 0,
-    'io::CsvNested': 0,
-    'io::Writer<backupExporter::BkGoldenCityDTO>': 0,
-    'io::Reader<backupExporter::BkOsmStreetDTO>': 0,
-    'io::Reader<backupExporter::BkGoldenQualityHistoryDTO>': 0,
-    'io::Writer<backupExporter::BkOsmPartialAddressDTO>': 0,
+    'io::Reader<backupExporter::BkGoldenCantonDTO>': 0,
+    'io::CsvWriter<backupExporter::BkSourceCountHistoryDTO>': 0,
+    'io::JsonWriter<backupExporter::BkCaclrCityDTO>': 0,
+    'io::JsonReader<backupExporter::BkBdaMunicipalityDTO>': 0,
     'io::Writer<backupExporter::BkSourceCountHistoryDTO>': 0,
-    'io::JsonWriter<backupExporter::BkBdaCityDTO>': 0,
+    'io::CsvNested': 0,
+    'io::JsonReader<runtime::TaskMetric>': 0,
+    'io::Writer<backupExporter::BkGoldenMunicipalityDTO>': 0,
+    'io::Reader<backupExporter::BkCaclrStreetDTO>': 0,
+    'io::Stream<runtime::HostMetric>': 0,
+    'io::JsonReader<backupExporter::BkGoldenPoiDTO>': 0,
+    'io::Writer<backupExporter::BkOsmAddressDTO>': 0,
+    'io::Writer<backupExporter::BkGoldenQualityHistoryDTO>': 0,
+    'io::CsvReader<backupExporter::BkSourceDTO>': 0,
+    'io::JsonReader<backupExporter::BkGoldenCantonDTO>': 0,
     'io::CsvWriter': 0,
-    'io::Reader<backupExporter::BkGoldenStreetDTO>': 0,
-    'io::Reader<backupExporter::BkGoldenConstituencyDTO>': 0,
     'io::CsvStatistics': 0,
     'io::FileWalker': 0,
-    'io::JsonWriter<backupExporter::BkGoldenPoiDTO>': 0,
-    'io::Reader<backupExporter::BkBdaStreetDTO>': 0,
-    'io::JsonWriter<backupExporter::BkCaclrCantonDTO>': 0,
-    'io::JsonReader': 0,
-    'io::JsonReader<backupExporter::BkCaclrCantonDTO>': 0,
-    'io::JsonReader<backupExporter::BkCaclrStreetDTO>': 0,
-    'io::Writer<backupExporter::BkCaclrMunicipalityDTO>': 0,
-    'io::Reader<backupExporter::BkCaclrConstituencyDTO>': 0,
-    'io::GcbWriter': 0,
-    'io::JsonReader<backupExporter::BkOsmStreetDTO>': 0,
-    'io::Reader<backupExporter::BkCaclrMunicipalityDTO>': 0,
-    'io::Writer<backupExporter::BkGoldenQualityHistoryDTO>': 0,
-    'io::Stream': 0,
-    'io::Reader<backupExporter::BkBdaCityDTO>': 0,
-    'io::Reader<backupExporter::BkCaclrCityDTO>': 0,
-    'io::Reader<backupExporter::BkBdaMunicipalityDTO>': 0,
-    'io::Reader<backupExporter::BkGoldenCantonDTO>': 0,
-    'io::Url': 0,
-    'io::CsvReader<backupExporter::BkSourceDTO>': 0,
-    'io::JsonWriter': 0,
-    'io::Writer<backupExporter::BkManifestEntryDTO>': 0,
-    'io::JsonReader<backupExporter::BkBdaAddressDTO>': 0,
-    'io::Reader<backupExporter::BkGoldenPoiDTO>': 0,
-    'io::StreamFormat': 0,
-    'io::Json': 0,
-    'io::JsonReader<backupExporter::BkGoldenStreetDTO>': 0,
-    'io::Writer<backupExporter::BkBdaMunicipalityDTO>': 0,
-    'io::Reader<bdaLoader::BdaAddressLine>': 0,
-    'io::Reader<backupExporter::BkCaclrBuildingDTO>': 0,
-    'io::CsvReader<runtime::HttpMetric>': 0,
-    'io::SmtpAuth': 0,
-    'io::JsonWriter<backupExporter::BkOsmCityDTO>': 0,
-    'io::JsonReader<backupExporter::BkGoldenMunicipalityDTO>': 0,
-    'io::GcxWriter': 0,
-    'io::Writer<backupExporter::BkOsmCityDTO>': 0,
-    'io::Stream<runtime::Log>': 0,
-    'io::Reader': 0,
-    'io::CsvWriter<backupExporter::BkSourceDTO>': 0,
-    'io::JsonReader<backupExporter::BkBdaStreetDTO>': 0,
-    'io::Writer<backupExporter::BkSourceDTO>': 0,
-    'io::Reader<backupExporter::BkCaclrStreetDTO>': 0,
-    'io::JsonWriter<backupExporter::BkGoldenConstituencyDTO>': 0,
-    'io::Writer<backupExporter::BkGoldenMunicipalityDTO>': 0,
-    'io::JsonReader<backupExporter::BkOsmPartialAddressDTO>': 0,
-    'io::Reader<backupExporter::BkSourceDTO>': 0,
-    'io::Writer<backupExporter::BkCaclrCityDTO>': 0,
-    'io::Writer<backupExporter::BkOsmStreetDTO>': 0,
-    'io::CsvWriter<backupExporter::BkSourceCountHistoryDTO>': 0,
-    'io::Reader<backupExporter::BkOsmPartialAddressDTO>': 0,
-    'io::CsvReader<backupExporter::BkSourceCountHistoryDTO>': 0,
-    'io::CsvWriter<backupExporter::BkGoldenQualityHistoryDTO>': 0,
-    'io::JsonWriter<backupExporter::BkCaclrCityDTO>': 0,
-    'io::CsvReader': 0,
-    'io::JsonReader<runtime::TaskMetric>': 0,
-    'io::JsonReader<runtime::HttpMetric>': 0,
-    'io::CsvWriter<backupExporter::BkManifestEntryDTO>': 0,
-    'io::CsvAnalysisConfig': 0,
-    'io::Email': 0,
     'io::JsonWriter<backupExporter::BkGoldenStreetDTO>': 0,
-    'io::CsvReader<runtime::HostMetric>': 0,
-    'io::JsonReader<backupExporter::BkBdaMunicipalityDTO>': 0,
-    'io::Writer<backupExporter::BkBdaStreetDTO>': 0,
-    'io::Stream<runtime::HostMetric>': 0,
-    'io::Csv$analyze$args': 0,
-    'io::TextWriter': 0,
-    'io::JsonWriter<backupExporter::BkCaclrBuildingDTO>': 0,
-    'io::CsvReader<backupExporter::BkGoldenQualityHistoryDTO>': 0,
-    'io::Reader<runtime::HostMetric>': 0,
-    'io::Csv$sample$args': 0,
-    'io::JsonWriter<backupExporter::BkCaclrMunicipalityDTO>': 0,
-    'io::Reader<backupExporter::BkBdaAddressDTO>': 0,
-    'io::JsonReader<backupExporter::BkGoldenConstituencyDTO>': 0,
-    'io::JsonWriter<backupExporter::BkBdaStreetDTO>': 0,
-    'io::Writer<backupExporter::BkOsmAddressDTO>': 0,
-    'io::JsonWriter<backupExporter::BkOsmPartialAddressDTO>': 0,
-    'io::Writer': 0,
-    'io::JsonReader<backupExporter::BkBdaCityDTO>': 0,
-    'io::Reader<backupExporter::BkOsmCityDTO>': 0,
-    'io::JsonWriter<backupExporter::BkOsmAddressDTO>': 0,
-    'io::Writer<backupExporter::BkCaclrCantonDTO>': 0,
-    'io::JsonTypeTag': 0,
+    'io::Stream<runtime::HttpMetric>': 0,
     'io::JsonWriter<backupExporter::BkCaclrConstituencyDTO>': 0,
-    'io::CsvReader<runtime::TaskMetric>': 0,
+    'io::Reader<backupExporter::BkBdaMunicipalityDTO>': 0,
+    'io::JsonReader<backupExporter::BkGoldenCityDTO>': 0,
+    'io::Reader<backupExporter::BkCaclrCantonDTO>': 0,
+    'io::JsonReader': 0,
+    'io::Writer<backupExporter::BkCaclrCantonDTO>': 0,
+    'io::Reader<backupExporter::BkSourceDTO>': 0,
+    'io::GcbWriter': 0,
+    'io::Reader<backupExporter::BkCaclrMunicipalityDTO>': 0,
+    'io::Reader<backupExporter::BkGoldenMunicipalityDTO>': 0,
+    'io::Writer<backupExporter::BkGoldenPoiDTO>': 0,
+    'io::Stream': 0,
+    'io::CsvReader<backupExporter::BkSourceCountHistoryDTO>': 0,
+    'io::Reader<backupExporter::BkCaclrBuildingDTO>': 0,
+    'io::Reader<backupExporter::BkOsmStreetDTO>': 0,
+    'io::Reader<backupExporter::BkSourceCountHistoryDTO>': 0,
+    'io::Url': 0,
+    'io::CsvReader<bdaLoader::BdaAddressLine>': 0,
+    'io::JsonWriter': 0,
+    'io::Reader<backupExporter::BkOsmPartialAddressDTO>': 0,
+    'io::Stream<runtime::Log>': 0,
+    'io::StreamFormat': 0,
+    'io::Reader<backupExporter::BkGoldenCityDTO>': 0,
+    'io::Json': 0,
+    'io::JsonWriter<backupExporter::BkBdaMunicipalityDTO>': 0,
+    'io::Writer<backupExporter::BkCaclrBuildingDTO>': 0,
+    'io::Reader<runtime::HttpMetric>': 0,
+    'io::SmtpAuth': 0,
     'io::JsonWriter<backupExporter::BkBdaAddressDTO>': 0,
+    'io::JsonReader<backupExporter::BkBdaAddressDTO>': 0,
+    'io::GcxWriter': 0,
+    'io::Writer<backupExporter::BkBdaAddressDTO>': 0,
+    'io::CsvWriter<backupExporter::BkGoldenQualityHistoryDTO>': 0,
+    'io::Reader<backupExporter::BkBdaCityDTO>': 0,
+    'io::Reader': 0,
+    'io::Writer<backupExporter::BkOsmPartialAddressDTO>': 0,
+    'io::CsvWriter<backupExporter::BkManifestEntryDTO>': 0,
+    'io::Reader<backupExporter::BkCaclrConstituencyDTO>': 0,
+    'io::Writer<backupExporter::BkManifestEntryDTO>': 0,
+    'io::JsonReader<backupExporter::BkBdaCityDTO>': 0,
+    'io::CsvWriter<backupExporter::BkSourceDTO>': 0,
+    'io::Writer<backupExporter::BkGoldenCantonDTO>': 0,
     'io::JsonReader<backupExporter::BkCaclrMunicipalityDTO>': 0,
     'io::JsonReader<backupExporter::BkOsmAddressDTO>': 0,
-    'io::Stream<runtime::HttpMetric>': 0,
-    'io::JsonReader<runtime::Log>': 0,
+    'io::Writer<backupExporter::BkCaclrMunicipalityDTO>': 0,
+    'io::Reader<backupExporter::BkGoldenConstituencyDTO>': 0,
+    'io::Writer<backupExporter::BkOsmCityDTO>': 0,
+    'io::Reader<backupExporter::BkOsmAddressDTO>': 0,
+    'io::CsvReader<backupExporter::BkGoldenQualityHistoryDTO>': 0,
+    'io::Reader<bdaLoader::BdaAddressLine>': 0,
+    'io::JsonWriter<backupExporter::BkGoldenPoiDTO>': 0,
+    'io::JsonWriter<backupExporter::BkCaclrMunicipalityDTO>': 0,
+    'io::Reader<backupExporter::BkGoldenStreetDTO>': 0,
+    'io::CsvReader': 0,
+    'io::CsvReader<runtime::TaskMetric>': 0,
+    'io::JsonReader<backupExporter::BkOsmStreetDTO>': 0,
+    'io::CsvReader<runtime::HttpMetric>': 0,
+    'io::CsvAnalysisConfig': 0,
+    'io::Email': 0,
+    'io::JsonWriter<backupExporter::BkGoldenCityDTO>': 0,
+    'io::Reader<runtime::HostMetric>': 0,
+    'io::Writer<backupExporter::BkBdaCityDTO>': 0,
+    'io::Csv$generate$args': 0,
+    'io::Reader<backupExporter::BkBdaStreetDTO>': 0,
+    'io::TextWriter': 0,
+    'io::JsonWriter<backupExporter::BkCaclrStreetDTO>': 0,
+    'io::Csv$analyze$args': 0,
+    'io::JsonWriter<backupExporter::BkCaclrCantonDTO>': 0,
+    'io::Reader<backupExporter::BkGoldenPoiDTO>': 0,
+    'io::JsonReader<runtime::HttpMetric>': 0,
+    'io::JsonWriter<backupExporter::BkBdaCityDTO>': 0,
+    'io::Writer<backupExporter::BkOsmStreetDTO>': 0,
+    'io::JsonWriter<backupExporter::BkOsmAddressDTO>': 0,
+    'io::Reader<backupExporter::BkOsmCityDTO>': 0,
+    'io::Writer': 0,
+    'io::JsonReader<backupExporter::BkGoldenConstituencyDTO>': 0,
+    'io::Reader<backupExporter::BkBdaAddressDTO>': 0,
+    'io::JsonReader<runtime::HostMetric>': 0,
+    'io::JsonWriter<backupExporter::BkOsmStreetDTO>': 0,
+    'io::Writer<backupExporter::BkCaclrConstituencyDTO>': 0,
+    'io::Reader<backupExporter::BkCaclrCityDTO>': 0,
+    'io::JsonTypeTag': 0,
+    'io::Reader<runtime::TaskMetric>': 0,
+    'io::JsonWriter<backupExporter::BkBdaStreetDTO>': 0,
+    'io::CsvReader<runtime::Log>': 0,
     'io::Csv': 0,
-    'io::Writer<backupExporter::BkCaclrStreetDTO>': 0,
-    'io::Reader<backupExporter::BkCaclrCantonDTO>': 0,
+    'io::Writer<backupExporter::BkCaclrCityDTO>': 0,
+    'io::JsonWriter<backupExporter::BkOsmPartialAddressDTO>': 0,
+    'io::JsonReader<runtime::Log>': 0,
     'io::TextReader': 0,
     'io::GcxReader': 0,
-    'io::JsonReader<backupExporter::BkCaclrConstituencyDTO>': 0,
-    'io::JsonReader<backupExporter::BkCaclrCityDTO>': 0,
     'io::BinReader': 0,
-    'io::Reader<runtime::HttpMetric>': 0,
-    'io::SmtpMode': 0,
-    'io::JsonWriter<backupExporter::BkGoldenCityDTO>': 0,
-    'io::JsonWriter<backupExporter::BkGoldenMunicipalityDTO>': 0,
-    'io::JsonReader<runtime::HostMetric>': 0,
     'io::Stream<runtime::TaskMetric>': 0,
-    'io::JsonWriter<backupExporter::BkOsmStreetDTO>': 0,
+    'io::SmtpMode': 0,
+    'io::JsonWriter<backupExporter::BkGoldenMunicipalityDTO>': 0,
     'io::JsonWriter<backupExporter::BkGoldenCantonDTO>': 0,
-    'io::CsvReader<runtime::Log>': 0,
-    'io::Writer<backupExporter::BkBdaCityDTO>': 0,
-    'io::JsonReader<backupExporter::BkCaclrBuildingDTO>': 0,
-    'io::Writer<backupExporter::BkGoldenConstituencyDTO>': 0,
-    'io::Writer<backupExporter::BkCaclrBuildingDTO>': 0,
-    'io::Writer<backupExporter::BkGoldenPoiDTO>': 0,
-    'io::Smtp': 0,
-    'io::Reader<backupExporter::BkOsmAddressDTO>': 0,
-    'io::Reader<backupExporter::BkGoldenCityDTO>': 0,
-    'io::Reader<runtime::TaskMetric>': 0,
-    'io::Reader<backupExporter::BkGoldenMunicipalityDTO>': 0,
-    'io::Reader<backupExporter::BkSourceCountHistoryDTO>': 0,
-    'io::CsvColumnStatistics': 0,
-    'io::JsonReader<backupExporter::BkGoldenCityDTO>': 0,
-    'io::JsonReader<backupExporter::BkGoldenCantonDTO>': 0,
-    'io::JsonWriter<backupExporter::BkBdaMunicipalityDTO>': 0,
-    'io::Writer<backupExporter::BkBdaAddressDTO>': 0,
-    'io::Writer<backupExporter::BkGoldenCantonDTO>': 0,
-    'io::CsvReader<bdaLoader::BdaAddressLine>': 0,
+    'io::CsvReader<runtime::HostMetric>': 0,
+    'io::JsonWriter<backupExporter::BkOsmCityDTO>': 0,
+    'io::JsonWriter<backupExporter::BkGoldenConstituencyDTO>': 0,
+    'io::JsonReader<backupExporter::BkBdaStreetDTO>': 0,
+    'io::JsonReader<backupExporter::BkOsmPartialAddressDTO>': 0,
+    'io::Reader<runtime::Log>': 0,
+    'io::Writer<backupExporter::BkBdaMunicipalityDTO>': 0,
+    'io::Csv$sample$args': 0,
+    'io::JsonReader<backupExporter::BkGoldenStreetDTO>': 0,
+    'io::Writer<backupExporter::BkSourceDTO>': 0,
+    'io::Writer<backupExporter::BkCaclrStreetDTO>': 0,
     'io::Writer<backupExporter::BkGoldenStreetDTO>': 0,
-    'io::CsvFormat': 0,
-    'io::StreamOptions': 0,
+    'io::Smtp': 0,
+    'io::JsonReader<backupExporter::BkGoldenMunicipalityDTO>': 0,
+    'io::JsonReader<backupExporter::BkCaclrConstituencyDTO>': 0,
+    'io::Reader<backupExporter::BkGoldenQualityHistoryDTO>': 0,
+    'io::CsvColumnStatistics': 0,
+    'io::JsonWriter<backupExporter::BkCaclrBuildingDTO>': 0,
+    'io::Writer<backupExporter::BkBdaStreetDTO>': 0,
+    'io::JsonReader<backupExporter::BkCaclrCityDTO>': 0,
+    'io::Writer<backupExporter::BkGoldenConstituencyDTO>': 0,
+    'io::JsonReader<backupExporter::BkCaclrBuildingDTO>': 0,
+    'io::JsonReader<backupExporter::BkOsmCityDTO>': 0,
     'io::Reader<core::String>': 0,
+    'io::Writer<backupExporter::BkGoldenCityDTO>': 0,
     'util::Stack': 0,
     'util::LogQuantizer': 0,
     'util::CustomQuantizer': 0,
+    'util::Quantizer<core::Array>': 0,
     'util::Assert': 0,
     'util::TimeWindow': 0,
-    'util::Quantizer<core::Array>': 0,
     'util::Random': 0,
     'util::HistogramStats': 0,
     'util::Uuid': 0,
     'util::Queue': 0,
+    'util::QuantizerSlotBound<core::Array>': 0,
     'util::QuantizerSlotBound': 0,
     'util::Histogram': 0,
     'util::Crypto': 0,
@@ -10394,7 +10372,6 @@ declare namespace gc {
     'util::ProgressTracker': 0,
     'util::GaussianProfile': 0,
     'util::HistogramBin': 0,
-    'util::QuantizerSlotBound<core::Array>': 0,
     'util::Quantizer': 0,
     'util::MultiQuantizer': 0,
     'util::SlidingWindow': 0,
@@ -10463,22 +10440,22 @@ declare namespace gc {
     'mengplaz::SearchParameters': 0,
     'mengplaz::QualityEvent': 0,
     'mengplaz::SourceCountSnapshot': 0,
+    'mengplaz::CandidateMatch<core::node<mengplaz::AddressRecordProvider>>': 0,
     'mengplaz::GeoParameters': 0,
     'mengplaz::QualityEventType': 0,
     'mengplaz::StreetRecordRef': 0,
     'mengplaz::LinkedRecordEntry': 0,
     'mengplaz::AddressRecordProvider': 0,
     'mengplaz::CandidateMatch': 0,
-    'mengplaz::CandidateMatch<core::node<mengplaz::AddressRecordProvider>>': 0,
     'mengplaz::StreetRecordProvider': 0,
     'mengplaz::SearchItem': 0,
     'mengplaz::SearchRequest': 0,
     'mengplaz::ReconciliationCandidateScore': 0,
-    'mengplaz::Match<core::node<golden::GoldenStreet>>': 0,
     'mengplaz::AddressFullRecordRef': 0,
+    'mengplaz::Match<core::node<golden::GoldenStreet>>': 0,
+    'mengplaz::Match<core::node<golden::GoldenCity>>': 0,
     'mengplaz::AddressRecordRef': 0,
     'mengplaz::ScoringWeights': 0,
-    'mengplaz::Match<core::node<golden::GoldenCity>>': 0,
     'mengplaz::Alias': 0,
     'mengplaz::DataSource': 0,
     'mengplaz::ReconciliationReport': 0,
@@ -10510,88 +10487,88 @@ declare namespace gc {
     'osm::OsmSource': 0,
     'osm::OsmPartialAddress': 0,
     'osm::OsmStreet': 0,
-    'privateApi::restoreGraph$args': 0,
-    'privateApi::computeGlobalQuality$args': 0,
-    'privateApi::linkRecords$args': 0,
-    'privateApi::batchLinkByScore$args': 0,
-    'privateApi::recomputeGoldenGeoScore$args': 0,
-    'privateApi::ReconciliationReportView': 0,
-    'privateApi::getReconciliationReport$args': 0,
-    'privateApi::unlockSource$args': 0,
-    'privateApi::getComparisonViewData$args': 0,
-    'privateApi::updateBDA$args': 0,
-    'privateApi::sourceTextIndexStats$args': 0,
-    'privateApi::reconcileAddresses$args': 0,
-    'privateApi::SourceCountSeries': 0,
-    'privateApi::GoldenRecordPage': 0,
-    'privateApi::updateOSM$args': 0,
-    'privateApi::buildSourceTextIndexes$args': 0,
-    'privateApi::SourceStatsRow': 0,
     'privateApi::backupGraph$args': 0,
     'privateApi::getLinkedComparisonViewData$args': 0,
+    'privateApi::promoteRecord$args': 0,
     'privateApi::linkAllFullMatched$args': 0,
+    'privateApi::sourceTextIndexStats$args': 0,
+    'privateApi::ReconciliationReportView': 0,
+    'privateApi::reconcileAddresses$args': 0,
+    'privateApi::computeGlobalQuality$args': 0,
+    'privateApi::getSources$args': 0,
+    'privateApi::updateCACLR$args': 0,
+    'privateApi::buildSourceTextIndex$args': 0,
+    'privateApi::reconcile$args': 0,
+    'privateApi::SourceCountSeries': 0,
+    'privateApi::GoldenRecordPage': 0,
+    'privateApi::updateBDA$args': 0,
+    'privateApi::goldenTextIndexStats$args': 0,
+    'privateApi::SourceStatsRow': 0,
+    'privateApi::recomputeGoldenGeoScore$args': 0,
+    'privateApi::getComparisonViewData$args': 0,
+    'privateApi::unlinkRecord$args': 0,
+    'privateApi::goldenStreetIndexStats$args': 0,
+    'privateApi::updateOSM$args': 0,
     'privateApi::buildGoldenTextIndex$args': 0,
     'privateApi::buildGoldenStreetIndex$args': 0,
-    'privateApi::goldenTextIndexStats$args': 0,
-    'privateApi::goldenStreetIndexStats$args': 0,
     'privateApi::SourceRef': 0,
-    'privateApi::lockSource$args': 0,
-    'privateApi::updateCACLR$args': 0,
+    'privateApi::mergePositionsToGolden$args': 0,
+    'privateApi::unlockSource$args': 0,
+    'privateApi::restoreGraph$args': 0,
     'privateApi::LinkParameters': 0,
     'privateApi::RecordTabResult': 0,
-    'privateApi::getSources$args': 0,
+    'privateApi::getRecordTab$args': 0,
     'privateApi::GlobalQualityHistory': 0,
     'privateApi::ReconciliationReportMatchView': 0,
     'privateApi::GoldenRecordScore': 0,
     'privateApi::SourceStats': 0,
-    'privateApi::unlinkRecord$args': 0,
+    'privateApi::linkRecords$args': 0,
     'privateApi::MatchedCandidateDetail': 0,
     'privateApi::SourceCountPoint': 0,
-    'privateApi::promoteRecord$args': 0,
-    'privateApi::reconcile$args': 0,
+    'privateApi::lockSource$args': 0,
     'privateApi::GlobalQualityEntry': 0,
-    'privateApi::getRecordTab$args': 0,
+    'privateApi::getReconciliationReport$args': 0,
     'privateApi::ComparisonViewData': 0,
-    'privateApi::mergePositionsToGolden$args': 0,
-    'privateApi::buildSourceTextIndex$args': 0,
+    'privateApi::batchLinkByScore$args': 0,
+    'privateApi::buildSourceTextIndexes$args': 0,
     'api::LinkedRecordDetails': 0,
-    'api::GeoJSONGeometry': 0,
-    'api::getPoisByGeo$args': 0,
-    'api::getGlobalQualityHistory$args': 0,
-    'api::LinkedRecordDetails<bda::BdaAddressFullRecord>': 0,
-    'api::GoldenIndex': 0,
-    'api::getGoldenLocalities$args': 0,
-    'api::getGoldenRecordsGeoJson$args': 0,
-    'api::LinkedRecordDetails<caclr::CaclrAddressFullRecord>': 0,
-    'api::openapi$args': 0,
     'api::GoldenWithLinkedRecords': 0,
-    'api::getPoisInStreet$args': 0,
+    'api::GeoJSONGeometry': 0,
+    'api::getPois$args': 0,
+    'api::openapi$args': 0,
+    'api::GoldenIndex': 0,
+    'api::getRecordByGeoportailID$args': 0,
+    'api::getGoldenRecords$args': 0,
+    'api::attribution$args': 0,
+    'api::DeprecatedCountRow': 0,
     'api::DeprecatedCounts': 0,
     'api::GoldenRecordDetails': 0,
-    'api::getPois$args': 0,
+    'api::LinkedRecordDetails<bda::BdaAddressFullRecord>': 0,
+    'api::searchStreet$args': 0,
+    'api::getDeprecatedCounts$args': 0,
     'api::GeoJSONFeature': 0,
     'api::GoldenRecordsPage': 0,
-    'api::getGoldenRecordScores$args': 0,
-    'api::DeprecatedCountRow': 0,
-    'api::getRecordByGeoportailID$args': 0,
-    'api::DataAttribution': 0,
-    'api::getGoldenRecordDetails$args': 0,
-    'api::RankedGoldenRecord': 0,
-    'api::getGoldenNumbersByStreetId$args': 0,
-    'api::getSourceStats$args': 0,
-    'api::getGoldenCommunes$args': 0,
-    'api::appInfo$args': 0,
-    'api::LinkedRecordDetails<osm::OsmAddressFullRecord>': 0,
-    'api::GeoJSON': 0,
-    'api::getGoldenStreetsByLocalityId$args': 0,
-    'api::getDeprecatedCounts$args': 0,
-    'api::getGoldenWithLinkedRecords$args': 0,
-    'api::AddressFeatures': 0,
-    'api::attribution$args': 0,
-    'api::searchStreet$args': 0,
-    'api::getGoldenRecords$args': 0,
-    'api::searchAddress$args': 0,
+    'api::getGlobalQualityHistory$args': 0,
     'api::getGoldenRecordRefByUid$args': 0,
+    'api::DataAttribution': 0,
+    'api::getPoisByGeo$args': 0,
+    'api::RankedGoldenRecord': 0,
+    'api::LinkedRecordDetails<caclr::CaclrAddressFullRecord>': 0,
+    'api::getGoldenStreetsByLocalityId$args': 0,
+    'api::getGoldenWithLinkedRecords$args': 0,
+    'api::getGoldenLocalities$args': 0,
+    'api::getGoldenRecordScores$args': 0,
+    'api::GeoJSON': 0,
+    'api::LinkedRecordDetails<osm::OsmAddressFullRecord>': 0,
+    'api::getGoldenCommunes$args': 0,
+    'api::getSourceStats$args': 0,
+    'api::searchAddress$args': 0,
+    'api::AddressFeatures': 0,
+    'api::getGoldenRecordsGeoJson$args': 0,
+    'api::getPoisInStreet$args': 0,
+    'api::getGoldenNumbersByStreetId$args': 0,
+    'api::appInfo$args': 0,
+    'api::getGoldenRecordDetails$args': 0,
     'sourceTextSearch::SourceTextIndexStats': 0,
     'sourceTextSearch::SourceTextSearch': 0,
     'goldenTextBench::GoldenBenchCase': 0,
@@ -10602,142 +10579,142 @@ declare namespace gc {
     'goldenServices::GoldenServices': 0,
     'goldenTextSearch::GoldenTextSearch': 0,
     'goldenTextSearch::GoldenTextIndexStats': 0,
-    'explorer::world_users$args': 0,
-    'explorer::my_activity$args': 0,
-    'explorer::routes$args': 0,
-    'explorer::status$args': 0,
-    'explorer::log_levels$args': 0,
-    'explorer::users$args': 0,
-    'explorer::top_errors$args': 0,
-    'explorer::busiest_tasks$args': 0,
-    'explorer::host_summary$args': 0,
-    'explorer::error_counts$args': 0,
-    'explorer::rebuild$args': 0,
-    'explorer::deployment_changes$args': 0,
-    'explorer::worlds$args': 0,
-    'explorer::totals$args': 0,
-    'explorer::errors$args': 0,
-    'explorer::my_folder$args': 0,
-    'explorer::http_traffic$args': 0,
-    'explorer::HttpBrief': 0,
-    'explorer::PermissionInfo': 0,
-    'explorer::task_deployments$args': 0,
-    'explorer::my_permissions$args': 0,
-    'explorer::route$args': 0,
-    'explorer::Monitor': 0,
-    'explorer::findings$args': 0,
-    'explorer::HttpTraffic': 0,
-    'explorer::my_folders$args': 0,
-    'explorer::RouteBrief': 0,
-    'explorer::DeploymentChanges': 0,
-    'explorer::user$args': 0,
-    'explorer::http$args': 0,
-    'explorer::TaskBrief': 0,
-    'explorer::task_by_deployment$args': 0,
-    'explorer::folder$args': 0,
-    'explorer::recent_runs$args': 0,
-    'explorer::deployments$args': 0,
-    'explorer::configure$args': 0,
-    'explorer::host$args': 0,
-    'explorer::tasks$args': 0,
-    'explorer::task$args': 0,
-    'explorer::world$args': 0,
     'explorer::TaskUnderDeployment': 0,
+    'explorer::world$args': 0,
+    'explorer::world_users$args': 0,
+    'explorer::http$args': 0,
+    'explorer::RouteBrief': 0,
+    'explorer::error_counts$args': 0,
+    'explorer::log_levels$args': 0,
+    'explorer::host_summary$args': 0,
+    'explorer::findings$args': 0,
+    'explorer::task_by_deployment$args': 0,
+    'explorer::errors$args': 0,
+    'explorer::configure$args': 0,
     'explorer::regressions$args': 0,
+    'explorer::user$args': 0,
+    'explorer::task$args': 0,
+    'explorer::top_errors$args': 0,
+    'explorer::folder$args': 0,
+    'explorer::route$args': 0,
+    'explorer::HttpTraffic': 0,
+    'explorer::deployments$args': 0,
+    'explorer::my_folders$args': 0,
+    'explorer::routes$args': 0,
     'explorer::Folder': 0,
+    'explorer::deployment_changes$args': 0,
+    'explorer::my_folder$args': 0,
+    'explorer::HttpBrief': 0,
+    'explorer::users$args': 0,
+    'explorer::status$args': 0,
+    'explorer::Monitor': 0,
+    'explorer::PermissionInfo': 0,
     'explorer::Activity': 0,
-    'explorer_index::Config': 0,
-    'explorer_index::Finding': 0,
-    'explorer_index::WorldSeries': 0,
-    'explorer_index::Regression': 0,
-    'explorer_index::TaskSummary': 0,
-    'explorer_index::CountPoint': 0,
-    'explorer_index::ErrorSample': 0,
-    'explorer_index::HttpCounts': 0,
-    'explorer_index::LogCounts': 0,
-    'explorer_index::LogPoint': 0,
-    'explorer_index::UserPoint': 0,
-    'explorer_index::UserCounts': 0,
-    'explorer_index::TaskStats': 0,
-    'explorer_index::Severity': 0,
-    'explorer_index::HttpPoint': 0,
-    'explorer_index::ErrorGroup': 0,
-    'explorer_index::ClassSample': 0,
-    'explorer_index::HostPoint': 0,
-    'explorer_index::Verdict': 0,
-    'explorer_index::TaskSeries': 0,
-    'explorer_index::FindingKind': 0,
-    'explorer_index::Cursor': 0,
-    'explorer_index::TaskBucket': 0,
-    'explorer_index::StreamStatus': 0,
-    'explorer_index::WorldPoint': 0,
-    'explorer_index::Point': 0,
-    'explorer_index::Ingest': 0,
-    'explorer_index::TaskDeploymentView': 0,
-    'explorer_index::RunMinute': 0,
-    'explorer_index::WorldSummary': 0,
-    'explorer_index::Status': 0,
-    'explorer_index::DeploymentView': 0,
-    'explorer_index::HttpStats': 0,
-    'explorer_index::RecentRuns': 0,
-    'explorer_index::HostSample': 0,
-    'explorer_index::Sketch': 0,
-    'explorer_index::RouteSummary': 0,
-    'explorer_index::Windows': 0,
-    'explorer_index::RouteSeries': 0,
-    'explorer_index::ErrorView': 0,
-    'explorer_index::HostAcc': 0,
-    'explorer_index::UserSummary': 0,
+    'explorer::rebuild$args': 0,
+    'explorer::busiest_tasks$args': 0,
+    'explorer::my_activity$args': 0,
+    'explorer::totals$args': 0,
+    'explorer::recent_runs$args': 0,
+    'explorer::DeploymentChanges': 0,
+    'explorer::my_permissions$args': 0,
+    'explorer::http_traffic$args': 0,
+    'explorer::host$args': 0,
+    'explorer::TaskBrief': 0,
+    'explorer::tasks$args': 0,
+    'explorer::worlds$args': 0,
+    'explorer::task_deployments$args': 0,
     'explorer_index::WorldCounts': 0,
-    'explorer_index::WorldUser': 0,
-    'explorer_index::UserHttp': 0,
-    'explorer_index::Deployment': 0,
+    'explorer_index::RouteSeries': 0,
     'explorer_index::HostClassPoint': 0,
     'explorer_index::TaskPoint': 0,
-    'http::HttpResponse': 0,
-    'http::HttpReader<caclrLoader::CaclrResponseCities>': 0,
-    'http::WebSocketMessage': 0,
-    'http::WebSocket': 0,
-    'http::Http<osmLoader::OsmOverpassResponse>': 0,
-    'http::Http<caclrLoader::CaclrResponseStreets>': 0,
-    'http::FileBody': 0,
-    'http::HttpResponse<caclrLoader::CaclrResponseStreets>': 0,
+    'explorer_index::LogCounts': 0,
+    'explorer_index::UserHttp': 0,
+    'explorer_index::HostPoint': 0,
+    'explorer_index::LogPoint': 0,
+    'explorer_index::Config': 0,
+    'explorer_index::Regression': 0,
+    'explorer_index::UserSummary': 0,
+    'explorer_index::ErrorGroup': 0,
+    'explorer_index::CountPoint': 0,
+    'explorer_index::HostSample': 0,
+    'explorer_index::RunMinute': 0,
+    'explorer_index::Deployment': 0,
+    'explorer_index::WorldPoint': 0,
+    'explorer_index::HttpCounts': 0,
+    'explorer_index::RecentRuns': 0,
+    'explorer_index::TaskStats': 0,
+    'explorer_index::HttpStats': 0,
+    'explorer_index::DeploymentView': 0,
+    'explorer_index::TaskDeploymentView': 0,
+    'explorer_index::Cursor': 0,
+    'explorer_index::WorldSummary': 0,
+    'explorer_index::Ingest': 0,
+    'explorer_index::Point': 0,
+    'explorer_index::UserPoint': 0,
+    'explorer_index::Windows': 0,
+    'explorer_index::ErrorSample': 0,
+    'explorer_index::HostAcc': 0,
+    'explorer_index::TaskSeries': 0,
+    'explorer_index::ClassSample': 0,
+    'explorer_index::ErrorView': 0,
+    'explorer_index::StreamStatus': 0,
+    'explorer_index::Severity': 0,
+    'explorer_index::Sketch': 0,
+    'explorer_index::WorldUser': 0,
+    'explorer_index::Status': 0,
+    'explorer_index::UserCounts': 0,
+    'explorer_index::Finding': 0,
+    'explorer_index::Verdict': 0,
+    'explorer_index::FindingKind': 0,
+    'explorer_index::HttpPoint': 0,
+    'explorer_index::WorldSeries': 0,
+    'explorer_index::TaskBucket': 0,
+    'explorer_index::TaskSummary': 0,
+    'explorer_index::RouteSummary': 0,
+    'http::HttpReader<osmLoader::OsmOverpassResponse>': 0,
     'http::HttpResponse<caclrLoader::CaclrResponseCities>': 0,
-    'http::HttpMethod': 0,
-    'http::HttpResponse<caclrLoader::CaclrResponseCantons>': 0,
-    'http::HttpResponse<caclr::CaclrTokenResponse>': 0,
-    'http::Http': 0,
-    'http::HttpResponse<caclrLoader::CaclrResponseBuildings>': 0,
-    'http::HttpResponse<caclrLoader::CaclrResponseMunicipalities>': 0,
-    'http::HttpResponse<core::Array<bdaLoader::BdaAddressLine>>': 0,
-    'http::Http<caclrLoader::CaclrResponseCities>': 0,
-    'http::Http<caclrLoader::CaclrResponseCantons>': 0,
-    'http::FileSink': 0,
-    'http::HttpReader<caclrLoader::CaclrResponseStreets>': 0,
-    'http::HttpResponse<osmLoader::OsmOverpassResponse>': 0,
-    'http::Http<core::Array<bdaLoader::BdaAddressLine>>': 0,
+    'http::WebSocketMessage': 0,
     'http::Http<caclr::CaclrTokenResponse>': 0,
     'http::HttpReader<caclr::CaclrTokenResponse>': 0,
-    'http::Http<caclrLoader::CaclrResponseBuildings>': 0,
-    'http::HttpReader<caclrLoader::CaclrResponseMunicipalities>': 0,
-    'http::Http<caclrLoader::CaclrResponseMunicipalities>': 0,
-    'http::HttpReader<osmLoader::OsmOverpassResponse>': 0,
-    'http::HttpReader': 0,
-    'http::HttpReader<caclrLoader::CaclrResponseBuildings>': 0,
-    'http::HttpRequest': 0,
-    'http::HttpReader<core::Array<bdaLoader::BdaAddressLine>>': 0,
+    'http::HttpResponse<core::Array<bdaLoader::BdaAddressLine>>': 0,
+    'http::Http<caclrLoader::CaclrResponseCantons>': 0,
     'http::WebSocketRequest': 0,
+    'http::HttpResponse<osmLoader::OsmOverpassResponse>': 0,
+    'http::HttpReader<caclrLoader::CaclrResponseMunicipalities>': 0,
+    'http::HttpMethod': 0,
+    'http::WebSocket': 0,
+    'http::Http<caclrLoader::CaclrResponseMunicipalities>': 0,
+    'http::Http': 0,
+    'http::HttpResponse': 0,
+    'http::HttpResponse<caclrLoader::CaclrResponseBuildings>': 0,
+    'http::HttpReader': 0,
+    'http::Http<caclrLoader::CaclrResponseCities>': 0,
+    'http::Http<osmLoader::OsmOverpassResponse>': 0,
+    'http::HttpResponse<caclr::CaclrTokenResponse>': 0,
     'http::HttpReader<caclrLoader::CaclrResponseCantons>': 0,
+    'http::HttpReader<caclrLoader::CaclrResponseStreets>': 0,
+    'http::FileBody': 0,
+    'http::HttpReader<core::Array<bdaLoader::BdaAddressLine>>': 0,
+    'http::HttpRequest': 0,
+    'http::HttpResponse<caclrLoader::CaclrResponseCantons>': 0,
+    'http::HttpReader<caclrLoader::CaclrResponseCities>': 0,
+    'http::Http<core::Array<bdaLoader::BdaAddressLine>>': 0,
+    'http::HttpReader<caclrLoader::CaclrResponseBuildings>': 0,
+    'http::Http<caclrLoader::CaclrResponseStreets>': 0,
+    'http::Http<caclrLoader::CaclrResponseBuildings>': 0,
+    'http::HttpResponse<caclrLoader::CaclrResponseMunicipalities>': 0,
+    'http::FileSink': 0,
+    'http::HttpResponse<caclrLoader::CaclrResponseStreets>': 0,
     'char_map::CharMap': 0,
     'stop_words::StopWords': 0,
     'regex_accel::RegexAccel': 0,
+    'snippet::SnippetFragment': 0,
     'snippet::WindowResult': 0,
-    'snippet::SnippetExtractor': 0,
-    'snippet::SnippetWords': 0,
-    'snippet::SnippetHit': 0,
     'snippet::SnippetMatcher': 0,
     'snippet::SnippetByteRange': 0,
-    'snippet::SnippetFragment': 0,
+    'snippet::SnippetWords': 0,
+    'snippet::SnippetHit': 0,
+    'snippet::SnippetExtractor': 0,
     'doc_reader::DocReader': 0,
     'regex_utils::RegexMatch': 0,
     'regex_utils::RegexUtils': 0,
@@ -10745,137 +10722,137 @@ declare namespace gc {
     'text_chunker::ChunkInfo': 0,
     'text_chunker::TextChunker': 0,
     'text_tokenizer::TokenInfo': 0,
-    'text_tokenizer::TextTokenizer': 0,
     'text_tokenizer::TermFrequency': 0,
     'text_tokenizer::TokenizerAccel': 0,
+    'text_tokenizer::TextTokenizer': 0,
     'string_utils::StringUtils': 0,
-    'text_parser::TextParser': 0,
     'text_parser::ParsedSection': 0,
+    'text_parser::TextParser': 0,
     'text_normalizer::TextNormalizer': 0,
-    'boolean_parser::BooleanOperator': 0,
-    'boolean_parser::BooleanQuery': 0,
-    'boolean_parser::ParseResult': 0,
     'boolean_parser::BooleanParser': 0,
-    'span_parser::SpanParser': 0,
+    'boolean_parser::BooleanQuery': 0,
+    'boolean_parser::BooleanOperator': 0,
+    'boolean_parser::ParseResult': 0,
     'span_parser::SpanQuery': 0,
+    'span_parser::SpanParser': 0,
     'document::DocumentStats': 0,
+    'document::Section': 0,
     'document::Document': 0,
     'document::SectionType': 0,
-    'document::Section': 0,
     'document::Sentence': 0,
-    'facet_types::AggregationRequest': 0,
-    'facet_types::HistogramBucket': 0,
-    'facet_types::MetricAggregation': 0,
-    'facet_types::FacetType': 0,
-    'facet_types::TermCount': 0,
-    'facet_types::NumericBucketCount': 0,
-    'facet_types::NumericRangeBucket': 0,
-    'facet_types::HistogramResult': 0,
     'facet_types::MetricResult': 0,
-    'facet_types::AdvancedFacetedResult': 0,
     'facet_types::HistogramAggregation': 0,
-    'facet_types::MetricType': 0,
     'facet_types::AggregationEngine': 0,
+    'facet_types::AdvancedFacetedResult': 0,
+    'facet_types::AggregationRequest': 0,
     'facet_types::FacetRequest': 0,
+    'facet_types::HistogramResult': 0,
+    'facet_types::TermCount': 0,
+    'facet_types::FacetType': 0,
+    'facet_types::HistogramBucket': 0,
+    'facet_types::NumericRangeBucket': 0,
+    'facet_types::NumericBucketCount': 0,
+    'facet_types::MetricType': 0,
+    'facet_types::MetricAggregation': 0,
     'facet_types::AggregatedSearchResult': 0,
-    'text_index_internal::TextIndexInternal': 0,
     'text_index_internal::TypoBest': 0,
     'text_index_internal::SortKeyRow': 0,
-    'text_index::TextIndex': 0,
+    'text_index_internal::TextIndexInternal': 0,
     'text_index::TextIndex<core::String>': 0,
     'text_index::TextIndex<address_index::AddressDoc>': 0,
-    'text_index_types::LMDirichletOptions': 0,
-    'text_index_types::TermFilter': 0,
-    'text_index_types::IndexEntry': 0,
-    'text_index_types::BM25Variant': 0,
-    'text_index_types::FieldConfig': 0,
-    'text_index_types::TextEntry': 0,
-    'text_index_types::MoreLikeThisOptions': 0,
-    'text_index_types::SnippetOptions': 0,
-    'text_index_types::SearchMode': 0,
-    'text_index_types::Snippet': 0,
-    'text_index_types::ProximityOptions': 0,
-    'text_index_types::PhoneticPostings': 0,
-    'text_index_types::HighlightOptions': 0,
-    'text_index_types::TokenizationOptions': 0,
-    'text_index_types::TermScorePair': 0,
-    'text_index_types::Normalization': 0,
-    'text_index_types::ChunkStrategy': 0,
-    'text_index_types::FieldModifier': 0,
-    'text_index_types::FusionMethod': 0,
-    'text_index_types::PhraseOptions': 0,
-    'text_index_types::StopWordMode': 0,
+    'text_index::TextIndex': 0,
     'text_index_types::ShortCircuitOptions': 0,
-    'text_index_types::TextIndexConfig': 0,
-    'text_index_types::SortClause': 0,
-    'text_index_types::FuzzyOptions': 0,
-    'text_index_types::TypoOptions': 0,
-    'text_index_types::EdgeNgramOptions': 0,
-    'text_index_types::FusionOptions': 0,
-    'text_index_types::TermBoost': 0,
-    'text_index_types::TextSearchLanguage': 0,
-    'text_index_types::RangeFilter': 0,
-    'text_index_types::DFROptions': 0,
-    'text_index_types::TrieNode': 0,
-    'text_index_types::TermExplanation': 0,
-    'text_index_types::TrigramPostings': 0,
-    'text_index_types::TextIndexStats': 0,
-    'text_index_types::BoostMode': 0,
-    'text_index_types::NormOptions': 0,
-    'text_index_types::ChunkingOptions': 0,
-    'text_index_types::CurationRule': 0,
-    'text_index_types::Term': 0,
-    'text_index_types::DiversifyOptions': 0,
-    'text_index_types::PercolateMode': 0,
-    'text_index_types::SearchOptions': 0,
     'text_index_types::SearchCursor': 0,
-    'text_index_types::StopWordOptions': 0,
-    'text_index_types::IndexChunk': 0,
-    'text_index_types::FuzzyMode': 0,
-    'text_index_types::SpanOperator': 0,
-    'text_index_types::RRFOptions': 0,
-    'text_index_types::ScoreExplanation': 0,
+    'text_index_types::Snippet': 0,
+    'text_index_types::PhoneticPostings': 0,
+    'text_index_types::PhraseOptions': 0,
+    'text_index_types::TextIndexStats': 0,
+    'text_index_types::IndexEntry': 0,
+    'text_index_types::Normalization': 0,
+    'text_index_types::MoreLikeThisOptions': 0,
     'text_index_types::NormalizedTerm': 0,
-    'text_index_types::ScoreMode': 0,
+    'text_index_types::DiversifyOptions': 0,
+    'text_index_types::FuzzyMode': 0,
+    'text_index_types::FieldConfig': 0,
+    'text_index_types::PercolateMode': 0,
+    'text_index_types::RangeFilter': 0,
+    'text_index_types::BM25Variant': 0,
+    'text_index_types::TermFilter': 0,
+    'text_index_types::StopWordMode': 0,
+    'text_index_types::SnippetOptions': 0,
+    'text_index_types::BoostMode': 0,
+    'text_index_types::IndexChunk': 0,
+    'text_index_types::ChunkStrategy': 0,
     'text_index_types::FieldRef': 0,
-    'text_index_types::BM25Options': 0,
+    'text_index_types::TokenizationOptions': 0,
+    'text_index_types::TermExplanation': 0,
+    'text_index_types::TypoOptions': 0,
+    'text_index_types::Term': 0,
+    'text_index_types::ChunkingOptions': 0,
+    'text_index_types::ProximityOptions': 0,
+    'text_index_types::StopWordOptions': 0,
+    'text_index_types::EdgeNgramOptions': 0,
+    'text_index_types::HighlightOptions': 0,
+    'text_index_types::DFROptions': 0,
+    'text_index_types::CurationRule': 0,
+    'text_index_types::ScoreMode': 0,
+    'text_index_types::FuzzyOptions': 0,
+    'text_index_types::TrigramPostings': 0,
+    'text_index_types::FieldModifier': 0,
+    'text_index_types::SortClause': 0,
+    'text_index_types::TextEntry': 0,
+    'text_index_types::TermBoost': 0,
+    'text_index_types::ScoreExplanation': 0,
+    'text_index_types::TextSearchLanguage': 0,
+    'text_index_types::RRFOptions': 0,
+    'text_index_types::FusionMethod': 0,
     'text_index_types::TextResult': 0,
-    'function_score::DecayType': 0,
+    'text_index_types::BM25Options': 0,
+    'text_index_types::LMDirichletOptions': 0,
+    'text_index_types::SpanOperator': 0,
+    'text_index_types::TrieNode': 0,
+    'text_index_types::TermScorePair': 0,
+    'text_index_types::NormOptions': 0,
+    'text_index_types::SearchMode': 0,
+    'text_index_types::TextIndexConfig': 0,
+    'text_index_types::SearchOptions': 0,
+    'text_index_types::FusionOptions': 0,
+    'function_score::FunctionScoreEngine': 0,
     'function_score::FieldValueFactor': 0,
     'function_score::DecayFunction': 0,
-    'function_score::FunctionScoreAccel': 0,
-    'function_score::FunctionScoreEngine': 0,
+    'function_score::DecayType': 0,
     'function_score::FunctionScoreConfig': 0,
+    'function_score::FunctionScoreAccel': 0,
     'search_accel::SearchAccel': 0,
     'lm_dirichlet_engine::LMDirichletAccel': 0,
-    'lm_dirichlet_engine::LMDAccum': 0,
     'lm_dirichlet_engine::LMDirichletEngine': 0,
+    'lm_dirichlet_engine::LMDAccum': 0,
     'mmr::MMR': 0,
     'ranking_rules::RankingRule': 0,
     'ranking_rules::RankingCandidate': 0,
     'ranking_rules::RankingRulesEngine': 0,
-    'fusion::FusionInput': 0,
     'fusion::FederatedSearch': 0,
     'fusion::Fusion': 0,
     'fusion::FusionAccum': 0,
-    'dfr_engine::DFRAfterEffect': 0,
+    'fusion::FusionInput': 0,
     'dfr_engine::DFRBasicModel': 0,
-    'dfr_engine::DFRAccum': 0,
-    'dfr_engine::DFRScorer': 0,
-    'dfr_engine::DFRNormalization': 0,
     'dfr_engine::DFREngine': 0,
+    'dfr_engine::DFRScorer': 0,
+    'dfr_engine::DFRAfterEffect': 0,
+    'dfr_engine::DFRAccum': 0,
+    'dfr_engine::DFRNormalization': 0,
+    'percolate_engine::PercolateIndex': 0,
     'percolate_engine::PercolateEngine': 0,
     'percolate_engine::PercolateHit': 0,
-    'percolate_engine::PercolateIndex': 0,
     'percolate_engine::PercolatedQuery': 0,
     'proximity_engine::ProximityEngine': 0,
-    'boolean_engine::BooleanEvalResult': 0,
-    'boolean_engine::BooleanEngine': 0,
-    'boolean_engine::BooleanAccel': 0,
     'boolean_engine::BooleanProgram': 0,
+    'boolean_engine::BooleanEngine': 0,
     'boolean_engine::BooleanAnalysis': 0,
-    'span_engine::SpanEngine': 0,
+    'boolean_engine::BooleanEvalResult': 0,
+    'boolean_engine::BooleanAccel': 0,
     'span_engine::SpanAccel': 0,
+    'span_engine::SpanEngine': 0,
     'bm25_engine::BM25Engine': 0,
     'bm25_engine::BM25Result': 0,
     'prefix_engine::PrefixEngine': 0,
@@ -10883,42 +10860,38 @@ declare namespace gc {
     'phonetic_engine::PhoneticCodec': 0,
     'quorum_engine::QuorumEngine': 0,
     'quorum_engine::QuorumAccum': 0,
-    'fuzzy_engine::TrigramCandidate': 0,
     'fuzzy_engine::FuzzyScoreResult': 0,
     'fuzzy_engine::FuzzyEngine': 0,
+    'fuzzy_engine::TrigramCandidate': 0,
     'curation_engine::CurationHelper': 0,
+    'phrase_engine::PhraseEngine': 0,
     'phrase_engine::PhraseCandidate': 0,
     'phrase_engine::PhraseAccel': 0,
-    'phrase_engine::PhraseEngine': 0,
-    'suggest_engine::DidYouMeanResult': 0,
+    'suggest_engine::Suggestion': 0,
     'suggest_engine::SuggestEngine': 0,
     'suggest_engine::DidYouMeanBest': 0,
-    'suggest_engine::Suggestion': 0,
+    'suggest_engine::DidYouMeanResult': 0,
     'wildcard_engine::WildcardEngine': 0,
+    'postal::PostalParsedAddress': 0,
+    'postal::PostalOptions': 0,
+    'postal::PostalExpandOptions': 0,
     'postal::PostalAddress': 0,
     'postal::PostalComponent': 0,
-    'postal::PostalParsedAddress': 0,
-    'postal::PostalExpandOptions': 0,
-    'postal::PostalOptions': 0,
-    'address_index::AddressSearchHit': 0,
     'address_index::AddressMatchLevel': 0,
-    'address_index::AddressComponents': 0,
+    'address_index::AddressSearchHit': 0,
     'address_index::AddressIndex<core::String>': 0,
     'address_index::AddressIndex': 0,
+    'address_index::AddressComponents': 0,
     'address_index::AddressDoc': 0,
   }
 
   interface $FieldsMap {
-    'core::Table$applyMappings$args::table': 0,
-    'core::Table$applyMappings$args::mappings': 0,
+    'core::nodeList$info$args::nodes': 0,
     'core::Error::message': 0,
     'core::Error::stack': 0,
-    'core::nodeIndex$search_closest$args::i': 0,
-    'core::nodeIndex$search_closest$args::key': 0,
-    'core::nodeIndex$search_closest$args::max': 0,
-    'core::nodeGeo$search$args::center': 0,
-    'core::nodeGeo$search$args::max': 0,
-    'core::node$resolve_all$args::n': 0,
+    'core::nodeIndex$info$args::nodes': 0,
+    'core::nodeGeo$info$args::nodes': 0,
+    'core::nodeTime$info$args::nodes': 0,
     'core::VectorIndex::values': 0,
     'core::VectorIndex::count': 0,
     'core::VectorIndex::max_level': 0,
@@ -10930,30 +10903,47 @@ declare namespace gc {
     'core::nodeIndexBucket::next': 0,
     'core::TableColumnMapping::column': 0,
     'core::TableColumnMapping::extractors': 0,
-    'core::nodeGeo<core::node<osm::OsmPartialAddress>>$search$args::center': 0,
-    'core::nodeGeo<core::node<osm::OsmPartialAddress>>$search$args::max': 0,
-    'core::nodeGeo$info$args::nodes': 0,
+    'core::nodeGeo<core::node<osm::OsmAddress>>$search$args::center': 0,
+    'core::nodeGeo<core::node<osm::OsmAddress>>$search$args::max': 0,
+    'core::nodeGeo$sample$args::refs': 0,
+    'core::nodeGeo$sample$args::from': 0,
+    'core::nodeGeo$sample$args::to': 0,
+    'core::nodeGeo$sample$args::maxRows': 0,
+    'core::nodeGeo$sample$args::mode': 0,
     'core::SearchResult::key': 0,
     'core::SearchResult::value': 0,
     'core::SearchResult::distance': 0,
-    'core::nodeTime$info$args::nodes': 0,
+    'core::nodeTime$sample$args::refs': 0,
+    'core::nodeTime$sample$args::from': 0,
+    'core::nodeTime$sample$args::to': 0,
+    'core::nodeTime$sample$args::maxRows': 0,
+    'core::nodeTime$sample$args::mode': 0,
+    'core::nodeTime$sample$args::maxDephasing': 0,
+    'core::nodeTime$sample$args::tz': 0,
     'core::GeoPoly::points': 0,
     'core::Tuple::x': 0,
     'core::Tuple::y': 0,
     'core::GeoBox::sw': 0,
     'core::GeoBox::ne': 0,
-    'core::nodeGeo<core::node<bda::BdaAddress>>$search$args::center': 0,
-    'core::nodeGeo<core::node<bda::BdaAddress>>$search$args::max': 0,
-    'core::Chars::codepoints': 0,
-    'core::nodeTimeCursor::n': 0,
     'core::nodeGeo<core::node<golden::GoldenAddress>>$search$args::center': 0,
     'core::nodeGeo<core::node<golden::GoldenAddress>>$search$args::max': 0,
-    'core::nodeList$info$args::nodes': 0,
+    'core::Chars::codepoints': 0,
+    'core::nodeGeo$search$args::center': 0,
+    'core::nodeGeo$search$args::max': 0,
+    'core::nodeTimeCursor::n': 0,
+    'core::nodeGeo<core::node<osm::OsmPartialAddress>>$search$args::center': 0,
+    'core::nodeGeo<core::node<osm::OsmPartialAddress>>$search$args::max': 0,
+    'core::nodeList$sample$args::refs': 0,
+    'core::nodeList$sample$args::from': 0,
+    'core::nodeList$sample$args::to': 0,
+    'core::nodeList$sample$args::maxRows': 0,
+    'core::nodeList$sample$args::mode': 0,
+    'core::nodeList$sample$args::maxDephasing': 0,
     'core::VectorVertex::vector': 0,
     'core::VectorVertex::level_sizes': 0,
     'core::VectorVertex::neighbour_nodes': 0,
-    'core::nodeGeo<core::node<osm::OsmAddress>>$search$args::center': 0,
-    'core::nodeGeo<core::node<osm::OsmAddress>>$search$args::max': 0,
+    'core::nodeGeo<core::node<bda::BdaAddress>>$search$args::center': 0,
+    'core::nodeGeo<core::node<bda::BdaAddress>>$search$args::max': 0,
     'core::ErrorFrame::module': 0,
     'core::ErrorFrame::function': 0,
     'core::ErrorFrame::line': 0,
@@ -10965,31 +10955,18 @@ declare namespace gc {
     'core::Date::minute': 0,
     'core::Date::second': 0,
     'core::Date::microsecond': 0,
+    'core::node$resolve_all$args::n': 0,
+    'core::GeoCircle::center': 0,
+    'core::GeoCircle::radius': 0,
+    'core::Table$applyMappings$args::table': 0,
+    'core::Table$applyMappings$args::mappings': 0,
     'core::nodeIndex$sample$args::refs': 0,
     'core::nodeIndex$sample$args::from': 0,
     'core::nodeIndex$sample$args::maxRows': 0,
     'core::nodeIndex$sample$args::mode': 0,
-    'core::GeoCircle::center': 0,
-    'core::GeoCircle::radius': 0,
-    'core::nodeTime$sample$args::refs': 0,
-    'core::nodeTime$sample$args::from': 0,
-    'core::nodeTime$sample$args::to': 0,
-    'core::nodeTime$sample$args::maxRows': 0,
-    'core::nodeTime$sample$args::mode': 0,
-    'core::nodeTime$sample$args::maxDephasing': 0,
-    'core::nodeTime$sample$args::tz': 0,
-    'core::nodeGeo$sample$args::refs': 0,
-    'core::nodeGeo$sample$args::from': 0,
-    'core::nodeGeo$sample$args::to': 0,
-    'core::nodeGeo$sample$args::maxRows': 0,
-    'core::nodeGeo$sample$args::mode': 0,
-    'core::nodeIndex$info$args::nodes': 0,
-    'core::nodeList$sample$args::refs': 0,
-    'core::nodeList$sample$args::from': 0,
-    'core::nodeList$sample$args::to': 0,
-    'core::nodeList$sample$args::maxRows': 0,
-    'core::nodeList$sample$args::mode': 0,
-    'core::nodeList$sample$args::maxDephasing': 0,
+    'core::nodeIndex$search_closest$args::i': 0,
+    'core::nodeIndex$search_closest$args::key': 0,
+    'core::nodeIndex$search_closest$args::max': 0,
     'core::NodeInfo::size': 0,
     'core::NodeInfo::from': 0,
     'core::NodeInfo::to': 0,
@@ -11023,7 +11000,8 @@ declare namespace gc {
     'runtime::HostMetric::medium': 0,
     'runtime::HostMetric::large': 0,
     'runtime::HostMetric::zones': 0,
-    'runtime::mcp_tools_list$args::params': 0,
+    'runtime::mcp_tasks_cancel$args::params': 0,
+    'runtime::mcp_initialize$args::params': 0,
     'runtime::StoreTypeStats::type': 0,
     'runtime::StoreTypeStats::count': 0,
     'runtime::StoreTypeStats::bytes': 0,
@@ -11034,8 +11012,8 @@ declare namespace gc {
     'runtime::McpResource::description': 0,
     'runtime::McpResource::mimeType': 0,
     'runtime::McpResource::size': 0,
-    'runtime::Identity$set_grants$args::name': 0,
-    'runtime::Identity$set_grants$args::grants': 0,
+    'runtime::Identity$set_password$args::name': 0,
+    'runtime::Identity$set_password$args::pass': 0,
     'runtime::Job::function': 0,
     'runtime::Job::arguments': 0,
     'runtime::Job::task_class': 0,
@@ -11060,17 +11038,11 @@ declare namespace gc {
     'runtime::SchemaObject::enum': 0,
     'runtime::SchemaObject::additionalProperties': 0,
     'runtime::McpToolExecution::taskSupport': 0,
-    'runtime::Identity$set_world$args::name': 0,
-    'runtime::Identity$set_world$args::world': 0,
-    'runtime::Identity$grant$args::name': 0,
-    'runtime::Identity$grant$args::target': 0,
-    'runtime::Identity$grant$args::grant': 0,
-    'runtime::World$create$args::name': 0,
-    'runtime::World$create$args::mode': 0,
-    'runtime::World$create$args::base': 0,
-    'runtime::Scheduler$add$args::function': 0,
-    'runtime::Scheduler$add$args::periodicity': 0,
-    'runtime::Scheduler$add$args::options': 0,
+    'runtime::Identity$revoke$args::name': 0,
+    'runtime::Identity$revoke$args::target': 0,
+    'runtime::Identity$revoke$args::grant': 0,
+    'runtime::Identity$remove$args::name': 0,
+    'runtime::Debug$resume$args::id': 0,
     'runtime::McpTasksListResult::_meta': 0,
     'runtime::McpTasksListResult::tasks': 0,
     'runtime::McpTasksListResult::nextCursor': 0,
@@ -11110,6 +11082,7 @@ declare namespace gc {
     'runtime::OperationObject::responses': 0,
     'runtime::Permission::name': 0,
     'runtime::Permission::description': 0,
+    'runtime::Identity$get_by_name$args::name': 0,
     'runtime::Frame::module': 0,
     'runtime::Frame::type': 0,
     'runtime::Frame::function': 0,
@@ -11135,15 +11108,14 @@ declare namespace gc {
     'runtime::HttpMetric::aborted': 0,
     'runtime::McpToolsListResult::_meta': 0,
     'runtime::McpToolsListResult::tools': 0,
-    'runtime::Scheduler$activate$args::function': 0,
+    'runtime::Scheduler$find$args::function': 0,
     'runtime::MonthlyPeriodicity::days': 0,
     'runtime::MonthlyPeriodicity::daily': 0,
-    'runtime::Identity$set_worlds$args::name': 0,
-    'runtime::Identity$set_worlds$args::worlds': 0,
-    'runtime::mcp_tasks_get$args::params': 0,
-    'runtime::Identity$create_with_password$args::name': 0,
-    'runtime::Identity$create_with_password$args::role': 0,
-    'runtime::Identity$create_with_password$args::password': 0,
+    'runtime::Identity$set_world$args::name': 0,
+    'runtime::Identity$set_world$args::world': 0,
+    'runtime::mcp_resources_list$args::params': 0,
+    'runtime::Identity$create$args::name': 0,
+    'runtime::Identity$create$args::role': 0,
     'runtime::StoreWorldStats::name': 0,
     'runtime::StoreWorldStats::mode': 0,
     'runtime::StoreWorldStats::entries': 0,
@@ -11159,8 +11131,8 @@ declare namespace gc {
     'runtime::HeaderObject::description': 0,
     'runtime::HeaderObject::required': 0,
     'runtime::FixedPeriodicity::every': 0,
-    'runtime::mcp_tools_call$args::params': 0,
-    'runtime::mcp_tasks_result$args::params': 0,
+    'runtime::mcp_tools_list$args::params': 0,
+    'runtime::mcp_tasks_get$args::params': 0,
     'runtime::McpServerPromptsCapabilities::listChanged': 0,
     'runtime::DailyPeriodicity::hour': 0,
     'runtime::DailyPeriodicity::minute': 0,
@@ -11180,8 +11152,10 @@ declare namespace gc {
     'runtime::McpInitializeParams::clientInfo': 0,
     'runtime::McpServerResourcesCapabilities::subscribe': 0,
     'runtime::McpServerResourcesCapabilities::listChanged': 0,
-    'runtime::World$remove$args::name': 0,
-    'runtime::Task$tasks$args::ids': 0,
+    'runtime::World$create$args::name': 0,
+    'runtime::World$create$args::mode': 0,
+    'runtime::World$create$args::base': 0,
+    'runtime::Task$live$args::ids': 0,
     'runtime::McpClientCapabilities::experimental': 0,
     'runtime::McpClientCapabilities::roots': 0,
     'runtime::McpClientCapabilities::sampling': 0,
@@ -11207,9 +11181,9 @@ declare namespace gc {
     'runtime::HostMetricClass::timeouts': 0,
     'runtime::HostMetricClass::memory': 0,
     'runtime::HostMetricClass::cache_budget': 0,
-    'runtime::Scheduler$deactivate$args::function': 0,
-    'runtime::Identity$set_role$args::name': 0,
-    'runtime::Identity$set_role$args::role': 0,
+    'runtime::Scheduler$activate$args::function': 0,
+    'runtime::Identity$set_grants$args::name': 0,
+    'runtime::Identity$set_grants$args::grants': 0,
     'runtime::ChildProcess::pid': 0,
     'runtime::McpServerCapabilities::experimental': 0,
     'runtime::McpServerCapabilities::logging': 0,
@@ -11256,13 +11230,13 @@ declare namespace gc {
     'runtime::ChildProcessResult::code': 0,
     'runtime::ChildProcessResult::stdout': 0,
     'runtime::ChildProcessResult::stderr': 0,
-    'runtime::Debug$get$args::id': 0,
-    'runtime::Task$is_running$args::task_id': 0,
+    'runtime::Task$tasks$args::ids': 0,
+    'runtime::Task$cancel$args::task_id': 0,
     'runtime::McpTasksCancelParams::_meta': 0,
     'runtime::McpTasksCancelParams::taskId': 0,
     'runtime::WeeklyPeriodicity::days': 0,
     'runtime::WeeklyPeriodicity::daily': 0,
-    'runtime::Identity$get_by_id$args::id': 0,
+    'runtime::World$reset$args::name': 0,
     'runtime::OpenApiV3::openapi': 0,
     'runtime::OpenApiV3::info': 0,
     'runtime::OpenApiV3::paths': 0,
@@ -11279,7 +11253,6 @@ declare namespace gc {
     'runtime::RuntimeInfo::medium': 0,
     'runtime::RuntimeInfo::large': 0,
     'runtime::RuntimeInfo::disk_data_bytes': 0,
-    'runtime::Task$cancel$args::task_id': 0,
     'runtime::McpToolsCallResult::_meta': 0,
     'runtime::McpToolsCallResult::content': 0,
     'runtime::McpToolsCallResult::structuredContent': 0,
@@ -11296,11 +11269,11 @@ declare namespace gc {
     'runtime::RuntimeInfoClass::cache_ratio': 0,
     'runtime::Variable::name': 0,
     'runtime::Variable::value': 0,
-    'runtime::Identity$remove$args::name': 0,
+    'runtime::Identity$set_role$args::name': 0,
+    'runtime::Identity$set_role$args::role': 0,
     'runtime::McpTaskCreateParams::ttl': 0,
     'runtime::McpTasksResultParams::_meta': 0,
     'runtime::McpTasksResultParams::taskId': 0,
-    'runtime::Scheduler$find$args::function': 0,
     'runtime::LicenseObject::name': 0,
     'runtime::LicenseObject::identifier': 0,
     'runtime::LicenseObject::url': 0,
@@ -11314,9 +11287,13 @@ declare namespace gc {
     'runtime::License::type': 0,
     'runtime::RequestBodyObject::content': 0,
     'runtime::RequestBodyObject::required': 0,
-    'runtime::Identity$login$args::login': 0,
-    'runtime::Identity$login$args::password': 0,
-    'runtime::mcp_initialize$args::params': 0,
+    'runtime::Scheduler$add$args::function': 0,
+    'runtime::Scheduler$add$args::periodicity': 0,
+    'runtime::Scheduler$add$args::options': 0,
+    'runtime::Identity$set_worlds$args::name': 0,
+    'runtime::Identity$set_worlds$args::worlds': 0,
+    'runtime::Identity$token$args::id': 0,
+    'runtime::Identity$token$args::ttl': 0,
     'runtime::McpPrompt::name': 0,
     'runtime::McpPrompt::title': 0,
     'runtime::McpPrompt::description': 0,
@@ -11341,6 +11318,8 @@ declare namespace gc {
     'runtime::WorldDiff::world': 0,
     'runtime::McpTasksGetParams::_meta': 0,
     'runtime::McpTasksGetParams::taskId': 0,
+    'runtime::Identity$login$args::login': 0,
+    'runtime::Identity$login$args::password': 0,
     'runtime::McpClientTasksCapabilities::list': 0,
     'runtime::McpClientTasksCapabilities::cancel': 0,
     'runtime::McpClientTasksCapabilities::requests': 0,
@@ -11354,9 +11333,10 @@ declare namespace gc {
     'runtime::McpTask::pollInterval': 0,
     'runtime::PathItemObject::description': 0,
     'runtime::PathItemObject::post': 0,
-    'runtime::mcp_tasks_list$args::params': 0,
+    'runtime::mcp_tasks_result$args::params': 0,
     'runtime::NodeReader::type': 0,
     'runtime::NodeReader::last': 0,
+    'runtime::Scheduler$deactivate$args::function': 0,
     'runtime::DateTuple::day': 0,
     'runtime::DateTuple::month': 0,
     'runtime::McpResourcesListParams::_meta': 0,
@@ -11389,8 +11369,8 @@ declare namespace gc {
     'runtime::McpResourceContent::description': 0,
     'runtime::McpResourceContent::mimeType': 0,
     'runtime::McpResourceContent::size': 0,
-    'runtime::mcp_prompts_list$args::params': 0,
-    'runtime::Identity$get_by_name$args::name': 0,
+    'runtime::mcp_tools_call$args::params': 0,
+    'runtime::Identity$get_by_id$args::id': 0,
     'runtime::Debug::id': 0,
     'runtime::Debug::frames': 0,
     'runtime::Debug::root': 0,
@@ -11399,13 +11379,13 @@ declare namespace gc {
     'runtime::McpInitializeResult::capabilities': 0,
     'runtime::McpInitializeResult::serverInfo': 0,
     'runtime::McpInitializeResult::instructions': 0,
-    'runtime::mcp_resources_list$args::params': 0,
+    'runtime::mcp_prompts_list$args::params': 0,
     'runtime::Role::name': 0,
     'runtime::Role::permissions': 0,
     'runtime::ComponentsObject::schemas': 0,
-    'runtime::Identity$revoke$args::name': 0,
-    'runtime::Identity$revoke$args::target': 0,
-    'runtime::Identity$revoke$args::grant': 0,
+    'runtime::Identity$grant$args::name': 0,
+    'runtime::Identity$grant$args::target': 0,
+    'runtime::Identity$grant$args::grant': 0,
     'runtime::InfoObject::title': 0,
     'runtime::InfoObject::version': 0,
     'runtime::InfoObject::summary': 0,
@@ -11418,12 +11398,12 @@ declare namespace gc {
     'runtime::McpImageContent::annotations': 0,
     'runtime::McpImageContent::data': 0,
     'runtime::McpImageContent::mimeType': 0,
-    'runtime::Identity$create$args::name': 0,
-    'runtime::Identity$create$args::role': 0,
+    'runtime::Task$history$args::offset': 0,
+    'runtime::Task$history$args::max': 0,
     'runtime::ResponseObject::description': 0,
     'runtime::ResponseObject::headers': 0,
     'runtime::ResponseObject::content': 0,
-    'runtime::World$reset$args::name': 0,
+    'runtime::World$remove$args::name': 0,
     'runtime::Log::level': 0,
     'runtime::Log::time': 0,
     'runtime::Log::user_id': 0,
@@ -11441,8 +11421,9 @@ declare namespace gc {
     'runtime::McpToolsCallParams::task': 0,
     'runtime::McpPromptsListParams::_meta': 0,
     'runtime::McpPromptsListParams::cursor': 0,
-    'runtime::Identity$token$args::id': 0,
-    'runtime::Identity$token$args::ttl': 0,
+    'runtime::Identity$create_with_password$args::name': 0,
+    'runtime::Identity$create_with_password$args::role': 0,
+    'runtime::Identity$create_with_password$args::password': 0,
     'runtime::StoreStats::live_blocks': 0,
     'runtime::StoreStats::live_bytes': 0,
     'runtime::StoreStats::file_bytes': 0,
@@ -11452,28 +11433,38 @@ declare namespace gc {
     'runtime::StoreStats::damaged': 0,
     'runtime::StoreStats::unreadable_zones': 0,
     'runtime::StoreStats::worlds': 0,
-    'runtime::Identity$set_password$args::name': 0,
-    'runtime::Identity$set_password$args::pass': 0,
     'runtime::StoreDamagedBlock::key': 0,
     'runtime::StoreDamagedBlock::zone': 0,
     'runtime::StoreDamagedBlock::offset': 0,
-    'runtime::Debug$resume$args::id': 0,
+    'runtime::Debug$get$args::id': 0,
     'runtime::WorldDiffReader::node': 0,
     'runtime::WorldDiffReader::last': 0,
-    'runtime::Task$live$args::ids': 0,
+    'runtime::Task$is_running$args::task_id': 0,
     'runtime::WorldChangesReader::pos': 0,
-    'runtime::Task$history$args::offset': 0,
-    'runtime::Task$history$args::max': 0,
-    'runtime::mcp_tasks_cancel$args::params': 0,
+    'runtime::mcp_tasks_list$args::params': 0,
+    'io::CsvFormat::header_lines': 0,
+    'io::CsvFormat::separator': 0,
+    'io::CsvFormat::string_delimiter': 0,
+    'io::CsvFormat::decimal_separator': 0,
+    'io::CsvFormat::thousands_separator': 0,
+    'io::CsvFormat::trim': 0,
+    'io::CsvFormat::format': 0,
+    'io::CsvFormat::tz': 0,
+    'io::CsvFormat::strict': 0,
+    'io::CsvFormat::null_in_quotes': 0,
+    'io::CsvFormat::nested': 0,
+    'io::CsvFormat::nearest_time': 0,
     'io::CsvSharding::id': 0,
     'io::CsvSharding::column': 0,
     'io::CsvSharding::modulo': 0,
+    'io::StreamOptions::format': 0,
+    'io::StreamOptions::flush_size': 0,
+    'io::StreamOptions::flush_step': 0,
     'io::File::path': 0,
     'io::File::size': 0,
     'io::File::last_modification': 0,
     'io::GcbReader::path': 0,
     'io::GcbReader::pos': 0,
-    'io::Csv$generate$args::stats': 0,
     'io::CsvWriter::path': 0,
     'io::CsvWriter::append': 0,
     'io::CsvWriter::format': 0,
@@ -11526,18 +11517,19 @@ declare namespace gc {
     'io::Email::to': 0,
     'io::Email::cc': 0,
     'io::Email::bcc': 0,
-    'io::Csv$analyze$args::paths': 0,
-    'io::Csv$analyze$args::config': 0,
+    'io::Csv$generate$args::stats': 0,
     'io::TextWriter::path': 0,
     'io::TextWriter::append': 0,
-    'io::Csv$sample$args::reader': 0,
-    'io::Csv$sample$args::max_lines': 0,
+    'io::Csv$analyze$args::paths': 0,
+    'io::Csv$analyze$args::config': 0,
     'io::TextReader::path': 0,
     'io::TextReader::pos': 0,
     'io::GcxReader::path': 0,
     'io::GcxReader::pos': 0,
     'io::BinReader::path': 0,
     'io::BinReader::pos': 0,
+    'io::Csv$sample$args::reader': 0,
+    'io::Csv$sample$args::max_lines': 0,
     'io::Smtp::host': 0,
     'io::Smtp::port': 0,
     'io::Smtp::mode': 0,
@@ -11555,21 +11547,6 @@ declare namespace gc {
     'io::CsvColumnStatistics::date_format_count': 0,
     'io::CsvColumnStatistics::enumerable_count': 0,
     'io::CsvColumnStatistics::profile': 0,
-    'io::CsvFormat::header_lines': 0,
-    'io::CsvFormat::separator': 0,
-    'io::CsvFormat::string_delimiter': 0,
-    'io::CsvFormat::decimal_separator': 0,
-    'io::CsvFormat::thousands_separator': 0,
-    'io::CsvFormat::trim': 0,
-    'io::CsvFormat::format': 0,
-    'io::CsvFormat::tz': 0,
-    'io::CsvFormat::strict': 0,
-    'io::CsvFormat::null_in_quotes': 0,
-    'io::CsvFormat::nested': 0,
-    'io::CsvFormat::nearest_time': 0,
-    'io::StreamOptions::format': 0,
-    'io::StreamOptions::flush_size': 0,
-    'io::StreamOptions::flush_step': 0,
     'util::Stack::values': 0,
     'util::LogQuantizer::min': 0,
     'util::LogQuantizer::max': 0,
@@ -12247,16 +12224,12 @@ declare namespace gc {
     'osm::OsmStreet::city': 0,
     'osm::OsmStreet::addresses_by_id': 0,
     'osm::OsmStreet::addresses_by_number': 0,
-    'privateApi::linkRecords$args::sourceRecord': 0,
-    'privateApi::linkRecords$args::candidateRecord': 0,
-    'privateApi::linkRecords$args::params': 0,
-    'privateApi::batchLinkByScore$args::source': 0,
-    'privateApi::batchLinkByScore$args::globalScore': 0,
-    'privateApi::batchLinkByScore$args::geoScore': 0,
-    'privateApi::batchLinkByScore$args::cityScore': 0,
-    'privateApi::batchLinkByScore$args::streetScore': 0,
-    'privateApi::batchLinkByScore$args::numberScore': 0,
-    'privateApi::batchLinkByScore$args::postcodeScore': 0,
+    'privateApi::getLinkedComparisonViewData$args::source': 0,
+    'privateApi::getLinkedComparisonViewData$args::recordId': 0,
+    'privateApi::promoteRecord$args::sourceRecord': 0,
+    'privateApi::promoteRecord$args::streetIdx': 0,
+    'privateApi::linkAllFullMatched$args::source': 0,
+    'privateApi::linkAllFullMatched$args::recordIds': 0,
     'privateApi::ReconciliationReportView::date': 0,
     'privateApi::ReconciliationReportView::linked': 0,
     'privateApi::ReconciliationReportView::fullMatch': 0,
@@ -12264,15 +12237,12 @@ declare namespace gc {
     'privateApi::ReconciliationReportView::partialMatch': 0,
     'privateApi::ReconciliationReportView::noMatch': 0,
     'privateApi::ReconciliationReportView::source': 0,
-    'privateApi::getReconciliationReport$args::source': 0,
-    'privateApi::getReconciliationReport$args::city': 0,
-    'privateApi::getReconciliationReport$args::municipality': 0,
-    'privateApi::unlockSource$args::source': 0,
-    'privateApi::getComparisonViewData$args::source': 0,
-    'privateApi::getComparisonViewData$args::recordId': 0,
     'privateApi::reconcileAddresses$args::source': 0,
     'privateApi::reconcileAddresses$args::poiIds': 0,
     'privateApi::reconcileAddresses$args::params': 0,
+    'privateApi::buildSourceTextIndex$args::source': 0,
+    'privateApi::reconcile$args::source': 0,
+    'privateApi::reconcile$args::params': 0,
     'privateApi::SourceCountSeries::source': 0,
     'privateApi::SourceCountSeries::points': 0,
     'privateApi::GoldenRecordPage::total': 0,
@@ -12286,19 +12256,20 @@ declare namespace gc {
     'privateApi::SourceStatsRow::share': 0,
     'privateApi::SourceStatsRow::lastUpdate': 0,
     'privateApi::SourceStatsRow::asOf': 0,
-    'privateApi::getLinkedComparisonViewData$args::source': 0,
-    'privateApi::getLinkedComparisonViewData$args::recordId': 0,
-    'privateApi::linkAllFullMatched$args::source': 0,
-    'privateApi::linkAllFullMatched$args::recordIds': 0,
+    'privateApi::getComparisonViewData$args::source': 0,
+    'privateApi::getComparisonViewData$args::recordId': 0,
+    'privateApi::unlinkRecord$args::sourceRecord': 0,
     'privateApi::SourceRef::ref': 0,
     'privateApi::SourceRef::name': 0,
     'privateApi::SourceRef::locked': 0,
-    'privateApi::lockSource$args::source': 0,
+    'privateApi::unlockSource$args::source': 0,
     'privateApi::LinkParameters::addCityAlias': 0,
     'privateApi::LinkParameters::addStreetAlias': 0,
     'privateApi::LinkParameters::updateSimilarStreetMismatch': 0,
     'privateApi::RecordTabResult::tab': 0,
     'privateApi::RecordTabResult::score': 0,
+    'privateApi::getRecordTab$args::source': 0,
+    'privateApi::getRecordTab$args::recordId': 0,
     'privateApi::GlobalQualityHistory::current': 0,
     'privateApi::GlobalQualityHistory::history': 0,
     'privateApi::ReconciliationReportMatchView::score': 0,
@@ -12312,7 +12283,9 @@ declare namespace gc {
     'privateApi::GoldenRecordScore::quality': 0,
     'privateApi::SourceStats::rows': 0,
     'privateApi::SourceStats::series': 0,
-    'privateApi::unlinkRecord$args::sourceRecord': 0,
+    'privateApi::linkRecords$args::sourceRecord': 0,
+    'privateApi::linkRecords$args::candidateRecord': 0,
+    'privateApi::linkRecords$args::params': 0,
     'privateApi::MatchedCandidateDetail::ref': 0,
     'privateApi::MatchedCandidateDetail::numberScore': 0,
     'privateApi::MatchedCandidateDetail::streetScore': 0,
@@ -12324,39 +12297,45 @@ declare namespace gc {
     'privateApi::SourceCountPoint::timestamp': 0,
     'privateApi::SourceCountPoint::total': 0,
     'privateApi::SourceCountPoint::active': 0,
-    'privateApi::promoteRecord$args::sourceRecord': 0,
-    'privateApi::promoteRecord$args::streetIdx': 0,
-    'privateApi::reconcile$args::source': 0,
-    'privateApi::reconcile$args::params': 0,
+    'privateApi::lockSource$args::source': 0,
     'privateApi::GlobalQualityEntry::timestamp': 0,
     'privateApi::GlobalQualityEntry::averageQuality': 0,
-    'privateApi::getRecordTab$args::source': 0,
-    'privateApi::getRecordTab$args::recordId': 0,
+    'privateApi::getReconciliationReport$args::source': 0,
+    'privateApi::getReconciliationReport$args::city': 0,
+    'privateApi::getReconciliationReport$args::municipality': 0,
     'privateApi::ComparisonViewData::sourceRecord': 0,
     'privateApi::ComparisonViewData::candidates': 0,
-    'privateApi::buildSourceTextIndex$args::source': 0,
+    'privateApi::batchLinkByScore$args::source': 0,
+    'privateApi::batchLinkByScore$args::globalScore': 0,
+    'privateApi::batchLinkByScore$args::geoScore': 0,
+    'privateApi::batchLinkByScore$args::cityScore': 0,
+    'privateApi::batchLinkByScore$args::streetScore': 0,
+    'privateApi::batchLinkByScore$args::numberScore': 0,
+    'privateApi::batchLinkByScore$args::postcodeScore': 0,
     'api::LinkedRecordDetails::score': 0,
     'api::LinkedRecordDetails::record': 0,
-    'api::GeoJSONGeometry::type': 0,
-    'api::GeoJSONGeometry::coordinates': 0,
-    'api::getPoisByGeo$args::coords': 0,
-    'api::getGlobalQualityHistory$args::from': 0,
-    'api::getGlobalQualityHistory$args::to': 0,
-    'api::GoldenIndex::id': 0,
-    'api::GoldenIndex::name': 0,
-    'api::getGoldenLocalities$args::communeName': 0,
-    'api::getGoldenRecordsGeoJson$args::offset': 0,
-    'api::getGoldenRecordsGeoJson$args::limit': 0,
     'api::GoldenWithLinkedRecords::golden': 0,
     'api::GoldenWithLinkedRecords::osm': 0,
     'api::GoldenWithLinkedRecords::caclr': 0,
     'api::GoldenWithLinkedRecords::bda': 0,
-    'api::getPoisInStreet$args::streetId': 0,
+    'api::GeoJSONGeometry::type': 0,
+    'api::GeoJSONGeometry::coordinates': 0,
+    'api::GoldenIndex::id': 0,
+    'api::GoldenIndex::name': 0,
+    'api::getRecordByGeoportailID$args::id': 0,
+    'api::getGoldenRecords$args::offset': 0,
+    'api::getGoldenRecords$args::limit': 0,
+    'api::DeprecatedCountRow::source': 0,
+    'api::DeprecatedCountRow::total': 0,
+    'api::DeprecatedCountRow::deprecated': 0,
+    'api::DeprecatedCountRow::asOf': 0,
     'api::DeprecatedCounts::rows': 0,
     'api::DeprecatedCounts::total': 0,
     'api::DeprecatedCounts::deprecated': 0,
     'api::GoldenRecordDetails::golden': 0,
     'api::GoldenRecordDetails::associated': 0,
+    'api::searchStreet$args::e': 0,
+    'api::getDeprecatedCounts$args::source': 0,
     'api::GeoJSONFeature::type': 0,
     'api::GeoJSONFeature::geometry': 0,
     'api::GeoJSONFeature::properties': 0,
@@ -12364,40 +12343,33 @@ declare namespace gc {
     'api::GoldenRecordsPage::offset': 0,
     'api::GoldenRecordsPage::limit': 0,
     'api::GoldenRecordsPage::rows': 0,
+    'api::getGlobalQualityHistory$args::from': 0,
+    'api::getGlobalQualityHistory$args::to': 0,
+    'api::getGoldenRecordRefByUid$args::uid': 0,
+    'api::DataAttribution::notice': 0,
+    'api::DataAttribution::sources': 0,
+    'api::getPoisByGeo$args::coords': 0,
+    'api::RankedGoldenRecord::record': 0,
+    'api::RankedGoldenRecord::value': 0,
+    'api::getGoldenStreetsByLocalityId$args::localityId': 0,
+    'api::getGoldenWithLinkedRecords$args::addr': 0,
+    'api::getGoldenLocalities$args::communeName': 0,
     'api::getGoldenRecordScores$args::offset': 0,
     'api::getGoldenRecordScores$args::limit': 0,
     'api::getGoldenRecordScores$args::sortKey': 0,
     'api::getGoldenRecordScores$args::sortDir': 0,
-    'api::DeprecatedCountRow::source': 0,
-    'api::DeprecatedCountRow::total': 0,
-    'api::DeprecatedCountRow::deprecated': 0,
-    'api::DeprecatedCountRow::asOf': 0,
-    'api::getRecordByGeoportailID$args::id': 0,
-    'api::DataAttribution::notice': 0,
-    'api::DataAttribution::sources': 0,
-    'api::getGoldenRecordDetails$args::uid': 0,
-    'api::RankedGoldenRecord::record': 0,
-    'api::RankedGoldenRecord::value': 0,
-    'api::getGoldenNumbersByStreetId$args::streetId': 0,
-    'api::getSourceStats$args::from': 0,
-    'api::getSourceStats$args::to': 0,
     'api::GeoJSON::type': 0,
     'api::GeoJSON::features': 0,
-    'api::GeoJSON::total': 0,
-    'api::GeoJSON::offset': 0,
-    'api::GeoJSON::limit': 0,
-    'api::getGoldenStreetsByLocalityId$args::localityId': 0,
-    'api::getDeprecatedCounts$args::source': 0,
-    'api::getGoldenWithLinkedRecords$args::addr': 0,
-    'api::AddressFeatures::coords': 0,
-    'api::AddressFeatures::number': 0,
-    'api::searchStreet$args::e': 0,
-    'api::getGoldenRecords$args::offset': 0,
-    'api::getGoldenRecords$args::limit': 0,
+    'api::getSourceStats$args::from': 0,
+    'api::getSourceStats$args::to': 0,
     'api::searchAddress$args::addr': 0,
     'api::searchAddress$args::max': 0,
     'api::searchAddress$args::source': 0,
-    'api::getGoldenRecordRefByUid$args::uid': 0,
+    'api::AddressFeatures::coords': 0,
+    'api::AddressFeatures::number': 0,
+    'api::getPoisInStreet$args::streetId': 0,
+    'api::getGoldenNumbersByStreetId$args::streetId': 0,
+    'api::getGoldenRecordDetails$args::uid': 0,
     'sourceTextSearch::SourceTextIndexStats::source': 0,
     'sourceTextSearch::SourceTextIndexStats::built': 0,
     'sourceTextSearch::SourceTextIndexStats::docs': 0,
@@ -12417,45 +12389,72 @@ declare namespace gc {
     'goldenTextSearch::GoldenTextIndexStats::terms': 0,
     'goldenTextSearch::GoldenTextIndexStats::avgLen': 0,
     'goldenTextSearch::GoldenTextIndexStats::dirty': 0,
+    'explorer::TaskUnderDeployment::time': 0,
+    'explorer::TaskUnderDeployment::runtime': 0,
+    'explorer::TaskUnderDeployment::program': 0,
+    'explorer::TaskUnderDeployment::task': 0,
+    'explorer::TaskUnderDeployment::few_calls': 0,
+    'explorer::world$args::id': 0,
+    'explorer::world$args::from': 0,
+    'explorer::world$args::to': 0,
+    'explorer::world$args::points': 0,
     'explorer::world_users$args::id': 0,
     'explorer::world_users$args::from': 0,
     'explorer::world_users$args::to': 0,
-    'explorer::my_activity$args::from': 0,
-    'explorer::my_activity$args::to': 0,
-    'explorer::my_activity$args::points': 0,
-    'explorer::routes$args::from': 0,
-    'explorer::routes$args::to': 0,
-    'explorer::routes$args::own': 0,
-    'explorer::log_levels$args::from': 0,
-    'explorer::log_levels$args::to': 0,
-    'explorer::log_levels$args::points': 0,
-    'explorer::users$args::from': 0,
-    'explorer::users$args::to': 0,
-    'explorer::top_errors$args::from': 0,
-    'explorer::top_errors$args::to': 0,
-    'explorer::top_errors$args::limit': 0,
-    'explorer::top_errors$args::task': 0,
-    'explorer::busiest_tasks$args::from': 0,
-    'explorer::busiest_tasks$args::to': 0,
-    'explorer::busiest_tasks$args::limit': 0,
-    'explorer::host_summary$args::from': 0,
-    'explorer::host_summary$args::to': 0,
+    'explorer::http$args::from': 0,
+    'explorer::http$args::to': 0,
+    'explorer::http$args::points': 0,
+    'explorer::http$args::own': 0,
+    'explorer::RouteBrief::route': 0,
+    'explorer::RouteBrief::task': 0,
+    'explorer::RouteBrief::kind': 0,
+    'explorer::RouteBrief::requests': 0,
+    'explorer::RouteBrief::traffic': 0,
     'explorer::error_counts$args::key': 0,
     'explorer::error_counts$args::from': 0,
     'explorer::error_counts$args::to': 0,
     'explorer::error_counts$args::points': 0,
-    'explorer::deployment_changes$args::deployment': 0,
-    'explorer::worlds$args::from': 0,
-    'explorer::worlds$args::to': 0,
-    'explorer::totals$args::from': 0,
-    'explorer::totals$args::to': 0,
-    'explorer::totals$args::points': 0,
+    'explorer::log_levels$args::from': 0,
+    'explorer::log_levels$args::to': 0,
+    'explorer::log_levels$args::points': 0,
+    'explorer::host_summary$args::from': 0,
+    'explorer::host_summary$args::to': 0,
+    'explorer::findings$args::from': 0,
+    'explorer::findings$args::to': 0,
+    'explorer::task_by_deployment$args::name': 0,
     'explorer::errors$args::from': 0,
     'explorer::errors$args::to': 0,
-    'explorer::http_traffic$args::from': 0,
-    'explorer::http_traffic$args::to': 0,
-    'explorer::http_traffic$args::limit': 0,
-    'explorer::http_traffic$args::own': 0,
+    'explorer::configure$args::config': 0,
+    'explorer::regressions$args::deployment': 0,
+    'explorer::user$args::id': 0,
+    'explorer::user$args::from': 0,
+    'explorer::user$args::to': 0,
+    'explorer::user$args::points': 0,
+    'explorer::task$args::name': 0,
+    'explorer::task$args::from': 0,
+    'explorer::task$args::to': 0,
+    'explorer::task$args::points': 0,
+    'explorer::top_errors$args::from': 0,
+    'explorer::top_errors$args::to': 0,
+    'explorer::top_errors$args::limit': 0,
+    'explorer::top_errors$args::task': 0,
+    'explorer::folder$args::name': 0,
+    'explorer::route$args::route': 0,
+    'explorer::route$args::from': 0,
+    'explorer::route$args::to': 0,
+    'explorer::route$args::points': 0,
+    'explorer::HttpTraffic::from': 0,
+    'explorer::HttpTraffic::to': 0,
+    'explorer::HttpTraffic::total': 0,
+    'explorer::HttpTraffic::routes': 0,
+    'explorer::deployments$args::from': 0,
+    'explorer::deployments$args::to': 0,
+    'explorer::routes$args::from': 0,
+    'explorer::routes$args::to': 0,
+    'explorer::routes$args::own': 0,
+    'explorer::Folder::files': 0,
+    'explorer::Folder::bytes': 0,
+    'explorer::deployment_changes$args::deployment': 0,
     'explorer::HttpBrief::requests': 0,
     'explorer::HttpBrief::file': 0,
     'explorer::HttpBrief::upload': 0,
@@ -12481,37 +12480,36 @@ declare namespace gc {
     'explorer::HttpBrief::request_bytes': 0,
     'explorer::HttpBrief::response_bytes': 0,
     'explorer::HttpBrief::response_bytes_per_request': 0,
+    'explorer::users$args::from': 0,
+    'explorer::users$args::to': 0,
     'explorer::PermissionInfo::name': 0,
     'explorer::PermissionInfo::description': 0,
-    'explorer::task_deployments$args::name': 0,
-    'explorer::route$args::route': 0,
-    'explorer::route$args::from': 0,
-    'explorer::route$args::to': 0,
-    'explorer::route$args::points': 0,
-    'explorer::findings$args::from': 0,
-    'explorer::findings$args::to': 0,
-    'explorer::HttpTraffic::from': 0,
-    'explorer::HttpTraffic::to': 0,
-    'explorer::HttpTraffic::total': 0,
-    'explorer::HttpTraffic::routes': 0,
-    'explorer::RouteBrief::route': 0,
-    'explorer::RouteBrief::task': 0,
-    'explorer::RouteBrief::kind': 0,
-    'explorer::RouteBrief::requests': 0,
-    'explorer::RouteBrief::traffic': 0,
+    'explorer::Activity::summary': 0,
+    'explorer::Activity::points': 0,
+    'explorer::Activity::server_run': 0,
+    'explorer::busiest_tasks$args::from': 0,
+    'explorer::busiest_tasks$args::to': 0,
+    'explorer::busiest_tasks$args::limit': 0,
+    'explorer::my_activity$args::from': 0,
+    'explorer::my_activity$args::to': 0,
+    'explorer::my_activity$args::points': 0,
+    'explorer::totals$args::from': 0,
+    'explorer::totals$args::to': 0,
+    'explorer::totals$args::points': 0,
+    'explorer::recent_runs$args::names': 0,
+    'explorer::recent_runs$args::limit': 0,
     'explorer::DeploymentChanges::deployment': 0,
     'explorer::DeploymentChanges::judged': 0,
     'explorer::DeploymentChanges::pending': 0,
     'explorer::DeploymentChanges::unchanged': 0,
     'explorer::DeploymentChanges::changed': 0,
-    'explorer::user$args::id': 0,
-    'explorer::user$args::from': 0,
-    'explorer::user$args::to': 0,
-    'explorer::user$args::points': 0,
-    'explorer::http$args::from': 0,
-    'explorer::http$args::to': 0,
-    'explorer::http$args::points': 0,
-    'explorer::http$args::own': 0,
+    'explorer::http_traffic$args::from': 0,
+    'explorer::http_traffic$args::to': 0,
+    'explorer::http_traffic$args::limit': 0,
+    'explorer::http_traffic$args::own': 0,
+    'explorer::host$args::from': 0,
+    'explorer::host$args::to': 0,
+    'explorer::host$args::points': 0,
     'explorer::TaskBrief::name': 0,
     'explorer::TaskBrief::worker_class': 0,
     'explorer::TaskBrief::run_share': 0,
@@ -12541,37 +12539,83 @@ declare namespace gc {
     'explorer::TaskBrief::catches_per_call': 0,
     'explorer::TaskBrief::jobs_per_call': 0,
     'explorer::TaskBrief::fusion_conflicts': 0,
-    'explorer::task_by_deployment$args::name': 0,
-    'explorer::folder$args::name': 0,
-    'explorer::recent_runs$args::names': 0,
-    'explorer::recent_runs$args::limit': 0,
-    'explorer::deployments$args::from': 0,
-    'explorer::deployments$args::to': 0,
-    'explorer::configure$args::config': 0,
-    'explorer::host$args::from': 0,
-    'explorer::host$args::to': 0,
-    'explorer::host$args::points': 0,
     'explorer::tasks$args::from': 0,
     'explorer::tasks$args::to': 0,
-    'explorer::task$args::name': 0,
-    'explorer::task$args::from': 0,
-    'explorer::task$args::to': 0,
-    'explorer::task$args::points': 0,
-    'explorer::world$args::id': 0,
-    'explorer::world$args::from': 0,
-    'explorer::world$args::to': 0,
-    'explorer::world$args::points': 0,
-    'explorer::TaskUnderDeployment::time': 0,
-    'explorer::TaskUnderDeployment::runtime': 0,
-    'explorer::TaskUnderDeployment::program': 0,
-    'explorer::TaskUnderDeployment::task': 0,
-    'explorer::TaskUnderDeployment::few_calls': 0,
-    'explorer::regressions$args::deployment': 0,
-    'explorer::Folder::files': 0,
-    'explorer::Folder::bytes': 0,
-    'explorer::Activity::summary': 0,
-    'explorer::Activity::points': 0,
-    'explorer::Activity::server_run': 0,
+    'explorer::worlds$args::from': 0,
+    'explorer::worlds$args::to': 0,
+    'explorer::task_deployments$args::name': 0,
+    'explorer_index::WorldCounts::calls': 0,
+    'explorer_index::WorldCounts::errors': 0,
+    'explorer_index::WorldCounts::run': 0,
+    'explorer_index::WorldCounts::written': 0,
+    'explorer_index::RouteSeries::key': 0,
+    'explorer_index::RouteSeries::kind': 0,
+    'explorer_index::RouteSeries::own': 0,
+    'explorer_index::RouteSeries::first_seen': 0,
+    'explorer_index::RouteSeries::last_seen': 0,
+    'explorer_index::RouteSeries::requests': 0,
+    'explorer_index::RouteSeries::minutes': 0,
+    'explorer_index::RouteSeries::hours': 0,
+    'explorer_index::HostClassPoint::workers': 0,
+    'explorer_index::HostClassPoint::busy': 0,
+    'explorer_index::HostClassPoint::busy_max': 0,
+    'explorer_index::HostClassPoint::saturated': 0,
+    'explorer_index::HostClassPoint::queued_max': 0,
+    'explorer_index::HostClassPoint::ended': 0,
+    'explorer_index::HostClassPoint::errors': 0,
+    'explorer_index::HostClassPoint::cancelled': 0,
+    'explorer_index::HostClassPoint::timeouts': 0,
+    'explorer_index::HostClassPoint::memory_max': 0,
+    'explorer_index::HostClassPoint::cache_budget': 0,
+    'explorer_index::TaskPoint::time': 0,
+    'explorer_index::TaskPoint::stats': 0,
+    'explorer_index::LogCounts::error': 0,
+    'explorer_index::LogCounts::warn': 0,
+    'explorer_index::LogCounts::info': 0,
+    'explorer_index::LogCounts::trace': 0,
+    'explorer_index::LogCounts::skipped': 0,
+    'explorer_index::UserHttp::requests': 0,
+    'explorer_index::UserHttp::own': 0,
+    'explorer_index::UserHttp::refused': 0,
+    'explorer_index::UserHttp::downloaded': 0,
+    'explorer_index::UserHttp::uploaded': 0,
+    'explorer_index::HostPoint::time': 0,
+    'explorer_index::HostPoint::to': 0,
+    'explorer_index::HostPoint::samples': 0,
+    'explorer_index::HostPoint::cores': 0,
+    'explorer_index::HostPoint::cpu': 0,
+    'explorer_index::HostPoint::load': 0,
+    'explorer_index::HostPoint::os_memory_total': 0,
+    'explorer_index::HostPoint::os_memory_used': 0,
+    'explorer_index::HostPoint::os_memory_used_max': 0,
+    'explorer_index::HostPoint::resident': 0,
+    'explorer_index::HostPoint::resident_max': 0,
+    'explorer_index::HostPoint::malloc': 0,
+    'explorer_index::HostPoint::memory_drift': 0,
+    'explorer_index::HostPoint::disk_free': 0,
+    'explorer_index::HostPoint::disk_meta': 0,
+    'explorer_index::HostPoint::store_size': 0,
+    'explorer_index::HostPoint::fragmentation': 0,
+    'explorer_index::HostPoint::worst_zone_ratio': 0,
+    'explorer_index::HostPoint::bin_cache': 0,
+    'explorer_index::HostPoint::io_read': 0,
+    'explorer_index::HostPoint::io_write': 0,
+    'explorer_index::HostPoint::store_read': 0,
+    'explorer_index::HostPoint::store_write': 0,
+    'explorer_index::HostPoint::http_in': 0,
+    'explorer_index::HostPoint::http_out': 0,
+    'explorer_index::HostPoint::files_served': 0,
+    'explorer_index::HostPoint::files_pushed': 0,
+    'explorer_index::HostPoint::tasks_live': 0,
+    'explorer_index::HostPoint::tasks_live_max': 0,
+    'explorer_index::HostPoint::http_connections_max': 0,
+    'explorer_index::HostPoint::sse_subscribers_max': 0,
+    'explorer_index::HostPoint::off_cpu': 0,
+    'explorer_index::HostPoint::small': 0,
+    'explorer_index::HostPoint::medium': 0,
+    'explorer_index::HostPoint::large': 0,
+    'explorer_index::LogPoint::time': 0,
+    'explorer_index::LogPoint::counts': 0,
     'explorer_index::Config::every': 0,
     'explorer_index::Config::task_minutes': 0,
     'explorer_index::Config::host_minutes': 0,
@@ -12581,25 +12625,6 @@ declare namespace gc {
     'explorer_index::Config::min_calls': 0,
     'explorer_index::Config::threshold': 0,
     'explorer_index::Config::own_paths': 0,
-    'explorer_index::Finding::kind': 0,
-    'explorer_index::Finding::severity': 0,
-    'explorer_index::Finding::task': 0,
-    'explorer_index::Finding::worker_class': 0,
-    'explorer_index::Finding::route': 0,
-    'explorer_index::Finding::value': 0,
-    'explorer_index::Finding::reference': 0,
-    'explorer_index::Finding::calls': 0,
-    'explorer_index::Finding::value_is': 0,
-    'explorer_index::Finding::reference_is': 0,
-    'explorer_index::WorldSeries::id': 0,
-    'explorer_index::WorldSeries::name': 0,
-    'explorer_index::WorldSeries::mode': 0,
-    'explorer_index::WorldSeries::base': 0,
-    'explorer_index::WorldSeries::created': 0,
-    'explorer_index::WorldSeries::removed': 0,
-    'explorer_index::WorldSeries::creator_id': 0,
-    'explorer_index::WorldSeries::hours': 0,
-    'explorer_index::WorldSeries::users': 0,
     'explorer_index::Regression::task': 0,
     'explorer_index::Regression::verdict': 0,
     'explorer_index::Regression::deployment': 0,
@@ -12619,18 +12644,71 @@ declare namespace gc {
     'explorer_index::Regression::result_ratio': 0,
     'explorer_index::Regression::threshold': 0,
     'explorer_index::Regression::impact': 0,
-    'explorer_index::TaskSummary::name': 0,
-    'explorer_index::TaskSummary::first_seen': 0,
-    'explorer_index::TaskSummary::last_seen': 0,
-    'explorer_index::TaskSummary::stats': 0,
-    'explorer_index::TaskSummary::run_share': 0,
-    'explorer_index::TaskSummary::worker_class': 0,
+    'explorer_index::UserSummary::user_id': 0,
+    'explorer_index::UserSummary::name': 0,
+    'explorer_index::UserSummary::calls': 0,
+    'explorer_index::UserSummary::errors': 0,
+    'explorer_index::UserSummary::run': 0,
+    'explorer_index::UserSummary::last_active': 0,
+    'explorer_index::UserSummary::run_s': 0,
+    'explorer_index::UserSummary::requests': 0,
+    'explorer_index::UserSummary::refused': 0,
+    'explorer_index::UserSummary::downloaded': 0,
+    'explorer_index::UserSummary::uploaded': 0,
+    'explorer_index::ErrorGroup::key': 0,
+    'explorer_index::ErrorGroup::src': 0,
+    'explorer_index::ErrorGroup::message': 0,
+    'explorer_index::ErrorGroup::frame': 0,
+    'explorer_index::ErrorGroup::first': 0,
+    'explorer_index::ErrorGroup::last': 0,
+    'explorer_index::ErrorGroup::count': 0,
+    'explorer_index::ErrorGroup::out_of_cache': 0,
+    'explorer_index::ErrorGroup::hours': 0,
+    'explorer_index::ErrorGroup::recent': 0,
     'explorer_index::CountPoint::time': 0,
     'explorer_index::CountPoint::count': 0,
-    'explorer_index::ErrorSample::time': 0,
-    'explorer_index::ErrorSample::task_id': 0,
-    'explorer_index::ErrorSample::user_id': 0,
-    'explorer_index::ErrorSample::message': 0,
+    'explorer_index::HostSample::period': 0,
+    'explorer_index::HostSample::cores': 0,
+    'explorer_index::HostSample::load': 0,
+    'explorer_index::HostSample::cpu_user': 0,
+    'explorer_index::HostSample::cpu_system': 0,
+    'explorer_index::HostSample::os_memory_total': 0,
+    'explorer_index::HostSample::os_memory_used': 0,
+    'explorer_index::HostSample::process_resident': 0,
+    'explorer_index::HostSample::malloc_total': 0,
+    'explorer_index::HostSample::memory_drift': 0,
+    'explorer_index::HostSample::io_read': 0,
+    'explorer_index::HostSample::io_write': 0,
+    'explorer_index::HostSample::store_read': 0,
+    'explorer_index::HostSample::store_write': 0,
+    'explorer_index::HostSample::disk_free': 0,
+    'explorer_index::HostSample::disk_meta': 0,
+    'explorer_index::HostSample::tasks_live': 0,
+    'explorer_index::HostSample::http_connections': 0,
+    'explorer_index::HostSample::sse_subscribers': 0,
+    'explorer_index::HostSample::http_bytes_in': 0,
+    'explorer_index::HostSample::http_bytes_out': 0,
+    'explorer_index::HostSample::files_served': 0,
+    'explorer_index::HostSample::files_pushed': 0,
+    'explorer_index::HostSample::zones_size': 0,
+    'explorer_index::HostSample::zones_bin_cache': 0,
+    'explorer_index::HostSample::zones_committed': 0,
+    'explorer_index::HostSample::zones_written': 0,
+    'explorer_index::HostSample::zones_worst_ratio': 0,
+    'explorer_index::HostSample::small': 0,
+    'explorer_index::HostSample::medium': 0,
+    'explorer_index::HostSample::large': 0,
+    'explorer_index::RunMinute::time': 0,
+    'explorer_index::RunMinute::calls': 0,
+    'explorer_index::RunMinute::errors': 0,
+    'explorer_index::RunMinute::run_mean': 0,
+    'explorer_index::Deployment::runtime': 0,
+    'explorer_index::Deployment::program': 0,
+    'explorer_index::Deployment::tasks': 0,
+    'explorer_index::WorldPoint::time': 0,
+    'explorer_index::WorldPoint::calls': 0,
+    'explorer_index::WorldPoint::errors': 0,
+    'explorer_index::WorldPoint::run_s': 0,
     'explorer_index::HttpCounts::requests': 0,
     'explorer_index::HttpCounts::file': 0,
     'explorer_index::HttpCounts::upload': 0,
@@ -12654,19 +12732,10 @@ declare namespace gc {
     'explorer_index::HttpCounts::duration_max': 0,
     'explorer_index::HttpCounts::ttfb_sketch': 0,
     'explorer_index::HttpCounts::duration_sketch': 0,
-    'explorer_index::LogCounts::error': 0,
-    'explorer_index::LogCounts::warn': 0,
-    'explorer_index::LogCounts::info': 0,
-    'explorer_index::LogCounts::trace': 0,
-    'explorer_index::LogCounts::skipped': 0,
-    'explorer_index::LogPoint::time': 0,
-    'explorer_index::LogPoint::counts': 0,
-    'explorer_index::UserPoint::time': 0,
-    'explorer_index::UserPoint::calls': 0,
-    'explorer_index::UserPoint::errors': 0,
-    'explorer_index::UserCounts::calls': 0,
-    'explorer_index::UserCounts::errors': 0,
-    'explorer_index::UserCounts::run': 0,
+    'explorer_index::RecentRuns::name': 0,
+    'explorer_index::RecentRuns::calls': 0,
+    'explorer_index::RecentRuns::errors': 0,
+    'explorer_index::RecentRuns::minutes': 0,
     'explorer_index::TaskStats::calls': 0,
     'explorer_index::TaskStats::errors': 0,
     'explorer_index::TaskStats::cancelled': 0,
@@ -12704,18 +12773,91 @@ declare namespace gc {
     'explorer_index::TaskStats::args_bytes': 0,
     'explorer_index::TaskStats::result_bytes': 0,
     'explorer_index::TaskStats::result_max': 0,
-    'explorer_index::HttpPoint::time': 0,
-    'explorer_index::HttpPoint::stats': 0,
-    'explorer_index::ErrorGroup::key': 0,
-    'explorer_index::ErrorGroup::src': 0,
-    'explorer_index::ErrorGroup::message': 0,
-    'explorer_index::ErrorGroup::frame': 0,
-    'explorer_index::ErrorGroup::first': 0,
-    'explorer_index::ErrorGroup::last': 0,
-    'explorer_index::ErrorGroup::count': 0,
-    'explorer_index::ErrorGroup::out_of_cache': 0,
-    'explorer_index::ErrorGroup::hours': 0,
-    'explorer_index::ErrorGroup::recent': 0,
+    'explorer_index::HttpStats::requests': 0,
+    'explorer_index::HttpStats::file': 0,
+    'explorer_index::HttpStats::upload': 0,
+    'explorer_index::HttpStats::rpc': 0,
+    'explorer_index::HttpStats::task': 0,
+    'explorer_index::HttpStats::sse': 0,
+    'explorer_index::HttpStats::other': 0,
+    'explorer_index::HttpStats::s2xx': 0,
+    'explorer_index::HttpStats::s3xx': 0,
+    'explorer_index::HttpStats::s4xx': 0,
+    'explorer_index::HttpStats::s5xx': 0,
+    'explorer_index::HttpStats::no_response': 0,
+    'explorer_index::HttpStats::refused': 0,
+    'explorer_index::HttpStats::not_found': 0,
+    'explorer_index::HttpStats::aborted': 0,
+    'explorer_index::HttpStats::error_share': 0,
+    'explorer_index::HttpStats::refused_share': 0,
+    'explorer_index::HttpStats::ttfb_p50': 0,
+    'explorer_index::HttpStats::ttfb_p95': 0,
+    'explorer_index::HttpStats::ttfb_p99': 0,
+    'explorer_index::HttpStats::duration_p50': 0,
+    'explorer_index::HttpStats::duration_p95': 0,
+    'explorer_index::HttpStats::duration_max': 0,
+    'explorer_index::HttpStats::transfer_mean': 0,
+    'explorer_index::HttpStats::request_bytes': 0,
+    'explorer_index::HttpStats::response_bytes': 0,
+    'explorer_index::HttpStats::response_mean': 0,
+    'explorer_index::DeploymentView::time': 0,
+    'explorer_index::DeploymentView::runtime': 0,
+    'explorer_index::DeploymentView::program': 0,
+    'explorer_index::DeploymentView::previous_runtime': 0,
+    'explorer_index::DeploymentView::previous_program': 0,
+    'explorer_index::DeploymentView::tasks': 0,
+    'explorer_index::DeploymentView::calls': 0,
+    'explorer_index::TaskDeploymentView::time': 0,
+    'explorer_index::TaskDeploymentView::runtime': 0,
+    'explorer_index::TaskDeploymentView::program': 0,
+    'explorer_index::TaskDeploymentView::stats': 0,
+    'explorer_index::Cursor::file': 0,
+    'explorer_index::Cursor::pos': 0,
+    'explorer_index::Cursor::records': 0,
+    'explorer_index::Cursor::skipped': 0,
+    'explorer_index::Cursor::first_record': 0,
+    'explorer_index::Cursor::last_record': 0,
+    'explorer_index::WorldSummary::id': 0,
+    'explorer_index::WorldSummary::name': 0,
+    'explorer_index::WorldSummary::mode': 0,
+    'explorer_index::WorldSummary::base': 0,
+    'explorer_index::WorldSummary::created': 0,
+    'explorer_index::WorldSummary::removed': 0,
+    'explorer_index::WorldSummary::creator_id': 0,
+    'explorer_index::WorldSummary::creator': 0,
+    'explorer_index::WorldSummary::calls': 0,
+    'explorer_index::WorldSummary::errors': 0,
+    'explorer_index::WorldSummary::run': 0,
+    'explorer_index::WorldSummary::run_s': 0,
+    'explorer_index::WorldSummary::written': 0,
+    'explorer_index::WorldSummary::users': 0,
+    'explorer_index::WorldSummary::last_active': 0,
+    'explorer_index::Ingest::last_tick': 0,
+    'explorer_index::Ingest::last_prune': 0,
+    'explorer_index::Point::x': 0,
+    'explorer_index::Point::y': 0,
+    'explorer_index::UserPoint::time': 0,
+    'explorer_index::UserPoint::calls': 0,
+    'explorer_index::UserPoint::errors': 0,
+    'explorer_index::Windows::from': 0,
+    'explorer_index::Windows::width': 0,
+    'explorer_index::Windows::count': 0,
+    'explorer_index::ErrorSample::time': 0,
+    'explorer_index::ErrorSample::task_id': 0,
+    'explorer_index::ErrorSample::user_id': 0,
+    'explorer_index::ErrorSample::message': 0,
+    'explorer_index::HostAcc::samples': 0,
+    'explorer_index::HostAcc::sum': 0,
+    'explorer_index::HostAcc::max': 0,
+    'explorer_index::HostAcc::last': 0,
+    'explorer_index::HostAcc::last_time': 0,
+    'explorer_index::TaskSeries::name': 0,
+    'explorer_index::TaskSeries::first_seen': 0,
+    'explorer_index::TaskSeries::last_seen': 0,
+    'explorer_index::TaskSeries::calls': 0,
+    'explorer_index::TaskSeries::minutes': 0,
+    'explorer_index::TaskSeries::hours': 0,
+    'explorer_index::TaskSeries::worker_class': 0,
     'explorer_index::ClassSample::workers': 0,
     'explorer_index::ClassSample::busy': 0,
     'explorer_index::ClassSample::queued': 0,
@@ -12728,54 +12870,63 @@ declare namespace gc {
     'explorer_index::ClassSample::cache_budget': 0,
     'explorer_index::ClassSample::saturated': 0,
     'explorer_index::ClassSample::busy_time': 0,
-    'explorer_index::HostPoint::time': 0,
-    'explorer_index::HostPoint::to': 0,
-    'explorer_index::HostPoint::samples': 0,
-    'explorer_index::HostPoint::cores': 0,
-    'explorer_index::HostPoint::cpu': 0,
-    'explorer_index::HostPoint::load': 0,
-    'explorer_index::HostPoint::os_memory_total': 0,
-    'explorer_index::HostPoint::os_memory_used': 0,
-    'explorer_index::HostPoint::os_memory_used_max': 0,
-    'explorer_index::HostPoint::resident': 0,
-    'explorer_index::HostPoint::resident_max': 0,
-    'explorer_index::HostPoint::malloc': 0,
-    'explorer_index::HostPoint::memory_drift': 0,
-    'explorer_index::HostPoint::disk_free': 0,
-    'explorer_index::HostPoint::disk_meta': 0,
-    'explorer_index::HostPoint::store_size': 0,
-    'explorer_index::HostPoint::fragmentation': 0,
-    'explorer_index::HostPoint::worst_zone_ratio': 0,
-    'explorer_index::HostPoint::bin_cache': 0,
-    'explorer_index::HostPoint::io_read': 0,
-    'explorer_index::HostPoint::io_write': 0,
-    'explorer_index::HostPoint::store_read': 0,
-    'explorer_index::HostPoint::store_write': 0,
-    'explorer_index::HostPoint::http_in': 0,
-    'explorer_index::HostPoint::http_out': 0,
-    'explorer_index::HostPoint::files_served': 0,
-    'explorer_index::HostPoint::files_pushed': 0,
-    'explorer_index::HostPoint::tasks_live': 0,
-    'explorer_index::HostPoint::tasks_live_max': 0,
-    'explorer_index::HostPoint::http_connections_max': 0,
-    'explorer_index::HostPoint::sse_subscribers_max': 0,
-    'explorer_index::HostPoint::off_cpu': 0,
-    'explorer_index::HostPoint::small': 0,
-    'explorer_index::HostPoint::medium': 0,
-    'explorer_index::HostPoint::large': 0,
-    'explorer_index::TaskSeries::name': 0,
-    'explorer_index::TaskSeries::first_seen': 0,
-    'explorer_index::TaskSeries::last_seen': 0,
-    'explorer_index::TaskSeries::calls': 0,
-    'explorer_index::TaskSeries::minutes': 0,
-    'explorer_index::TaskSeries::hours': 0,
-    'explorer_index::TaskSeries::worker_class': 0,
-    'explorer_index::Cursor::file': 0,
-    'explorer_index::Cursor::pos': 0,
-    'explorer_index::Cursor::records': 0,
-    'explorer_index::Cursor::skipped': 0,
-    'explorer_index::Cursor::first_record': 0,
-    'explorer_index::Cursor::last_record': 0,
+    'explorer_index::ErrorView::key': 0,
+    'explorer_index::ErrorView::src': 0,
+    'explorer_index::ErrorView::message': 0,
+    'explorer_index::ErrorView::frame': 0,
+    'explorer_index::ErrorView::first': 0,
+    'explorer_index::ErrorView::last': 0,
+    'explorer_index::ErrorView::count': 0,
+    'explorer_index::ErrorView::total': 0,
+    'explorer_index::ErrorView::out_of_cache': 0,
+    'explorer_index::ErrorView::recent': 0,
+    'explorer_index::ErrorView::worker_class': 0,
+    'explorer_index::StreamStatus::bytes': 0,
+    'explorer_index::StreamStatus::lag': 0,
+    'explorer_index::StreamStatus::records': 0,
+    'explorer_index::StreamStatus::skipped': 0,
+    'explorer_index::StreamStatus::first_record': 0,
+    'explorer_index::StreamStatus::last_record': 0,
+    'explorer_index::StreamStatus::live': 0,
+    'explorer_index::WorldUser::user_id': 0,
+    'explorer_index::WorldUser::name': 0,
+    'explorer_index::WorldUser::calls': 0,
+    'explorer_index::WorldUser::errors': 0,
+    'explorer_index::WorldUser::run_s': 0,
+    'explorer_index::WorldUser::last_active': 0,
+    'explorer_index::Status::started': 0,
+    'explorer_index::Status::config': 0,
+    'explorer_index::Status::last_tick': 0,
+    'explorer_index::Status::log': 0,
+    'explorer_index::Status::task_metrics': 0,
+    'explorer_index::Status::host_metrics': 0,
+    'explorer_index::Status::http_metrics': 0,
+    'explorer_index::Status::tasks': 0,
+    'explorer_index::Status::deployments': 0,
+    'explorer_index::UserCounts::calls': 0,
+    'explorer_index::UserCounts::errors': 0,
+    'explorer_index::UserCounts::run': 0,
+    'explorer_index::Finding::kind': 0,
+    'explorer_index::Finding::severity': 0,
+    'explorer_index::Finding::task': 0,
+    'explorer_index::Finding::worker_class': 0,
+    'explorer_index::Finding::route': 0,
+    'explorer_index::Finding::value': 0,
+    'explorer_index::Finding::reference': 0,
+    'explorer_index::Finding::calls': 0,
+    'explorer_index::Finding::value_is': 0,
+    'explorer_index::Finding::reference_is': 0,
+    'explorer_index::HttpPoint::time': 0,
+    'explorer_index::HttpPoint::stats': 0,
+    'explorer_index::WorldSeries::id': 0,
+    'explorer_index::WorldSeries::name': 0,
+    'explorer_index::WorldSeries::mode': 0,
+    'explorer_index::WorldSeries::base': 0,
+    'explorer_index::WorldSeries::created': 0,
+    'explorer_index::WorldSeries::removed': 0,
+    'explorer_index::WorldSeries::creator_id': 0,
+    'explorer_index::WorldSeries::hours': 0,
+    'explorer_index::WorldSeries::users': 0,
     'explorer_index::TaskBucket::calls': 0,
     'explorer_index::TaskBucket::errors': 0,
     'explorer_index::TaskBucket::cancelled': 0,
@@ -12814,122 +12965,12 @@ declare namespace gc {
     'explorer_index::TaskBucket::result_max': 0,
     'explorer_index::TaskBucket::run_sketch': 0,
     'explorer_index::TaskBucket::latency_sketch': 0,
-    'explorer_index::StreamStatus::bytes': 0,
-    'explorer_index::StreamStatus::lag': 0,
-    'explorer_index::StreamStatus::records': 0,
-    'explorer_index::StreamStatus::skipped': 0,
-    'explorer_index::StreamStatus::first_record': 0,
-    'explorer_index::StreamStatus::last_record': 0,
-    'explorer_index::StreamStatus::live': 0,
-    'explorer_index::WorldPoint::time': 0,
-    'explorer_index::WorldPoint::calls': 0,
-    'explorer_index::WorldPoint::errors': 0,
-    'explorer_index::WorldPoint::run_s': 0,
-    'explorer_index::Point::x': 0,
-    'explorer_index::Point::y': 0,
-    'explorer_index::Ingest::last_tick': 0,
-    'explorer_index::Ingest::last_prune': 0,
-    'explorer_index::TaskDeploymentView::time': 0,
-    'explorer_index::TaskDeploymentView::runtime': 0,
-    'explorer_index::TaskDeploymentView::program': 0,
-    'explorer_index::TaskDeploymentView::stats': 0,
-    'explorer_index::RunMinute::time': 0,
-    'explorer_index::RunMinute::calls': 0,
-    'explorer_index::RunMinute::errors': 0,
-    'explorer_index::RunMinute::run_mean': 0,
-    'explorer_index::WorldSummary::id': 0,
-    'explorer_index::WorldSummary::name': 0,
-    'explorer_index::WorldSummary::mode': 0,
-    'explorer_index::WorldSummary::base': 0,
-    'explorer_index::WorldSummary::created': 0,
-    'explorer_index::WorldSummary::removed': 0,
-    'explorer_index::WorldSummary::creator_id': 0,
-    'explorer_index::WorldSummary::creator': 0,
-    'explorer_index::WorldSummary::calls': 0,
-    'explorer_index::WorldSummary::errors': 0,
-    'explorer_index::WorldSummary::run': 0,
-    'explorer_index::WorldSummary::run_s': 0,
-    'explorer_index::WorldSummary::written': 0,
-    'explorer_index::WorldSummary::users': 0,
-    'explorer_index::WorldSummary::last_active': 0,
-    'explorer_index::Status::started': 0,
-    'explorer_index::Status::config': 0,
-    'explorer_index::Status::last_tick': 0,
-    'explorer_index::Status::log': 0,
-    'explorer_index::Status::task_metrics': 0,
-    'explorer_index::Status::host_metrics': 0,
-    'explorer_index::Status::http_metrics': 0,
-    'explorer_index::Status::tasks': 0,
-    'explorer_index::Status::deployments': 0,
-    'explorer_index::DeploymentView::time': 0,
-    'explorer_index::DeploymentView::runtime': 0,
-    'explorer_index::DeploymentView::program': 0,
-    'explorer_index::DeploymentView::previous_runtime': 0,
-    'explorer_index::DeploymentView::previous_program': 0,
-    'explorer_index::DeploymentView::tasks': 0,
-    'explorer_index::DeploymentView::calls': 0,
-    'explorer_index::HttpStats::requests': 0,
-    'explorer_index::HttpStats::file': 0,
-    'explorer_index::HttpStats::upload': 0,
-    'explorer_index::HttpStats::rpc': 0,
-    'explorer_index::HttpStats::task': 0,
-    'explorer_index::HttpStats::sse': 0,
-    'explorer_index::HttpStats::other': 0,
-    'explorer_index::HttpStats::s2xx': 0,
-    'explorer_index::HttpStats::s3xx': 0,
-    'explorer_index::HttpStats::s4xx': 0,
-    'explorer_index::HttpStats::s5xx': 0,
-    'explorer_index::HttpStats::no_response': 0,
-    'explorer_index::HttpStats::refused': 0,
-    'explorer_index::HttpStats::not_found': 0,
-    'explorer_index::HttpStats::aborted': 0,
-    'explorer_index::HttpStats::error_share': 0,
-    'explorer_index::HttpStats::refused_share': 0,
-    'explorer_index::HttpStats::ttfb_p50': 0,
-    'explorer_index::HttpStats::ttfb_p95': 0,
-    'explorer_index::HttpStats::ttfb_p99': 0,
-    'explorer_index::HttpStats::duration_p50': 0,
-    'explorer_index::HttpStats::duration_p95': 0,
-    'explorer_index::HttpStats::duration_max': 0,
-    'explorer_index::HttpStats::transfer_mean': 0,
-    'explorer_index::HttpStats::request_bytes': 0,
-    'explorer_index::HttpStats::response_bytes': 0,
-    'explorer_index::HttpStats::response_mean': 0,
-    'explorer_index::RecentRuns::name': 0,
-    'explorer_index::RecentRuns::calls': 0,
-    'explorer_index::RecentRuns::errors': 0,
-    'explorer_index::RecentRuns::minutes': 0,
-    'explorer_index::HostSample::period': 0,
-    'explorer_index::HostSample::cores': 0,
-    'explorer_index::HostSample::load': 0,
-    'explorer_index::HostSample::cpu_user': 0,
-    'explorer_index::HostSample::cpu_system': 0,
-    'explorer_index::HostSample::os_memory_total': 0,
-    'explorer_index::HostSample::os_memory_used': 0,
-    'explorer_index::HostSample::process_resident': 0,
-    'explorer_index::HostSample::malloc_total': 0,
-    'explorer_index::HostSample::memory_drift': 0,
-    'explorer_index::HostSample::io_read': 0,
-    'explorer_index::HostSample::io_write': 0,
-    'explorer_index::HostSample::store_read': 0,
-    'explorer_index::HostSample::store_write': 0,
-    'explorer_index::HostSample::disk_free': 0,
-    'explorer_index::HostSample::disk_meta': 0,
-    'explorer_index::HostSample::tasks_live': 0,
-    'explorer_index::HostSample::http_connections': 0,
-    'explorer_index::HostSample::sse_subscribers': 0,
-    'explorer_index::HostSample::http_bytes_in': 0,
-    'explorer_index::HostSample::http_bytes_out': 0,
-    'explorer_index::HostSample::files_served': 0,
-    'explorer_index::HostSample::files_pushed': 0,
-    'explorer_index::HostSample::zones_size': 0,
-    'explorer_index::HostSample::zones_bin_cache': 0,
-    'explorer_index::HostSample::zones_committed': 0,
-    'explorer_index::HostSample::zones_written': 0,
-    'explorer_index::HostSample::zones_worst_ratio': 0,
-    'explorer_index::HostSample::small': 0,
-    'explorer_index::HostSample::medium': 0,
-    'explorer_index::HostSample::large': 0,
+    'explorer_index::TaskSummary::name': 0,
+    'explorer_index::TaskSummary::first_seen': 0,
+    'explorer_index::TaskSummary::last_seen': 0,
+    'explorer_index::TaskSummary::stats': 0,
+    'explorer_index::TaskSummary::run_share': 0,
+    'explorer_index::TaskSummary::worker_class': 0,
     'explorer_index::RouteSummary::route': 0,
     'explorer_index::RouteSummary::kind': 0,
     'explorer_index::RouteSummary::own': 0,
@@ -12937,87 +12978,23 @@ declare namespace gc {
     'explorer_index::RouteSummary::first_seen': 0,
     'explorer_index::RouteSummary::last_seen': 0,
     'explorer_index::RouteSummary::stats': 0,
-    'explorer_index::Windows::from': 0,
-    'explorer_index::Windows::width': 0,
-    'explorer_index::Windows::count': 0,
-    'explorer_index::RouteSeries::key': 0,
-    'explorer_index::RouteSeries::kind': 0,
-    'explorer_index::RouteSeries::own': 0,
-    'explorer_index::RouteSeries::first_seen': 0,
-    'explorer_index::RouteSeries::last_seen': 0,
-    'explorer_index::RouteSeries::requests': 0,
-    'explorer_index::RouteSeries::minutes': 0,
-    'explorer_index::RouteSeries::hours': 0,
-    'explorer_index::ErrorView::key': 0,
-    'explorer_index::ErrorView::src': 0,
-    'explorer_index::ErrorView::message': 0,
-    'explorer_index::ErrorView::frame': 0,
-    'explorer_index::ErrorView::first': 0,
-    'explorer_index::ErrorView::last': 0,
-    'explorer_index::ErrorView::count': 0,
-    'explorer_index::ErrorView::total': 0,
-    'explorer_index::ErrorView::out_of_cache': 0,
-    'explorer_index::ErrorView::recent': 0,
-    'explorer_index::ErrorView::worker_class': 0,
-    'explorer_index::HostAcc::samples': 0,
-    'explorer_index::HostAcc::sum': 0,
-    'explorer_index::HostAcc::max': 0,
-    'explorer_index::HostAcc::last': 0,
-    'explorer_index::HostAcc::last_time': 0,
-    'explorer_index::UserSummary::user_id': 0,
-    'explorer_index::UserSummary::name': 0,
-    'explorer_index::UserSummary::calls': 0,
-    'explorer_index::UserSummary::errors': 0,
-    'explorer_index::UserSummary::run': 0,
-    'explorer_index::UserSummary::last_active': 0,
-    'explorer_index::UserSummary::run_s': 0,
-    'explorer_index::UserSummary::requests': 0,
-    'explorer_index::UserSummary::refused': 0,
-    'explorer_index::UserSummary::downloaded': 0,
-    'explorer_index::UserSummary::uploaded': 0,
-    'explorer_index::WorldCounts::calls': 0,
-    'explorer_index::WorldCounts::errors': 0,
-    'explorer_index::WorldCounts::run': 0,
-    'explorer_index::WorldCounts::written': 0,
-    'explorer_index::WorldUser::user_id': 0,
-    'explorer_index::WorldUser::name': 0,
-    'explorer_index::WorldUser::calls': 0,
-    'explorer_index::WorldUser::errors': 0,
-    'explorer_index::WorldUser::run_s': 0,
-    'explorer_index::WorldUser::last_active': 0,
-    'explorer_index::UserHttp::requests': 0,
-    'explorer_index::UserHttp::own': 0,
-    'explorer_index::UserHttp::refused': 0,
-    'explorer_index::UserHttp::downloaded': 0,
-    'explorer_index::UserHttp::uploaded': 0,
-    'explorer_index::Deployment::runtime': 0,
-    'explorer_index::Deployment::program': 0,
-    'explorer_index::Deployment::tasks': 0,
-    'explorer_index::HostClassPoint::workers': 0,
-    'explorer_index::HostClassPoint::busy': 0,
-    'explorer_index::HostClassPoint::busy_max': 0,
-    'explorer_index::HostClassPoint::saturated': 0,
-    'explorer_index::HostClassPoint::queued_max': 0,
-    'explorer_index::HostClassPoint::ended': 0,
-    'explorer_index::HostClassPoint::errors': 0,
-    'explorer_index::HostClassPoint::cancelled': 0,
-    'explorer_index::HostClassPoint::timeouts': 0,
-    'explorer_index::HostClassPoint::memory_max': 0,
-    'explorer_index::HostClassPoint::cache_budget': 0,
-    'explorer_index::TaskPoint::time': 0,
-    'explorer_index::TaskPoint::stats': 0,
+    'http::WebSocketMessage::binary': 0,
+    'http::WebSocketMessage::text': 0,
+    'http::WebSocketMessage::data': 0,
+    'http::WebSocketRequest::url': 0,
+    'http::WebSocketRequest::headers': 0,
+    'http::WebSocketRequest::subprotocols': 0,
+    'http::WebSocketRequest::connect_timeout': 0,
+    'http::WebSocketRequest::idle_timeout': 0,
+    'http::WebSocketRequest::max_message_size': 0,
+    'http::WebSocketRequest::unix_socket': 0,
     'http::HttpResponse::status_code': 0,
     'http::HttpResponse::headers': 0,
     'http::HttpResponse::content': 0,
     'http::HttpResponse::error_msg': 0,
-    'http::WebSocketMessage::binary': 0,
-    'http::WebSocketMessage::text': 0,
-    'http::WebSocketMessage::data': 0,
     'http::FileBody::path': 0,
     'http::FileBody::offset': 0,
     'http::FileBody::size': 0,
-    'http::FileSink::path': 0,
-    'http::FileSink::append': 0,
     'http::HttpRequest::method': 0,
     'http::HttpRequest::url': 0,
     'http::HttpRequest::headers': 0,
@@ -13031,24 +13008,14 @@ declare namespace gc {
     'http::HttpRequest::max_attempts': 0,
     'http::HttpRequest::retry_delay': 0,
     'http::HttpRequest::unix_socket': 0,
-    'http::WebSocketRequest::url': 0,
-    'http::WebSocketRequest::headers': 0,
-    'http::WebSocketRequest::subprotocols': 0,
-    'http::WebSocketRequest::connect_timeout': 0,
-    'http::WebSocketRequest::idle_timeout': 0,
-    'http::WebSocketRequest::max_message_size': 0,
-    'http::WebSocketRequest::unix_socket': 0,
+    'http::FileSink::path': 0,
+    'http::FileSink::append': 0,
+    'snippet::SnippetFragment::text': 0,
+    'snippet::SnippetFragment::score': 0,
+    'snippet::SnippetFragment::startPos': 0,
+    'snippet::SnippetFragment::endPos': 0,
     'snippet::WindowResult::startWord': 0,
     'snippet::WindowResult::endWord': 0,
-    'snippet::SnippetWords::body': 0,
-    'snippet::SnippetWords::words': 0,
-    'snippet::SnippetWords::wordStarts': 0,
-    'snippet::SnippetWords::normalized': 0,
-    'snippet::SnippetWords::isHit': 0,
-    'snippet::SnippetWords::hits': 0,
-    'snippet::SnippetHit::start': 0,
-    'snippet::SnippetHit::len': 0,
-    'snippet::SnippetHit::exact': 0,
     'snippet::SnippetMatcher::terms': 0,
     'snippet::SnippetMatcher::unsegmentedTerms': 0,
     'snippet::SnippetMatcher::prefixMin': 0,
@@ -13058,10 +13025,15 @@ declare namespace gc {
     'snippet::SnippetMatcher::stemming': 0,
     'snippet::SnippetByteRange::start': 0,
     'snippet::SnippetByteRange::end': 0,
-    'snippet::SnippetFragment::text': 0,
-    'snippet::SnippetFragment::score': 0,
-    'snippet::SnippetFragment::startPos': 0,
-    'snippet::SnippetFragment::endPos': 0,
+    'snippet::SnippetWords::body': 0,
+    'snippet::SnippetWords::words': 0,
+    'snippet::SnippetWords::wordStarts': 0,
+    'snippet::SnippetWords::normalized': 0,
+    'snippet::SnippetWords::isHit': 0,
+    'snippet::SnippetWords::hits': 0,
+    'snippet::SnippetHit::start': 0,
+    'snippet::SnippetHit::len': 0,
+    'snippet::SnippetHit::exact': 0,
     'regex_utils::RegexMatch::matched': 0,
     'regex_utils::RegexMatch::startPos': 0,
     'regex_utils::RegexMatch::endPos': 0,
@@ -13104,6 +13076,10 @@ declare namespace gc {
     'document::DocumentStats::sentence_count': 0,
     'document::DocumentStats::heading_count': 0,
     'document::DocumentStats::document_type': 0,
+    'document::Section::title': 0,
+    'document::Section::position': 0,
+    'document::Section::sentences': 0,
+    'document::Section::sectionType': 0,
     'document::Document::name': 0,
     'document::Document::path': 0,
     'document::Document::format': 0,
@@ -13112,47 +13088,43 @@ declare namespace gc {
     'document::Document::charCount': 0,
     'document::Document::fileSize': 0,
     'document::Document::sections': 0,
-    'document::Section::title': 0,
-    'document::Section::position': 0,
-    'document::Section::sentences': 0,
-    'document::Section::sectionType': 0,
     'document::Sentence::text': 0,
     'document::Sentence::position': 0,
-    'facet_types::AggregationRequest::metrics': 0,
-    'facet_types::AggregationRequest::histograms': 0,
-    'facet_types::HistogramBucket::from': 0,
-    'facet_types::HistogramBucket::to': 0,
-    'facet_types::HistogramBucket::count': 0,
-    'facet_types::MetricAggregation::f': 0,
-    'facet_types::MetricAggregation::fieldName': 0,
-    'facet_types::MetricAggregation::metric': 0,
-    'facet_types::TermCount::value': 0,
-    'facet_types::TermCount::count': 0,
-    'facet_types::NumericBucketCount::label': 0,
-    'facet_types::NumericBucketCount::count': 0,
-    'facet_types::NumericRangeBucket::label': 0,
-    'facet_types::NumericRangeBucket::from': 0,
-    'facet_types::NumericRangeBucket::to': 0,
-    'facet_types::HistogramResult::f': 0,
-    'facet_types::HistogramResult::fieldName': 0,
-    'facet_types::HistogramResult::buckets': 0,
     'facet_types::MetricResult::f': 0,
     'facet_types::MetricResult::fieldName': 0,
     'facet_types::MetricResult::metric': 0,
     'facet_types::MetricResult::value': 0,
-    'facet_types::AdvancedFacetedResult::results': 0,
-    'facet_types::AdvancedFacetedResult::termFacets': 0,
-    'facet_types::AdvancedFacetedResult::numericFacets': 0,
     'facet_types::HistogramAggregation::f': 0,
     'facet_types::HistogramAggregation::fieldName': 0,
     'facet_types::HistogramAggregation::interval': 0,
     'facet_types::HistogramAggregation::minValue': 0,
     'facet_types::HistogramAggregation::maxValue': 0,
+    'facet_types::AdvancedFacetedResult::results': 0,
+    'facet_types::AdvancedFacetedResult::termFacets': 0,
+    'facet_types::AdvancedFacetedResult::numericFacets': 0,
+    'facet_types::AggregationRequest::metrics': 0,
+    'facet_types::AggregationRequest::histograms': 0,
     'facet_types::FacetRequest::f': 0,
     'facet_types::FacetRequest::fieldName': 0,
     'facet_types::FacetRequest::facetType': 0,
     'facet_types::FacetRequest::ranges': 0,
     'facet_types::FacetRequest::maxTerms': 0,
+    'facet_types::HistogramResult::f': 0,
+    'facet_types::HistogramResult::fieldName': 0,
+    'facet_types::HistogramResult::buckets': 0,
+    'facet_types::TermCount::value': 0,
+    'facet_types::TermCount::count': 0,
+    'facet_types::HistogramBucket::from': 0,
+    'facet_types::HistogramBucket::to': 0,
+    'facet_types::HistogramBucket::count': 0,
+    'facet_types::NumericRangeBucket::label': 0,
+    'facet_types::NumericRangeBucket::from': 0,
+    'facet_types::NumericRangeBucket::to': 0,
+    'facet_types::NumericBucketCount::label': 0,
+    'facet_types::NumericBucketCount::count': 0,
+    'facet_types::MetricAggregation::f': 0,
+    'facet_types::MetricAggregation::fieldName': 0,
+    'facet_types::MetricAggregation::metric': 0,
     'facet_types::AggregatedSearchResult::results': 0,
     'facet_types::AggregatedSearchResult::metricResults': 0,
     'facet_types::AggregatedSearchResult::histogramResults': 0,
@@ -13191,11 +13163,19 @@ declare namespace gc {
     'text_index::TextIndex::cachedTFCache': 0,
     'text_index::TextIndex::builtBM25': 0,
     'text_index::TextIndex::cachedTFCacheAvgDocLen': 0,
-    'text_index_types::LMDirichletOptions::mu': 0,
-    'text_index_types::TermFilter::f': 0,
-    'text_index_types::TermFilter::fieldName': 0,
-    'text_index_types::TermFilter::values': 0,
-    'text_index_types::TermFilter::exclude': 0,
+    'text_index_types::ShortCircuitOptions::enabled': 0,
+    'text_index_types::ShortCircuitOptions::minScore': 0,
+    'text_index_types::ShortCircuitOptions::minGap': 0,
+    'text_index_types::SearchCursor::score': 0,
+    'text_index_types::SearchCursor::id': 0,
+    'text_index_types::Snippet::text': 0,
+    'text_index_types::Snippet::highlighted': 0,
+    'text_index_types::Snippet::fragments': 0,
+    'text_index_types::PhoneticPostings::terms': 0,
+    'text_index_types::PhraseOptions::slop': 0,
+    'text_index_types::TextIndexStats::totalEntries': 0,
+    'text_index_types::TextIndexStats::totalTerms': 0,
+    'text_index_types::TextIndexStats::avgTokenCount': 0,
     'text_index_types::IndexEntry::id': 0,
     'text_index_types::IndexEntry::value': 0,
     'text_index_types::IndexEntry::text': 0,
@@ -13210,26 +13190,40 @@ declare namespace gc {
     'text_index_types::IndexEntry::positionOffsets': 0,
     'text_index_types::IndexEntry::positionCounts': 0,
     'text_index_types::IndexEntry::indexedTermCount': 0,
+    'text_index_types::MoreLikeThisOptions::maxQueryTerms': 0,
+    'text_index_types::NormalizedTerm::text': 0,
+    'text_index_types::NormalizedTerm::totalCount': 0,
+    'text_index_types::NormalizedTerm::ordinal': 0,
+    'text_index_types::NormalizedTerm::originalForm': 0,
+    'text_index_types::NormalizedTerm::isPrefix': 0,
+    'text_index_types::NormalizedTerm::idf': 0,
+    'text_index_types::NormalizedTerm::maxTermScore': 0,
+    'text_index_types::NormalizedTerm::postingDocs': 0,
+    'text_index_types::NormalizedTerm::postingTFs': 0,
+    'text_index_types::NormalizedTerm::postingFieldnormIds': 0,
+    'text_index_types::NormalizedTerm::postingBlockMaxScores': 0,
+    'text_index_types::DiversifyOptions::enabled': 0,
+    'text_index_types::DiversifyOptions::lambda': 0,
     'text_index_types::FieldConfig::f': 0,
     'text_index_types::FieldConfig::fieldName': 0,
     'text_index_types::FieldConfig::weight': 0,
     'text_index_types::FieldConfig::fieldB': 0,
-    'text_index_types::TextEntry::key': 0,
-    'text_index_types::TextEntry::value': 0,
-    'text_index_types::TextEntry::externalId': 0,
-    'text_index_types::TextEntry::vector': 0,
-    'text_index_types::MoreLikeThisOptions::maxQueryTerms': 0,
+    'text_index_types::RangeFilter::f': 0,
+    'text_index_types::RangeFilter::fieldName': 0,
+    'text_index_types::RangeFilter::from': 0,
+    'text_index_types::RangeFilter::to': 0,
+    'text_index_types::TermFilter::f': 0,
+    'text_index_types::TermFilter::fieldName': 0,
+    'text_index_types::TermFilter::values': 0,
+    'text_index_types::TermFilter::exclude': 0,
     'text_index_types::SnippetOptions::maxLength': 0,
     'text_index_types::SnippetOptions::numFragments': 0,
     'text_index_types::SnippetOptions::fragmentSize': 0,
-    'text_index_types::Snippet::text': 0,
-    'text_index_types::Snippet::highlighted': 0,
-    'text_index_types::Snippet::fragments': 0,
-    'text_index_types::ProximityOptions::distance': 0,
-    'text_index_types::PhoneticPostings::terms': 0,
-    'text_index_types::HighlightOptions::preTag': 0,
-    'text_index_types::HighlightOptions::postTag': 0,
-    'text_index_types::HighlightOptions::escapeHtml': 0,
+    'text_index_types::IndexChunk::content': 0,
+    'text_index_types::IndexChunk::parentId': 0,
+    'text_index_types::IndexChunk::vector': 0,
+    'text_index_types::IndexChunk::tokenCount': 0,
+    'text_index_types::IndexChunk::position': 0,
     'text_index_types::TokenizationOptions::separators': 0,
     'text_index_types::TokenizationOptions::minTermLength': 0,
     'text_index_types::TokenizationOptions::maxTermLength': 0,
@@ -13240,12 +13234,91 @@ declare namespace gc {
     'text_index_types::TokenizationOptions::charMap': 0,
     'text_index_types::TokenizationOptions::useDefaultCharMap': 0,
     'text_index_types::TokenizationOptions::normOptions': 0,
+    'text_index_types::TermExplanation::term': 0,
+    'text_index_types::TermExplanation::tf': 0,
+    'text_index_types::TermExplanation::idf': 0,
+    'text_index_types::TermExplanation::tfNorm': 0,
+    'text_index_types::TermExplanation::score': 0,
+    'text_index_types::TypoOptions::enabled': 0,
+    'text_index_types::TypoOptions::minWordLength': 0,
+    'text_index_types::TypoOptions::maxEdits1': 0,
+    'text_index_types::TypoOptions::maxEdits2': 0,
+    'text_index_types::ChunkingOptions::strategy': 0,
+    'text_index_types::ChunkingOptions::size': 0,
+    'text_index_types::ChunkingOptions::overlap': 0,
+    'text_index_types::ProximityOptions::distance': 0,
+    'text_index_types::StopWordOptions::mode': 0,
+    'text_index_types::StopWordOptions::language': 0,
+    'text_index_types::StopWordOptions::custom': 0,
+    'text_index_types::StopWordOptions::autoThreshold': 0,
+    'text_index_types::StopWordOptions::autoMinDocs': 0,
+    'text_index_types::EdgeNgramOptions::enabled': 0,
+    'text_index_types::EdgeNgramOptions::indexAsTerms': 0,
+    'text_index_types::EdgeNgramOptions::min': 0,
+    'text_index_types::EdgeNgramOptions::max': 0,
+    'text_index_types::HighlightOptions::preTag': 0,
+    'text_index_types::HighlightOptions::postTag': 0,
+    'text_index_types::HighlightOptions::escapeHtml': 0,
+    'text_index_types::DFROptions::basicModel': 0,
+    'text_index_types::DFROptions::afterEffect': 0,
+    'text_index_types::DFROptions::normalization': 0,
+    'text_index_types::CurationRule::documentKey': 0,
+    'text_index_types::CurationRule::position': 0,
+    'text_index_types::CurationRule::boost': 0,
+    'text_index_types::CurationRule::suppress': 0,
+    'text_index_types::FuzzyOptions::maxEdits': 0,
+    'text_index_types::FuzzyOptions::mode': 0,
+    'text_index_types::FuzzyOptions::maxTextLength': 0,
+    'text_index_types::TrigramPostings::terms': 0,
+    'text_index_types::SortClause::f': 0,
+    'text_index_types::SortClause::fieldName': 0,
+    'text_index_types::SortClause::order': 0,
+    'text_index_types::TextEntry::key': 0,
+    'text_index_types::TextEntry::value': 0,
+    'text_index_types::TextEntry::externalId': 0,
+    'text_index_types::TextEntry::vector': 0,
+    'text_index_types::TermBoost::term': 0,
+    'text_index_types::TermBoost::boost': 0,
+    'text_index_types::ScoreExplanation::totalScore': 0,
+    'text_index_types::ScoreExplanation::terms': 0,
+    'text_index_types::ScoreExplanation::variant': 0,
+    'text_index_types::ScoreExplanation::k1': 0,
+    'text_index_types::ScoreExplanation::b': 0,
+    'text_index_types::ScoreExplanation::docLen': 0,
+    'text_index_types::ScoreExplanation::avgDocLen': 0,
+    'text_index_types::RRFOptions::k': 0,
+    'text_index_types::RRFOptions::topRankBonus': 0,
+    'text_index_types::RRFOptions::topBonus': 0,
+    'text_index_types::RRFOptions::nearTopBonus': 0,
+    'text_index_types::RRFOptions::nearTopCutoff': 0,
+    'text_index_types::TextResult::id': 0,
+    'text_index_types::TextResult::externalId': 0,
+    'text_index_types::TextResult::value': 0,
+    'text_index_types::TextResult::score': 0,
+    'text_index_types::TextResult::text': 0,
+    'text_index_types::TextResult::matchedTerms': 0,
+    'text_index_types::TextResult::chunkKey': 0,
+    'text_index_types::BM25Options::k1': 0,
+    'text_index_types::BM25Options::b': 0,
+    'text_index_types::BM25Options::variant': 0,
+    'text_index_types::BM25Options::delta': 0,
+    'text_index_types::LMDirichletOptions::mu': 0,
+    'text_index_types::TrieNode::children': 0,
+    'text_index_types::TrieNode::terms': 0,
+    'text_index_types::TrieNode::isTerminal': 0,
     'text_index_types::TermScorePair::ordinal': 0,
     'text_index_types::TermScorePair::score': 0,
-    'text_index_types::PhraseOptions::slop': 0,
-    'text_index_types::ShortCircuitOptions::enabled': 0,
-    'text_index_types::ShortCircuitOptions::minScore': 0,
-    'text_index_types::ShortCircuitOptions::minGap': 0,
+    'text_index_types::NormOptions::stripAccents': 0,
+    'text_index_types::NormOptions::stripControlChars': 0,
+    'text_index_types::NormOptions::stripHtmlTags': 0,
+    'text_index_types::NormOptions::decodeHtmlEntities': 0,
+    'text_index_types::NormOptions::stripUrls': 0,
+    'text_index_types::NormOptions::stripEmails': 0,
+    'text_index_types::NormOptions::normalizeQuotes': 0,
+    'text_index_types::NormOptions::normalizeLineBreaks': 0,
+    'text_index_types::NormOptions::normalizeRepeatingChars': 0,
+    'text_index_types::NormOptions::maxRepeat': 0,
+    'text_index_types::NormOptions::rejoinHyphenatedWords': 0,
     'text_index_types::TextIndexConfig::embed': 0,
     'text_index_types::TextIndexConfig::synonyms': 0,
     'text_index_types::TextIndexConfig::fields': 0,
@@ -13273,65 +13346,6 @@ declare namespace gc {
     'text_index_types::TextIndexConfig::storePositions': 0,
     'text_index_types::TextIndexConfig::storeRawText': 0,
     'text_index_types::TextIndexConfig::keepOriginalForm': 0,
-    'text_index_types::SortClause::f': 0,
-    'text_index_types::SortClause::fieldName': 0,
-    'text_index_types::SortClause::order': 0,
-    'text_index_types::FuzzyOptions::maxEdits': 0,
-    'text_index_types::FuzzyOptions::mode': 0,
-    'text_index_types::FuzzyOptions::maxTextLength': 0,
-    'text_index_types::TypoOptions::enabled': 0,
-    'text_index_types::TypoOptions::minWordLength': 0,
-    'text_index_types::TypoOptions::maxEdits1': 0,
-    'text_index_types::TypoOptions::maxEdits2': 0,
-    'text_index_types::EdgeNgramOptions::enabled': 0,
-    'text_index_types::EdgeNgramOptions::indexAsTerms': 0,
-    'text_index_types::EdgeNgramOptions::min': 0,
-    'text_index_types::EdgeNgramOptions::max': 0,
-    'text_index_types::FusionOptions::method': 0,
-    'text_index_types::FusionOptions::normalization': 0,
-    'text_index_types::FusionOptions::weights': 0,
-    'text_index_types::FusionOptions::rrf': 0,
-    'text_index_types::TermBoost::term': 0,
-    'text_index_types::TermBoost::boost': 0,
-    'text_index_types::RangeFilter::f': 0,
-    'text_index_types::RangeFilter::fieldName': 0,
-    'text_index_types::RangeFilter::from': 0,
-    'text_index_types::RangeFilter::to': 0,
-    'text_index_types::DFROptions::basicModel': 0,
-    'text_index_types::DFROptions::afterEffect': 0,
-    'text_index_types::DFROptions::normalization': 0,
-    'text_index_types::TrieNode::children': 0,
-    'text_index_types::TrieNode::terms': 0,
-    'text_index_types::TrieNode::isTerminal': 0,
-    'text_index_types::TermExplanation::term': 0,
-    'text_index_types::TermExplanation::tf': 0,
-    'text_index_types::TermExplanation::idf': 0,
-    'text_index_types::TermExplanation::tfNorm': 0,
-    'text_index_types::TermExplanation::score': 0,
-    'text_index_types::TrigramPostings::terms': 0,
-    'text_index_types::TextIndexStats::totalEntries': 0,
-    'text_index_types::TextIndexStats::totalTerms': 0,
-    'text_index_types::TextIndexStats::avgTokenCount': 0,
-    'text_index_types::NormOptions::stripAccents': 0,
-    'text_index_types::NormOptions::stripControlChars': 0,
-    'text_index_types::NormOptions::stripHtmlTags': 0,
-    'text_index_types::NormOptions::decodeHtmlEntities': 0,
-    'text_index_types::NormOptions::stripUrls': 0,
-    'text_index_types::NormOptions::stripEmails': 0,
-    'text_index_types::NormOptions::normalizeQuotes': 0,
-    'text_index_types::NormOptions::normalizeLineBreaks': 0,
-    'text_index_types::NormOptions::normalizeRepeatingChars': 0,
-    'text_index_types::NormOptions::maxRepeat': 0,
-    'text_index_types::NormOptions::rejoinHyphenatedWords': 0,
-    'text_index_types::ChunkingOptions::strategy': 0,
-    'text_index_types::ChunkingOptions::size': 0,
-    'text_index_types::ChunkingOptions::overlap': 0,
-    'text_index_types::CurationRule::documentKey': 0,
-    'text_index_types::CurationRule::position': 0,
-    'text_index_types::CurationRule::boost': 0,
-    'text_index_types::CurationRule::suppress': 0,
-    'text_index_types::DiversifyOptions::enabled': 0,
-    'text_index_types::DiversifyOptions::lambda': 0,
     'text_index_types::SearchOptions::modes': 0,
     'text_index_types::SearchOptions::weights': 0,
     'text_index_types::SearchOptions::fusionMethod': 0,
@@ -13353,52 +13367,10 @@ declare namespace gc {
     'text_index_types::SearchOptions::rangeFilters': 0,
     'text_index_types::SearchOptions::sort': 0,
     'text_index_types::SearchOptions::searchAfter': 0,
-    'text_index_types::SearchCursor::score': 0,
-    'text_index_types::SearchCursor::id': 0,
-    'text_index_types::StopWordOptions::mode': 0,
-    'text_index_types::StopWordOptions::language': 0,
-    'text_index_types::StopWordOptions::custom': 0,
-    'text_index_types::StopWordOptions::autoThreshold': 0,
-    'text_index_types::StopWordOptions::autoMinDocs': 0,
-    'text_index_types::IndexChunk::content': 0,
-    'text_index_types::IndexChunk::parentId': 0,
-    'text_index_types::IndexChunk::vector': 0,
-    'text_index_types::IndexChunk::tokenCount': 0,
-    'text_index_types::IndexChunk::position': 0,
-    'text_index_types::RRFOptions::k': 0,
-    'text_index_types::RRFOptions::topRankBonus': 0,
-    'text_index_types::RRFOptions::topBonus': 0,
-    'text_index_types::RRFOptions::nearTopBonus': 0,
-    'text_index_types::RRFOptions::nearTopCutoff': 0,
-    'text_index_types::ScoreExplanation::totalScore': 0,
-    'text_index_types::ScoreExplanation::terms': 0,
-    'text_index_types::ScoreExplanation::variant': 0,
-    'text_index_types::ScoreExplanation::k1': 0,
-    'text_index_types::ScoreExplanation::b': 0,
-    'text_index_types::ScoreExplanation::docLen': 0,
-    'text_index_types::ScoreExplanation::avgDocLen': 0,
-    'text_index_types::NormalizedTerm::text': 0,
-    'text_index_types::NormalizedTerm::totalCount': 0,
-    'text_index_types::NormalizedTerm::ordinal': 0,
-    'text_index_types::NormalizedTerm::originalForm': 0,
-    'text_index_types::NormalizedTerm::isPrefix': 0,
-    'text_index_types::NormalizedTerm::idf': 0,
-    'text_index_types::NormalizedTerm::maxTermScore': 0,
-    'text_index_types::NormalizedTerm::postingDocs': 0,
-    'text_index_types::NormalizedTerm::postingTFs': 0,
-    'text_index_types::NormalizedTerm::postingFieldnormIds': 0,
-    'text_index_types::NormalizedTerm::postingBlockMaxScores': 0,
-    'text_index_types::BM25Options::k1': 0,
-    'text_index_types::BM25Options::b': 0,
-    'text_index_types::BM25Options::variant': 0,
-    'text_index_types::BM25Options::delta': 0,
-    'text_index_types::TextResult::id': 0,
-    'text_index_types::TextResult::externalId': 0,
-    'text_index_types::TextResult::value': 0,
-    'text_index_types::TextResult::score': 0,
-    'text_index_types::TextResult::text': 0,
-    'text_index_types::TextResult::matchedTerms': 0,
-    'text_index_types::TextResult::chunkKey': 0,
+    'text_index_types::FusionOptions::method': 0,
+    'text_index_types::FusionOptions::normalization': 0,
+    'text_index_types::FusionOptions::weights': 0,
+    'text_index_types::FusionOptions::rrf': 0,
     'function_score::FieldValueFactor::f': 0,
     'function_score::FieldValueFactor::fieldName': 0,
     'function_score::FieldValueFactor::factor': 0,
@@ -13427,19 +13399,19 @@ declare namespace gc {
     'ranking_rules::RankingCandidate::firstMatchPosition': 0,
     'ranking_rules::RankingCandidate::isExactMatch': 0,
     'ranking_rules::RankingCandidate::sortValue': 0,
-    'fusion::FusionInput::results': 0,
-    'fusion::FusionInput::weight': 0,
     'fusion::FusionAccum::score': 0,
     'fusion::FusionAccum::terms': 0,
     'fusion::FusionAccum::termLookup': 0,
+    'fusion::FusionInput::results': 0,
+    'fusion::FusionInput::weight': 0,
     'dfr_engine::DFRAccum::score': 0,
     'dfr_engine::DFRAccum::terms': 0,
-    'percolate_engine::PercolateHit::id': 0,
-    'percolate_engine::PercolateHit::seq': 0,
     'percolate_engine::PercolateIndex::config': 0,
     'percolate_engine::PercolateIndex::queries': 0,
     'percolate_engine::PercolateIndex::nextSeq': 0,
     'percolate_engine::PercolateIndex::cachedStopWordMap': 0,
+    'percolate_engine::PercolateHit::id': 0,
+    'percolate_engine::PercolateHit::seq': 0,
     'percolate_engine::PercolatedQuery::id': 0,
     'percolate_engine::PercolatedQuery::queryText': 0,
     'percolate_engine::PercolatedQuery::mode': 0,
@@ -13449,9 +13421,6 @@ declare namespace gc {
     'percolate_engine::PercolatedQuery::cachedBooleanRequiresAll': 0,
     'percolate_engine::PercolatedQuery::cachedBooleanOps': 0,
     'percolate_engine::PercolatedQuery::seq': 0,
-    'boolean_engine::BooleanEvalResult::results': 0,
-    'boolean_engine::BooleanEvalResult::complement': 0,
-    'boolean_engine::BooleanEvalResult::excluded': 0,
     'boolean_engine::BooleanProgram::ops': 0,
     'boolean_engine::BooleanProgram::terms': 0,
     'boolean_engine::BooleanProgram::slots': 0,
@@ -13462,20 +13431,24 @@ declare namespace gc {
     'boolean_engine::BooleanAnalysis::charToChar': 0,
     'boolean_engine::BooleanAnalysis::charToString': 0,
     'boolean_engine::BooleanAnalysis::combiningMarks': 0,
+    'boolean_engine::BooleanEvalResult::results': 0,
+    'boolean_engine::BooleanEvalResult::complement': 0,
+    'boolean_engine::BooleanEvalResult::excluded': 0,
     'bm25_engine::BM25Result::docId': 0,
     'bm25_engine::BM25Result::score': 0,
     'bm25_engine::BM25Result::matchedTerms': 0,
     'quorum_engine::QuorumAccum::count': 0,
     'quorum_engine::QuorumAccum::terms': 0,
-    'fuzzy_engine::TrigramCandidate::overlap': 0,
-    'fuzzy_engine::TrigramCandidate::ord': 0,
     'fuzzy_engine::FuzzyScoreResult::score': 0,
     'fuzzy_engine::FuzzyScoreResult::matched': 0,
+    'fuzzy_engine::TrigramCandidate::overlap': 0,
+    'fuzzy_engine::TrigramCandidate::ord': 0,
     'phrase_engine::PhraseCandidate::docId': 0,
     'phrase_engine::PhraseCandidate::prelimScore': 0,
-    'suggest_engine::DidYouMeanResult::originalQuery': 0,
-    'suggest_engine::DidYouMeanResult::correctedQuery': 0,
-    'suggest_engine::DidYouMeanResult::corrections': 0,
+    'suggest_engine::Suggestion::term': 0,
+    'suggest_engine::Suggestion::score': 0,
+    'suggest_engine::Suggestion::df': 0,
+    'suggest_engine::Suggestion::originalForm': 0,
     'suggest_engine::DidYouMeanBest::distance': 0,
     'suggest_engine::DidYouMeanBest::lenDiff': 0,
     'suggest_engine::DidYouMeanBest::prefix': 0,
@@ -13483,12 +13456,9 @@ declare namespace gc {
     'suggest_engine::DidYouMeanBest::term': 0,
     'suggest_engine::DidYouMeanBest::original': 0,
     'suggest_engine::DidYouMeanBest::found': 0,
-    'suggest_engine::Suggestion::term': 0,
-    'suggest_engine::Suggestion::score': 0,
-    'suggest_engine::Suggestion::df': 0,
-    'suggest_engine::Suggestion::originalForm': 0,
-    'postal::PostalComponent::label': 0,
-    'postal::PostalComponent::value': 0,
+    'suggest_engine::DidYouMeanResult::originalQuery': 0,
+    'suggest_engine::DidYouMeanResult::correctedQuery': 0,
+    'suggest_engine::DidYouMeanResult::corrections': 0,
     'postal::PostalParsedAddress::house': 0,
     'postal::PostalParsedAddress::house_number': 0,
     'postal::PostalParsedAddress::road': 0,
@@ -13508,18 +13478,20 @@ declare namespace gc {
     'postal::PostalParsedAddress::world_region': 0,
     'postal::PostalParsedAddress::island': 0,
     'postal::PostalParsedAddress::category': 0,
-    'postal::PostalExpandOptions::languages': 0,
     'postal::PostalOptions::language': 0,
     'postal::PostalOptions::country': 0,
+    'postal::PostalExpandOptions::languages': 0,
+    'postal::PostalComponent::label': 0,
+    'postal::PostalComponent::value': 0,
     'address_index::AddressSearchHit::result': 0,
     'address_index::AddressSearchHit::houseNumberMatch': 0,
     'address_index::AddressSearchHit::level': 0,
+    'address_index::AddressIndex::index': 0,
+    'address_index::AddressIndex::lang': 0,
     'address_index::AddressComponents::roads': 0,
     'address_index::AddressComponents::houseNumbers': 0,
     'address_index::AddressComponents::city': 0,
     'address_index::AddressComponents::postcode': 0,
-    'address_index::AddressIndex::index': 0,
-    'address_index::AddressIndex::lang': 0,
     'address_index::AddressDoc::payload': 0,
     'address_index::AddressDoc::street': 0,
     'address_index::AddressDoc::cityText': 0,
@@ -13532,19 +13504,19 @@ declare namespace gc {
     'core::nodeTime::info': 0,
     'core::nodeTime::sample': 0,
     'core::Table::applyMappings': 0,
-    'core::nodeGeo<core::node<osm::OsmPartialAddress>>::search': 0,
+    'core::nodeGeo<core::node<osm::OsmAddress>>::search': 0,
     'core::node::resolve_all': 0,
-    'core::nodeGeo<core::node<golden::GoldenAddress>>::search': 0,
+    'core::nodeGeo<core::node<bda::BdaAddress>>::search': 0,
     'core::nodeGeo::search': 0,
     'core::nodeGeo::info': 0,
     'core::nodeGeo::sample': 0,
-    'core::nodeGeo<core::node<bda::BdaAddress>>::search': 0,
     'core::nodeIndex::search_closest': 0,
     'core::nodeIndex::info': 0,
     'core::nodeIndex::sample': 0,
-    'core::nodeGeo<core::node<osm::OsmAddress>>::search': 0,
+    'core::nodeGeo<core::node<osm::OsmPartialAddress>>::search': 0,
     'core::nodeList::info': 0,
     'core::nodeList::sample': 0,
+    'core::nodeGeo<core::node<golden::GoldenAddress>>::search': 0,
     'runtime::mcp_initialize': 0,
     'runtime::mcp_tools_list': 0,
     'runtime::mcp_tools_call': 0,
@@ -13831,7 +13803,9 @@ declare namespace gc {
   export import WorldDiffReader = gc.runtime.WorldDiffReader;
   export import WorldChangesReader = gc.runtime.WorldChangesReader;
   export import McpRequestParams = gc.runtime.McpRequestParams;
+  export import CsvFormat = gc.io.CsvFormat;
   export import CsvSharding = gc.io.CsvSharding;
+  export import StreamOptions = gc.io.StreamOptions;
   export import File = gc.io.File;
   export import GcbReader = gc.io.GcbReader;
   export import CsvNested = gc.io.CsvNested;
@@ -13861,8 +13835,6 @@ declare namespace gc {
   export import SmtpMode = gc.io.SmtpMode;
   export import Smtp = gc.io.Smtp;
   export import CsvColumnStatistics = gc.io.CsvColumnStatistics;
-  export import CsvFormat = gc.io.CsvFormat;
-  export import StreamOptions = gc.io.StreamOptions;
   export import Stack = gc.util.Stack;
   export import LogQuantizer = gc.util.LogQuantizer;
   export import CustomQuantizer = gc.util.CustomQuantizer;
@@ -14006,14 +13978,14 @@ declare namespace gc {
   export import GlobalQualityEntry = gc.privateApi.GlobalQualityEntry;
   export import ComparisonViewData = gc.privateApi.ComparisonViewData;
   export import LinkedRecordDetails = gc.api.LinkedRecordDetails;
+  export import GoldenWithLinkedRecords = gc.api.GoldenWithLinkedRecords;
   export import GeoJSONGeometry = gc.api.GeoJSONGeometry;
   export import GoldenIndex = gc.api.GoldenIndex;
-  export import GoldenWithLinkedRecords = gc.api.GoldenWithLinkedRecords;
+  export import DeprecatedCountRow = gc.api.DeprecatedCountRow;
   export import DeprecatedCounts = gc.api.DeprecatedCounts;
   export import GoldenRecordDetails = gc.api.GoldenRecordDetails;
   export import GeoJSONFeature = gc.api.GeoJSONFeature;
   export import GoldenRecordsPage = gc.api.GoldenRecordsPage;
-  export import DeprecatedCountRow = gc.api.DeprecatedCountRow;
   export import DataAttribution = gc.api.DataAttribution;
   export import GeoJSON = gc.api.GeoJSON;
   export import AddressFeatures = gc.api.AddressFeatures;
@@ -14027,24 +13999,24 @@ declare namespace gc {
   export import GoldenServices = gc.goldenServices.GoldenServices;
   export import GoldenTextSearch = gc.goldenTextSearch.GoldenTextSearch;
   export import GoldenTextIndexStats = gc.goldenTextSearch.GoldenTextIndexStats;
-  export import HttpResponse = gc.http.HttpResponse;
   export import WebSocketMessage = gc.http.WebSocketMessage;
-  export import WebSocket = gc.http.WebSocket;
+  export import WebSocketRequest = gc.http.WebSocketRequest;
   export import HttpMethod = gc.http.HttpMethod;
+  export import WebSocket = gc.http.WebSocket;
   export import Http = gc.http.Http;
+  export import HttpResponse = gc.http.HttpResponse;
   export import HttpReader = gc.http.HttpReader;
   export import HttpRequest = gc.http.HttpRequest;
-  export import WebSocketRequest = gc.http.WebSocketRequest;
   export import CharMap = gc.char_map.CharMap;
   export import StopWords = gc.stop_words.StopWords;
   export import RegexAccel = gc.regex_accel.RegexAccel;
+  export import SnippetFragment = gc.snippet.SnippetFragment;
   export import WindowResult = gc.snippet.WindowResult;
-  export import SnippetExtractor = gc.snippet.SnippetExtractor;
-  export import SnippetWords = gc.snippet.SnippetWords;
-  export import SnippetHit = gc.snippet.SnippetHit;
   export import SnippetMatcher = gc.snippet.SnippetMatcher;
   export import SnippetByteRange = gc.snippet.SnippetByteRange;
-  export import SnippetFragment = gc.snippet.SnippetFragment;
+  export import SnippetWords = gc.snippet.SnippetWords;
+  export import SnippetHit = gc.snippet.SnippetHit;
+  export import SnippetExtractor = gc.snippet.SnippetExtractor;
   export import DocReader = gc.doc_reader.DocReader;
   export import RegexMatch = gc.regex_utils.RegexMatch;
   export import RegexUtils = gc.regex_utils.RegexUtils;
@@ -14052,130 +14024,130 @@ declare namespace gc {
   export import ChunkInfo = gc.text_chunker.ChunkInfo;
   export import TextChunker = gc.text_chunker.TextChunker;
   export import TokenInfo = gc.text_tokenizer.TokenInfo;
-  export import TextTokenizer = gc.text_tokenizer.TextTokenizer;
   export import TermFrequency = gc.text_tokenizer.TermFrequency;
   export import TokenizerAccel = gc.text_tokenizer.TokenizerAccel;
+  export import TextTokenizer = gc.text_tokenizer.TextTokenizer;
   export import StringUtils = gc.string_utils.StringUtils;
-  export import TextParser = gc.text_parser.TextParser;
   export import ParsedSection = gc.text_parser.ParsedSection;
+  export import TextParser = gc.text_parser.TextParser;
   export import TextNormalizer = gc.text_normalizer.TextNormalizer;
-  export import BooleanOperator = gc.boolean_parser.BooleanOperator;
-  export import BooleanQuery = gc.boolean_parser.BooleanQuery;
-  export import ParseResult = gc.boolean_parser.ParseResult;
   export import BooleanParser = gc.boolean_parser.BooleanParser;
-  export import SpanParser = gc.span_parser.SpanParser;
+  export import BooleanQuery = gc.boolean_parser.BooleanQuery;
+  export import BooleanOperator = gc.boolean_parser.BooleanOperator;
+  export import ParseResult = gc.boolean_parser.ParseResult;
   export import SpanQuery = gc.span_parser.SpanQuery;
+  export import SpanParser = gc.span_parser.SpanParser;
   export import DocumentStats = gc.document.DocumentStats;
+  export import Section = gc.document.Section;
   export import Document = gc.document.Document;
   export import SectionType = gc.document.SectionType;
-  export import Section = gc.document.Section;
   export import Sentence = gc.document.Sentence;
-  export import AggregationRequest = gc.facet_types.AggregationRequest;
-  export import HistogramBucket = gc.facet_types.HistogramBucket;
-  export import MetricAggregation = gc.facet_types.MetricAggregation;
-  export import FacetType = gc.facet_types.FacetType;
-  export import TermCount = gc.facet_types.TermCount;
-  export import NumericBucketCount = gc.facet_types.NumericBucketCount;
-  export import NumericRangeBucket = gc.facet_types.NumericRangeBucket;
-  export import HistogramResult = gc.facet_types.HistogramResult;
   export import MetricResult = gc.facet_types.MetricResult;
-  export import AdvancedFacetedResult = gc.facet_types.AdvancedFacetedResult;
   export import HistogramAggregation = gc.facet_types.HistogramAggregation;
-  export import MetricType = gc.facet_types.MetricType;
   export import AggregationEngine = gc.facet_types.AggregationEngine;
+  export import AdvancedFacetedResult = gc.facet_types.AdvancedFacetedResult;
+  export import AggregationRequest = gc.facet_types.AggregationRequest;
   export import FacetRequest = gc.facet_types.FacetRequest;
+  export import HistogramResult = gc.facet_types.HistogramResult;
+  export import TermCount = gc.facet_types.TermCount;
+  export import FacetType = gc.facet_types.FacetType;
+  export import HistogramBucket = gc.facet_types.HistogramBucket;
+  export import NumericRangeBucket = gc.facet_types.NumericRangeBucket;
+  export import NumericBucketCount = gc.facet_types.NumericBucketCount;
+  export import MetricType = gc.facet_types.MetricType;
+  export import MetricAggregation = gc.facet_types.MetricAggregation;
   export import AggregatedSearchResult = gc.facet_types.AggregatedSearchResult;
   export import TextIndex = gc.text_index.TextIndex;
-  export import LMDirichletOptions = gc.text_index_types.LMDirichletOptions;
-  export import TermFilter = gc.text_index_types.TermFilter;
-  export import IndexEntry = gc.text_index_types.IndexEntry;
-  export import BM25Variant = gc.text_index_types.BM25Variant;
-  export import FieldConfig = gc.text_index_types.FieldConfig;
-  export import TextEntry = gc.text_index_types.TextEntry;
-  export import MoreLikeThisOptions = gc.text_index_types.MoreLikeThisOptions;
-  export import SnippetOptions = gc.text_index_types.SnippetOptions;
-  export import SearchMode = gc.text_index_types.SearchMode;
-  export import Snippet = gc.text_index_types.Snippet;
-  export import ProximityOptions = gc.text_index_types.ProximityOptions;
-  export import PhoneticPostings = gc.text_index_types.PhoneticPostings;
-  export import HighlightOptions = gc.text_index_types.HighlightOptions;
-  export import TokenizationOptions = gc.text_index_types.TokenizationOptions;
-  export import TermScorePair = gc.text_index_types.TermScorePair;
-  export import Normalization = gc.text_index_types.Normalization;
-  export import ChunkStrategy = gc.text_index_types.ChunkStrategy;
-  export import FieldModifier = gc.text_index_types.FieldModifier;
-  export import FusionMethod = gc.text_index_types.FusionMethod;
-  export import PhraseOptions = gc.text_index_types.PhraseOptions;
-  export import StopWordMode = gc.text_index_types.StopWordMode;
   export import ShortCircuitOptions = gc.text_index_types.ShortCircuitOptions;
-  export import TextIndexConfig = gc.text_index_types.TextIndexConfig;
-  export import SortClause = gc.text_index_types.SortClause;
-  export import FuzzyOptions = gc.text_index_types.FuzzyOptions;
-  export import TypoOptions = gc.text_index_types.TypoOptions;
-  export import EdgeNgramOptions = gc.text_index_types.EdgeNgramOptions;
-  export import FusionOptions = gc.text_index_types.FusionOptions;
-  export import TermBoost = gc.text_index_types.TermBoost;
-  export import TextSearchLanguage = gc.text_index_types.TextSearchLanguage;
-  export import RangeFilter = gc.text_index_types.RangeFilter;
-  export import DFROptions = gc.text_index_types.DFROptions;
-  export import TrieNode = gc.text_index_types.TrieNode;
-  export import TermExplanation = gc.text_index_types.TermExplanation;
-  export import TrigramPostings = gc.text_index_types.TrigramPostings;
-  export import TextIndexStats = gc.text_index_types.TextIndexStats;
-  export import BoostMode = gc.text_index_types.BoostMode;
-  export import NormOptions = gc.text_index_types.NormOptions;
-  export import ChunkingOptions = gc.text_index_types.ChunkingOptions;
-  export import CurationRule = gc.text_index_types.CurationRule;
-  export import Term = gc.text_index_types.Term;
-  export import DiversifyOptions = gc.text_index_types.DiversifyOptions;
-  export import PercolateMode = gc.text_index_types.PercolateMode;
-  export import SearchOptions = gc.text_index_types.SearchOptions;
   export import SearchCursor = gc.text_index_types.SearchCursor;
-  export import StopWordOptions = gc.text_index_types.StopWordOptions;
-  export import IndexChunk = gc.text_index_types.IndexChunk;
-  export import FuzzyMode = gc.text_index_types.FuzzyMode;
-  export import SpanOperator = gc.text_index_types.SpanOperator;
-  export import RRFOptions = gc.text_index_types.RRFOptions;
-  export import ScoreExplanation = gc.text_index_types.ScoreExplanation;
+  export import Snippet = gc.text_index_types.Snippet;
+  export import PhoneticPostings = gc.text_index_types.PhoneticPostings;
+  export import PhraseOptions = gc.text_index_types.PhraseOptions;
+  export import TextIndexStats = gc.text_index_types.TextIndexStats;
+  export import IndexEntry = gc.text_index_types.IndexEntry;
+  export import Normalization = gc.text_index_types.Normalization;
+  export import MoreLikeThisOptions = gc.text_index_types.MoreLikeThisOptions;
   export import NormalizedTerm = gc.text_index_types.NormalizedTerm;
-  export import ScoreMode = gc.text_index_types.ScoreMode;
+  export import DiversifyOptions = gc.text_index_types.DiversifyOptions;
+  export import FuzzyMode = gc.text_index_types.FuzzyMode;
+  export import FieldConfig = gc.text_index_types.FieldConfig;
+  export import PercolateMode = gc.text_index_types.PercolateMode;
+  export import RangeFilter = gc.text_index_types.RangeFilter;
+  export import BM25Variant = gc.text_index_types.BM25Variant;
+  export import TermFilter = gc.text_index_types.TermFilter;
+  export import StopWordMode = gc.text_index_types.StopWordMode;
+  export import SnippetOptions = gc.text_index_types.SnippetOptions;
+  export import BoostMode = gc.text_index_types.BoostMode;
+  export import IndexChunk = gc.text_index_types.IndexChunk;
+  export import ChunkStrategy = gc.text_index_types.ChunkStrategy;
   export import FieldRef = gc.text_index_types.FieldRef;
-  export import BM25Options = gc.text_index_types.BM25Options;
+  export import TokenizationOptions = gc.text_index_types.TokenizationOptions;
+  export import TermExplanation = gc.text_index_types.TermExplanation;
+  export import TypoOptions = gc.text_index_types.TypoOptions;
+  export import Term = gc.text_index_types.Term;
+  export import ChunkingOptions = gc.text_index_types.ChunkingOptions;
+  export import ProximityOptions = gc.text_index_types.ProximityOptions;
+  export import StopWordOptions = gc.text_index_types.StopWordOptions;
+  export import EdgeNgramOptions = gc.text_index_types.EdgeNgramOptions;
+  export import HighlightOptions = gc.text_index_types.HighlightOptions;
+  export import DFROptions = gc.text_index_types.DFROptions;
+  export import CurationRule = gc.text_index_types.CurationRule;
+  export import ScoreMode = gc.text_index_types.ScoreMode;
+  export import FuzzyOptions = gc.text_index_types.FuzzyOptions;
+  export import TrigramPostings = gc.text_index_types.TrigramPostings;
+  export import FieldModifier = gc.text_index_types.FieldModifier;
+  export import SortClause = gc.text_index_types.SortClause;
+  export import TextEntry = gc.text_index_types.TextEntry;
+  export import TermBoost = gc.text_index_types.TermBoost;
+  export import ScoreExplanation = gc.text_index_types.ScoreExplanation;
+  export import TextSearchLanguage = gc.text_index_types.TextSearchLanguage;
+  export import RRFOptions = gc.text_index_types.RRFOptions;
+  export import FusionMethod = gc.text_index_types.FusionMethod;
   export import TextResult = gc.text_index_types.TextResult;
-  export import DecayType = gc.function_score.DecayType;
+  export import BM25Options = gc.text_index_types.BM25Options;
+  export import LMDirichletOptions = gc.text_index_types.LMDirichletOptions;
+  export import SpanOperator = gc.text_index_types.SpanOperator;
+  export import TrieNode = gc.text_index_types.TrieNode;
+  export import TermScorePair = gc.text_index_types.TermScorePair;
+  export import NormOptions = gc.text_index_types.NormOptions;
+  export import SearchMode = gc.text_index_types.SearchMode;
+  export import TextIndexConfig = gc.text_index_types.TextIndexConfig;
+  export import SearchOptions = gc.text_index_types.SearchOptions;
+  export import FusionOptions = gc.text_index_types.FusionOptions;
+  export import FunctionScoreEngine = gc.function_score.FunctionScoreEngine;
   export import FieldValueFactor = gc.function_score.FieldValueFactor;
   export import DecayFunction = gc.function_score.DecayFunction;
-  export import FunctionScoreAccel = gc.function_score.FunctionScoreAccel;
-  export import FunctionScoreEngine = gc.function_score.FunctionScoreEngine;
+  export import DecayType = gc.function_score.DecayType;
   export import FunctionScoreConfig = gc.function_score.FunctionScoreConfig;
+  export import FunctionScoreAccel = gc.function_score.FunctionScoreAccel;
   export import SearchAccel = gc.search_accel.SearchAccel;
   export import LMDirichletAccel = gc.lm_dirichlet_engine.LMDirichletAccel;
-  export import LMDAccum = gc.lm_dirichlet_engine.LMDAccum;
   export import LMDirichletEngine = gc.lm_dirichlet_engine.LMDirichletEngine;
+  export import LMDAccum = gc.lm_dirichlet_engine.LMDAccum;
   export import MMR = gc.mmr.MMR;
   export import RankingRule = gc.ranking_rules.RankingRule;
   export import RankingCandidate = gc.ranking_rules.RankingCandidate;
   export import RankingRulesEngine = gc.ranking_rules.RankingRulesEngine;
-  export import FusionInput = gc.fusion.FusionInput;
   export import FederatedSearch = gc.fusion.FederatedSearch;
   export import Fusion = gc.fusion.Fusion;
   export import FusionAccum = gc.fusion.FusionAccum;
-  export import DFRAfterEffect = gc.dfr_engine.DFRAfterEffect;
+  export import FusionInput = gc.fusion.FusionInput;
   export import DFRBasicModel = gc.dfr_engine.DFRBasicModel;
-  export import DFRAccum = gc.dfr_engine.DFRAccum;
-  export import DFRScorer = gc.dfr_engine.DFRScorer;
-  export import DFRNormalization = gc.dfr_engine.DFRNormalization;
   export import DFREngine = gc.dfr_engine.DFREngine;
-  export import PercolateEngine = gc.percolate_engine.PercolateEngine;
+  export import DFRScorer = gc.dfr_engine.DFRScorer;
+  export import DFRAfterEffect = gc.dfr_engine.DFRAfterEffect;
+  export import DFRAccum = gc.dfr_engine.DFRAccum;
+  export import DFRNormalization = gc.dfr_engine.DFRNormalization;
   export import PercolateIndex = gc.percolate_engine.PercolateIndex;
+  export import PercolateEngine = gc.percolate_engine.PercolateEngine;
   export import PercolatedQuery = gc.percolate_engine.PercolatedQuery;
   export import ProximityEngine = gc.proximity_engine.ProximityEngine;
-  export import BooleanEvalResult = gc.boolean_engine.BooleanEvalResult;
-  export import BooleanEngine = gc.boolean_engine.BooleanEngine;
-  export import BooleanAccel = gc.boolean_engine.BooleanAccel;
   export import BooleanProgram = gc.boolean_engine.BooleanProgram;
-  export import SpanEngine = gc.span_engine.SpanEngine;
+  export import BooleanEngine = gc.boolean_engine.BooleanEngine;
+  export import BooleanEvalResult = gc.boolean_engine.BooleanEvalResult;
+  export import BooleanAccel = gc.boolean_engine.BooleanAccel;
   export import SpanAccel = gc.span_engine.SpanAccel;
+  export import SpanEngine = gc.span_engine.SpanEngine;
   export import BM25Engine = gc.bm25_engine.BM25Engine;
   export import BM25Result = gc.bm25_engine.BM25Result;
   export import PrefixEngine = gc.prefix_engine.PrefixEngine;
@@ -14183,27 +14155,27 @@ declare namespace gc {
   export import PhoneticCodec = gc.phonetic_engine.PhoneticCodec;
   export import QuorumEngine = gc.quorum_engine.QuorumEngine;
   export import QuorumAccum = gc.quorum_engine.QuorumAccum;
-  export import TrigramCandidate = gc.fuzzy_engine.TrigramCandidate;
   export import FuzzyScoreResult = gc.fuzzy_engine.FuzzyScoreResult;
   export import FuzzyEngine = gc.fuzzy_engine.FuzzyEngine;
+  export import TrigramCandidate = gc.fuzzy_engine.TrigramCandidate;
   export import CurationHelper = gc.curation_engine.CurationHelper;
+  export import PhraseEngine = gc.phrase_engine.PhraseEngine;
   export import PhraseCandidate = gc.phrase_engine.PhraseCandidate;
   export import PhraseAccel = gc.phrase_engine.PhraseAccel;
-  export import PhraseEngine = gc.phrase_engine.PhraseEngine;
-  export import DidYouMeanResult = gc.suggest_engine.DidYouMeanResult;
+  export import Suggestion = gc.suggest_engine.Suggestion;
   export import SuggestEngine = gc.suggest_engine.SuggestEngine;
   export import DidYouMeanBest = gc.suggest_engine.DidYouMeanBest;
-  export import Suggestion = gc.suggest_engine.Suggestion;
+  export import DidYouMeanResult = gc.suggest_engine.DidYouMeanResult;
   export import WildcardEngine = gc.wildcard_engine.WildcardEngine;
+  export import PostalParsedAddress = gc.postal.PostalParsedAddress;
+  export import PostalOptions = gc.postal.PostalOptions;
+  export import PostalExpandOptions = gc.postal.PostalExpandOptions;
   export import PostalAddress = gc.postal.PostalAddress;
   export import PostalComponent = gc.postal.PostalComponent;
-  export import PostalParsedAddress = gc.postal.PostalParsedAddress;
-  export import PostalExpandOptions = gc.postal.PostalExpandOptions;
-  export import PostalOptions = gc.postal.PostalOptions;
-  export import AddressSearchHit = gc.address_index.AddressSearchHit;
   export import AddressMatchLevel = gc.address_index.AddressMatchLevel;
-  export import AddressComponents = gc.address_index.AddressComponents;
+  export import AddressSearchHit = gc.address_index.AddressSearchHit;
   export import AddressIndex = gc.address_index.AddressIndex;
+  export import AddressComponents = gc.address_index.AddressComponents;
   export import AddressDoc = gc.address_index.AddressDoc;
   export import mcp_initialize = gc.runtime.mcp_initialize;
   export import mcp_tools_list = gc.runtime.mcp_tools_list;
