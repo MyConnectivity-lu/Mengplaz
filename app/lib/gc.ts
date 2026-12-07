@@ -72,6 +72,9 @@ async function establish(): Promise<void> {
     await gc.sdk.init({
       url: new URL(location.origin),
       debug: import.meta.env.VITE_ENV === 'dev',
+      // No UI ever shows task progress, and the public role has no permission for
+      // the stream: opening it logged a 401 in every anonymous visitor's console.
+      taskEvents: false,
     });
     identity = await gc.runtime.Identity.current();
     info = await gc.appInfo();
