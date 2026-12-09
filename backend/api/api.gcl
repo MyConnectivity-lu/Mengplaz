@@ -288,6 +288,11 @@ fn getGoldenRecords(offset: int, limit: int): GoldenRecordsPage {
 type GeoJSON {
     type: String;
     features: Array<GeoJSONFeature>;
+    /// RFC 7946 foreign members. A consumer pages with `offset`/`limit` and stops on a page
+    /// shorter than `limit`: `total` is only an upper bound.
+    total: int;
+    offset: int;
+    limit: int;
 }
 
 @volatile
@@ -304,26 +309,44 @@ type GeoJSONGeometry {
 }
 
 
+/// Paged: the whole collection does not fit one RPC response. `total` is the index size,
+/// an upper bound that counts deprecated and unlocated goldens, so counting stays O(1).
 @expose
 @permission("public")
 @tag("openapi")
-fn getGoldenRecordsGeoJson(): GeoJSON {
+fn getGoldenRecordsGeoJson(offset: int?, limit: int?): GeoJSON {
+    var start = clampOffset(offset ?? 0);
+    var size = clampLimit(limit ?? GoldenRecordsPage::MAX_PAGE);
     var features = Array<GeoJSONFeature> {};
-    for (coords, nGoldenAddress in golden_addresses_by_geo) {
-        if (nGoldenAddress->isDeprecated()) {
+    var seen = 0;
+    // Index order, not the geo index: pages must be stable across calls.
+    for (_, nGoldenAddress in golden_addresses_by_id) {
+        if (features.size() >= size) {
+            break;
+        }
+        if (nGoldenAddress->isDeprecated() || nGoldenAddress->primaryLocation == null) {
             continue;
         }
-        var externalIds = Map<String, any> {};
-        for (_, linkedRecord in nGoldenAddress->linkedRecords) {
-            externalIds.set(linkedRecord.record->getSourceName(), linkedRecord.record->getId());
+        if (seen >= start) {
+            var coords = nGoldenAddress->primaryLocation;
+            var externalIds = Map<String, any> {};
+            for (_, linkedRecord in nGoldenAddress->linkedRecords) {
+                externalIds.set(linkedRecord.record->getSourceName(), linkedRecord.record->getId());
+            }
+            features.add(GeoJSONFeature { type: "Feature", geometry: GeoJSONGeometry {
+                type: "Point",
+                coordinates: Array<float> { coords.lat(), coords.lng() }
+            }, properties: Map<String, any> { "goldenRecordId": nGoldenAddress->uid, "externalIds": externalIds } });
         }
-
-        features.add(GeoJSONFeature { type: "Feature", geometry: GeoJSONGeometry {
-            type: "Point",
-            coordinates: Array<float> { coords.lat(), coords.lng() }
-        }, properties: Map<String, any> { "goldenRecordId": nGoldenAddress->uid, "externalIds": externalIds } });
+        seen++;
     }
-    return GeoJSON { type: "FeatureCollection", features: features };
+    return GeoJSON {
+        type: "FeatureCollection",
+        features: features,
+        total: golden_addresses_by_id.size(),
+        offset: start,
+        limit: size,
+    };
 }
 
 @volatile
@@ -496,12 +519,26 @@ fn appInfo(): RuntimeInfo {
     return Runtime::info();
 }
 
+/// The hard cap on `searchAddress`'s `max`. The value reaches the text index as its result
+/// limit, so an unbounded one turns a single public request into a full-corpus scoring pass.
+/// The UI never asks for more than 10; 100 leaves it an order of magnitude of headroom.
+private fn clampSearchMax(max: int?): int {
+    if (max == null) {
+        return 6;
+    }
+    if (max < 0) {
+        return 0;
+    }
+    if (max > 100) {
+        return 100;
+    }
+    return max;
+}
+
 @expose
 @permission("public")
 fn searchAddress(addr: String, max: int?, source: String?): Array<AddressRecordRef> {
-    if (max == null) {
-        max = 6;
-    }
+    var size = clampSearchMax(max);
 
     var srcName = source ?? GoldenSource::NAME;
     var nSource = sources_by_name.get(srcName);
@@ -519,7 +556,7 @@ fn searchAddress(addr: String, max: int?, source: String?): Array<AddressRecordR
         if (idx == null) {
             warn("searchAddress: golden text index not built - run `greycat run buildGoldenTextIndex`");
         } else {
-            var hits = GoldenTextSearch::search(idx, addr, max);
+            var hits = GoldenTextSearch::search(idx, addr, size);
             for (_, nGolden in GoldenTextSearch::resolve(idx, hits)) {
                 if (nGolden->isDeprecated()) {
                     continue;
@@ -534,7 +571,7 @@ fn searchAddress(addr: String, max: int?, source: String?): Array<AddressRecordR
         if (idx == null) {
             warn("searchAddress: ${srcName} text index not built - run `greycat run buildSourceTextIndexes`");
         } else {
-            var hits = SourceTextSearch::search(idx, addr, max);
+            var hits = SourceTextSearch::search(idx, addr, size);
             for (_, nRecord in SourceTextSearch::resolve(nSource, idx, hits)) {
                 pois.add(nRecord);
                 results.add(AddressRecordRef { ref: nRecord, record: nRecord->toAddressRecord() });

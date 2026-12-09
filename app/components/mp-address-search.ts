@@ -379,7 +379,7 @@ export class MpAddressSearch extends LitElement {
         @keydown=${(e: KeyboardEvent) => this.onKeydown(e)}
         @wa-clear=${() => this.clearResults()}
       >
-        ${this.loading ? html`<wa-spinner slot="start"></wa-spinner>` : html`<wa-icon name="magnifying-glass" slot="start"></wa-icon>`}
+        ${this.loading ? html`<wa-spinner slot="start"></wa-spinner>` : this.icon(ICONS.search, 'start')}
       </wa-input>
       ${this.renderResults()}
     `;

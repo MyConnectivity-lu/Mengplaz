@@ -93,21 +93,23 @@ fn severalRecordsFromOneSourceAreAveragedNotSummed() {
 }
 
 @test
-fn entriesWithoutADetailedScoreAreIgnored() {
-    // `detailedScore` is only populated on the link paths; an entry restored from an older
-    // backup can lack one, and must be skipped rather than counted as zero — counting it as
-    // zero would drag the source's average down.
+fn entriesWithoutADetailedScoreCountAsAPerfectMatch() {
+    // `detailedScore` is null exactly when the link was a perfect match: the score
+    // convention (see `ReconciliationCandidate.score`) leaves a 1.0 unset to save space, and
+    // a backup restore keeps that shape. Skipping those entries made a source's average read
+    // only its imperfect matches — undercounting quality — so the scoreless one must count as
+    // 1.0, exactly the reading `linkRecords` gives the flat score.
     fixtures_test::reset();
     fixtures_test::seedSources();
     var nA = fixtures_test::osmAddress(1, "12", "Rue de la Gare", "Gasperich", "1234", geo { 49.6116, 6.1319 });
     var nB = fixtures_test::osmAddress(2, "14", "Rue de la Gare", "Gasperich", "1234", geo { 49.6117, 6.1319 });
 
     var entries = Array<LinkedRecordEntry> {
-        fixtures_test::linkedEntry(nA, 1.0),
-        LinkedRecordEntry { record: nB, score: 0.0 },
+        fixtures_test::linkedEntry(nA, 0.6),
+        LinkedRecordEntry { record: nB, score: 1.0 },
     };
-    // Same as the single-entry case: the scoreless entry contributes nothing at all.
-    Assert::equalsd(GoldenServices::computeQuality(entries), 0.2, 0.0001);
+    // avg (0.6 + 1.0) / 2 = 0.8, weight 2 of 10 → 0.16. Skipped instead, it would be 0.12.
+    Assert::equalsd(GoldenServices::computeQuality(entries), 0.16, 0.0001);
 }
 
 @test

@@ -195,7 +195,7 @@ fn geoJsonCarriesTheSourceIdsOfEveryLinkedRecord() {
     var nOsm = fixtures_test::osmAddress(1, "12", "Rue de la Gare", "Gasperich", "1234", fixtures_test::here());
     privateApi::linkRecords(nOsm, nGolden, null);
 
-    var geojson = api::getGoldenRecordsGeoJson();
+    var geojson = api::getGoldenRecordsGeoJson(null, null);
     Assert::equals(geojson.type, "FeatureCollection");
     Assert::equals(geojson.features.size(), 2);
 
@@ -212,6 +212,47 @@ fn geoJsonCarriesTheSourceIdsOfEveryLinkedRecord() {
         }
     }
     Assert::equals(withLink, 1);
+}
+
+@test
+fn geoJsonPagesSoTheWholeCollectionNeverFitsOneResponse() {
+    seedWorld();
+
+    var whole = api::getGoldenRecordsGeoJson(null, null);
+    Assert::equals(whole.total, 2);
+    Assert::equals(whole.offset, 0);
+    Assert::equals(whole.limit, GoldenRecordsPage::MAX_PAGE);
+    Assert::equals(whole.features.size(), 2);
+
+    var first = api::getGoldenRecordsGeoJson(0, 1);
+    Assert::equals(first.total, 2);
+    Assert::equals(first.limit, 1);
+    Assert::equals(first.features.size(), 1);
+
+    var second = api::getGoldenRecordsGeoJson(1, 1);
+    Assert::equals(second.features.size(), 1);
+    var firstId = first.features[0].properties.get("goldenRecordId");
+    var secondId = second.features[0].properties.get("goldenRecordId");
+    Assert::isTrue(firstId != secondId);
+
+    var beyond = api::getGoldenRecordsGeoJson(5, 1);
+    Assert::equals(beyond.total, 2);
+    Assert::equals(beyond.features.size(), 0);
+
+    // A negative offset or an oversized limit clamp like the other endpoints.
+    var clamped = api::getGoldenRecordsGeoJson(-3, GoldenRecordsPage::MAX_PAGE + 50);
+    Assert::equals(clamped.offset, 0);
+    Assert::equals(clamped.limit, GoldenRecordsPage::MAX_PAGE);
+}
+
+@test
+fn geoJsonTotalIsTheIndexSizeSoAnUnlocatedGoldenCountsButIsNotServed() {
+    var nStreet = seedWorld();
+    fixtures_test::goldenPoi(nStreet, 16, "", "1234", null);
+
+    var geojson = api::getGoldenRecordsGeoJson(null, null);
+    Assert::equals(geojson.total, 3);
+    Assert::equals(geojson.features.size(), 2);
 }
 
 // ---------------------------------------------------------- record lookup
@@ -421,7 +462,7 @@ fn deprecatedGoldensAreHiddenFromEveryPublicListing() {
     Assert::equals(api::getPois().size(), 1);
     Assert::isNull(api::getPoisByGeo(fixtures_test::here()));
     Assert::equals(api::getGoldenNumbersByStreetId(nStreet->id).size(), 1);
-    Assert::equals(api::getGoldenRecordsGeoJson().features.size(), 1);
+    Assert::equals(api::getGoldenRecordsGeoJson(null, null).features.size(), 1);
 
     var page = api::getGoldenRecords(0, 100);
     Assert::equals(page.total, 1);

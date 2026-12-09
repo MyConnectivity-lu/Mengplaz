@@ -3,6 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.geoportail.lu; connect-src 'self' data: https://*.geoportail.lu; font-src 'self' data:; worker-src 'self' blob:; base-uri 'self'; object-src 'none'"
+    />
     <!-- Cross-document view transitions. Inlined per document on purpose: this
          must be parsed before the browser decides whether to run the transition,
          and a bundled stylesheet is fetched behind every module preload. -->

@@ -5,7 +5,7 @@ type OsmOverpassResponse {
 
 abstract type OsmLoader {
     static fn load(): bool {
-        var endpoint = "http://overpass-api.de/api/interpreter";
+        var endpoint = "https://overpass-api.de/api/interpreter";
         var request = "[out:\"json\"][timeout:300]; 
                                 area[\"ISO3166-1\"=\"LU\"][\"admin_level\"=\"2\"]->.a; 
                                 ( 
