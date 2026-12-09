@@ -288,8 +288,8 @@ fn getGoldenRecords(offset: int, limit: int): GoldenRecordsPage {
 type GeoJSON {
     type: String;
     features: Array<GeoJSONFeature>;
-    /// RFC 7946 foreign members: the collection pages like every other listing, and a
-    /// consumer iterates with `offset`/`limit` until `offset + features.size()` reaches `total`.
+    /// RFC 7946 foreign members. A consumer pages with `offset`/`limit` and stops on a page
+    /// shorter than `limit`: `total` is only an upper bound.
     total: int;
     offset: int;
     limit: int;
@@ -309,10 +309,8 @@ type GeoJSONGeometry {
 }
 
 
-/// The GeoJSON export is how downstream GIS consumers join back to the source registries.
-/// The whole collection no longer fits in one RPC response (the worker's task cache bounds
-/// what a single call may build), so the FeatureCollection pages like every other listing
-/// and carries its pagination as RFC 7946 foreign members.
+/// Paged: the whole collection does not fit one RPC response. `total` is the index size,
+/// an upper bound that counts deprecated and unlocated goldens, so counting stays O(1).
 @expose
 @permission("public")
 @tag("openapi")
@@ -320,14 +318,16 @@ fn getGoldenRecordsGeoJson(offset: int?, limit: int?): GeoJSON {
     var start = clampOffset(offset ?? 0);
     var size = clampLimit(limit ?? GoldenRecordsPage::MAX_PAGE);
     var features = Array<GeoJSONFeature> {};
-    var total = 0;
-    // Index order, not the geo index: pages must be stable across calls, and a golden
-    // outside the geo index is exactly one whose primaryLocation is null.
+    var seen = 0;
+    // Index order, not the geo index: pages must be stable across calls.
     for (_, nGoldenAddress in golden_addresses_by_id) {
+        if (features.size() >= size) {
+            break;
+        }
         if (nGoldenAddress->isDeprecated() || nGoldenAddress->primaryLocation == null) {
             continue;
         }
-        if (total >= start && features.size() < size) {
+        if (seen >= start) {
             var coords = nGoldenAddress->primaryLocation;
             var externalIds = Map<String, any> {};
             for (_, linkedRecord in nGoldenAddress->linkedRecords) {
@@ -338,9 +338,15 @@ fn getGoldenRecordsGeoJson(offset: int?, limit: int?): GeoJSON {
                 coordinates: Array<float> { coords.lat(), coords.lng() }
             }, properties: Map<String, any> { "goldenRecordId": nGoldenAddress->uid, "externalIds": externalIds } });
         }
-        total++;
+        seen++;
     }
-    return GeoJSON { type: "FeatureCollection", features: features, total: total, offset: start, limit: size };
+    return GeoJSON {
+        type: "FeatureCollection",
+        features: features,
+        total: golden_addresses_by_id.size(),
+        offset: start,
+        limit: size,
+    };
 }
 
 @volatile

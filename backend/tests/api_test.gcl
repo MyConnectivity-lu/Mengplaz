@@ -216,9 +216,6 @@ fn geoJsonCarriesTheSourceIdsOfEveryLinkedRecord() {
 
 @test
 fn geoJsonPagesSoTheWholeCollectionNeverFitsOneResponse() {
-    // The whole collection no longer fits in one RPC response, so the export pages like
-    // every other listing: the FeatureCollection carries its pagination as RFC 7946
-    // foreign members, and `offset`/`limit` walk the collection in index order.
     seedWorld();
 
     var whole = api::getGoldenRecordsGeoJson(null, null);
@@ -246,6 +243,16 @@ fn geoJsonPagesSoTheWholeCollectionNeverFitsOneResponse() {
     var clamped = api::getGoldenRecordsGeoJson(-3, GoldenRecordsPage::MAX_PAGE + 50);
     Assert::equals(clamped.offset, 0);
     Assert::equals(clamped.limit, GoldenRecordsPage::MAX_PAGE);
+}
+
+@test
+fn geoJsonTotalIsTheIndexSizeSoAnUnlocatedGoldenCountsButIsNotServed() {
+    var nStreet = seedWorld();
+    fixtures_test::goldenPoi(nStreet, 16, "", "1234", null);
+
+    var geojson = api::getGoldenRecordsGeoJson(null, null);
+    Assert::equals(geojson.total, 3);
+    Assert::equals(geojson.features.size(), 2);
 }
 
 // ---------------------------------------------------------- record lookup

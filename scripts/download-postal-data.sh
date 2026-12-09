@@ -15,7 +15,7 @@
 # top-level directories - a tar that would write outside them (Zip Slip) is
 # refused. To re-pin after a version bump, download once and run:
 #
-#   curl -fsSL "$BASE_URL/<version>/<archive>" | shasum -a 256
+#   curl -fsSL "$BASE_URL/<version>/<archive>" | sha256sum
 set -euo pipefail
 
 BASE_URL="https://public-read-libpostal-data.s3.amazonaws.com"
@@ -31,7 +31,7 @@ ARCHIVES=(
 
 target="${1:-${GREYCAT_POSTAL_DATA_DIR:-./files/postal-data}}"
 
-for cmd in curl tar shasum; do
+for cmd in curl tar sha256sum; do
   command -v "$cmd" >/dev/null 2>&1 || { echo "error: '$cmd' is required" >&2; exit 1; }
 done
 
@@ -78,7 +78,7 @@ for entry in "${ARCHIVES[@]}"; do
   curl -fSL --retry 3 --retry-delay 2 -C - "$BASE_URL/$version/$archive" -o "$archive"
 
   echo "== verifying $archive"
-  if ! echo "$sha256  $archive" | shasum -a 256 -c -; then
+  if ! echo "$sha256  $archive" | sha256sum -c -; then
     rm -f "$archive"
     echo "error: $archive does not match the pinned sha256 - refusing to extract" >&2
     exit 1
